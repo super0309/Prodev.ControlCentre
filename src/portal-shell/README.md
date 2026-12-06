@@ -2,7 +2,7 @@
 
 Nhân viên Prodev đăng nhập ở đây, tại `{ADMIN_HOST}/`, bằng Microsoft Entra ID (OIDC + PKCE). Sau khi đăng nhập, Shell gọi `/me` của từng ứng dụng quản trị và hiện ô theo quyền. Bấm một ô sẽ mở frontend của ứng dụng đó, và frontend tự kiểm tra lại quyền. Quy tắc đầy đủ ở [`AIContract/contracts/v1/ADMIN_ACCESS.md`](../../AIContract/contracts/v1/ADMIN_ACCESS.md).
 
-Angular 22 và Tailwind 4, token màu lấy từ theme TailAdmin. Shell dùng MSAL Browser, MSAL lưu phiên trong `sessionStorage`.
+Angular 22 và Tailwind 4, token màu lấy từ theme TailAdmin (giấy phép trong `LICENSE-TailAdmin.md`). Shell dùng MSAL Browser, MSAL lưu phiên trong `sessionStorage`. Ô ứng dụng, AppSwitcher, IdleTimeoutService và quy tắc kiểm quyền lấy từ [`ui-kit`](../../ui-kit/README.md). `npm run sync` chép ui-kit vào `src/app/ui-kit`; thư mục này không commit. Lệnh `start` và `build` tự chạy bước này.
 
 ## Chạy trên DEV
 
@@ -56,6 +56,8 @@ Khi thiếu cấu hình, trang đăng nhập báo lỗi cấu hình và không g
 - Mỗi API nhận một token riêng theo scope của nó. Token không đi qua URL hay log.
 - Kết quả kiểm quyền chỉ giữ trong bộ nhớ, bị xóa khi đăng xuất hoặc hết phiên.
 - Không thao tác 30 phút thì Shell xóa phiên cục bộ. Lần đăng nhập sau dùng `prompt=login`.
+- Shell ghi bản ghi ngắn hạn `prodev.appAccess` để AppSwitcher của các app khác đọc. Bản ghi gắn với `oid` và `tid`, hết hạn sau 5 phút, bị xóa khi đăng xuất hoặc hết phiên.
+- Bản fixture có trang demo ui-kit ở `/__ui-kit`.
 - Bản production không chứa dữ liệu fixture: `driver-provider.fixture.ts` chỉ được dùng ở cấu hình `fixture` và `fixture-build`, test kiểm tra bundle để chắc chắn.
 
 ## Kiểm tra
@@ -63,7 +65,7 @@ Khi thiếu cấu hình, trang đăng nhập báo lỗi cấu hình và không g
 ```powershell
 npm run build          # bản production (Entra)
 npm test               # đối chiếu với hợp đồng: 8 kịch bản, bảng trạng thái, simulate /me, DevAuth, bundle sạch
-npm run test:browser   # cần nginx DEV + npm run start:fixture. Đặt SHOTS_DIR để lưu ảnh chụp
+npm run test:browser   # cần nginx DEV + npm run start:fixture: Shell 22 + demo ui-kit 36 kiểm tra. Đặt SHOTS_DIR để lưu ảnh chụp
 ```
 
 `npm run sync` sinh lại `src/app/generated/*.ts` từ `app-catalog.json`, `admin-access.json` và `dev-fixtures.json`. Lệnh `start` và `build` tự chạy bước này, còn `npm test` báo lỗi nếu file sinh ra đã cũ.

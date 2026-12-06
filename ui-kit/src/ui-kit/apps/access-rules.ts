@@ -1,5 +1,5 @@
-// Pure access rules of the Portal Shell (contracts/v1/ADMIN_ACCESS.md).
-// No Angular imports: tests/*.test.mjs load this file directly with Node type stripping.
+// Access rules shared by the Portal Shell tiles and the AppSwitcher (contracts/v1/ADMIN_ACCESS.md).
+// Pure, no Angular and no runtime imports: ui-kit/tests load this file with Node type stripping.
 
 export interface AppEntry {
   code: string;

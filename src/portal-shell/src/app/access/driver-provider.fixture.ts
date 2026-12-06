@@ -6,7 +6,7 @@
 import { Component, Injectable, Provider, computed, inject, signal } from "@angular/core";
 import { Router } from "@angular/router";
 import { AuthDriver, LoginOption, fetchMe } from "./driver";
-import { AppEntry, FixtureStaff, MeResponse, devAuthHeader, simulateMe } from "./model";
+import { AppEntry, FixtureStaff, MeResponse, devAuthHeader, simulateMe } from "@prodev/ui-kit";
 import { FIXTURES } from "../generated/fixtures";
 
 const KEY = "shell.fixture.login";

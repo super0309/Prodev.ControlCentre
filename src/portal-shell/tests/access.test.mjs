@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { classify, tileState, summarize, simulateMe, devAuthHeader, sortedApps } from "../src/app/access/model.ts";
+import { classify, tileState, summarize, simulateMe, devAuthHeader, sortedApps } from "../../../ui-kit/src/ui-kit/apps/access-rules.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const shell = resolve(here, "..");
@@ -31,7 +31,7 @@ function run(statusByApp) {
   };
 }
 
-test("generated contract modules are up to date", () => {
+test("generated fixtures and ui-kit copy are up to date", () => {
   execFileSync(process.execPath, ["scripts/sync-contracts.mjs", "--check"], { cwd: shell, stdio: "pipe" });
 });
 
@@ -110,7 +110,7 @@ test("production bundle carries no fixture data (run npm run build first)", (t) 
   const dir = resolve(shell, "dist/portal-shell/browser");
   if (!existsSync(dir)) return t.skip("dist/portal-shell not built");
   const js = readdirSync(dir).filter((f) => f.endsWith(".js")).map((f) => readFileSync(resolve(dir, f), "utf8")).join("\n");
-  for (const marker of [dev.tenant.tid, "billing-viewer", "scenario:", "sales-timeout", "devauth"])
+  for (const marker of [dev.tenant.tid, "billing-viewer", "scenario:", "sales-timeout", "devauth", "__ui-kit", "PCUP-2026"])
     assert.ok(!js.toLowerCase().includes(marker.toLowerCase()), "found " + marker);
   assert.ok(js.includes("login.microsoftonline.com"), "Entra driver present");
 });
