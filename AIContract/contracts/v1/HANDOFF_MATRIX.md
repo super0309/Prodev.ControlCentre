@@ -13,6 +13,15 @@
 | A-BC · BC-08 | A-PC · PA-07 và A-SM · SM-07 | Yêu cầu hoàn tiền và `RefundCompleted` | `13` §4.5, §5.2 |
 | A-PF · PF-06 | Mọi luồng | Nghiệm thu H1 và M1–M3 dựa trên handoff chạy thật | `05`, `13` §11, [TASKS.md](../../TASKS.md) |
 
-## PF-01B — hợp đồng máy đọc được cho nghiệp vụ
+## PF-01B — hợp đồng máy đọc được cho nghiệp vụ (1.1.0)
 
-Thêm OpenAPI cho Billing service, PickleCup integration và Sales service, schema phong bì và payload của `OrderCreated`, `OrderPaid`, `OrderExpired`, `OrderCancelled`, `RefundCompleted`, fixture và vector HMAC dựa trên `13`. Bàn giao từng nhóm endpoint cho provider và consumer trước khi họ nối thật. Đối chiếu các trường chưa đủ đặc tả trước khi khóa schema. C-08 giữ trạng thái chờ quyết định. Các fixture cho Portal trong lần bàn giao này chỉ mô tả xác thực và quyền truy cập.
+Đã bàn giao ở phiên bản 1.1.0 (xem `PF-MSG-0002`). Hướng dẫn dùng: [contracts/README.md](../README.md).
+
+| Nhóm | Schema/OpenAPI | Mẫu |
+|---|---|---|
+| Billing service (BC-03/04/06/07/08) | [billing-service.yaml](openapi/billing-service.yaml), [billing.schema.json](schemas/billing.schema.json) | `examples/business/create-order.*`, `payment-attempt.*`, `order-*`, `fulfillment.*`, `refund.*`, `event-page.json`, `problem.*` |
+| PickleCup integration (PC-04/06) | [picklecup-integration.yaml](openapi/picklecup-integration.yaml), [picklecup-integration.schema.json](schemas/picklecup-integration.schema.json) | `quote-view.active.json`, `revalidate.*` |
+| Sales (SM-03/04) | [sales-service.yaml](openapi/sales-service.yaml), [sales.schema.json](schemas/sales.schema.json) | `referral.*` |
+| Event (BC-06 → PC-06, SM-04) | [events/](events/), [hmac.md](hmac.md) | `event.*.json`, `hmac-vectors.json` |
+
+C-08 giữ trạng thái chờ quyết định: `OrderCreated.buyer` mang tên/email/SĐT theo `13` §8; Sales tự giới hạn ai được xem.

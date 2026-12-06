@@ -1,0 +1,63 @@
+{
+  "orderId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+  "orderCode": "PC-2026-000123",
+  "productCode": "PICKLECUP",
+  "orderType": "New",
+  "parentOrderId": null,
+  "rootOrderId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+  "source": {
+    "refType": "Tournament",
+    "refId": "0193a0ff-7c3e-7001-8b2c-1d2e3f405001",
+    "displayName": "Giải Mở rộng Hà Nội 2026"
+  },
+  "buyer": {
+    "productUserId": "0193a0ff-7c3e-7002-8b2c-1d2e3f405002"
+  },
+  "quoteId": "0193a0ff-7c3e-7003-8b2c-1d2e3f405003",
+  "priceListVersionId": "0193a0ff-7c3e-7004-8b2c-1d2e3f405004",
+  "items": [
+    {
+      "sku": "PICKLECUP.TOURNAMENT.TIER2",
+      "description": "Gói giải đấu bậc 2 (tới 64 trận) — SỐ GIẢ – DEV",
+      "quantity": 1,
+      "unitPrice": 300000,
+      "lineTotal": 300000,
+      "entitlement": {
+        "key": "TournamentTier",
+        "value": "TIER2",
+        "maxMatches": 64
+      }
+    }
+  ],
+  "discount": 0,
+  "discounts": [],
+  "total": 300000,
+  "paidAmount": 300000,
+  "refundedAmount": 0,
+  "currency": "VND",
+  "status": "Paid",
+  "salesAttribution": {
+    "referralCode": "HN-CTV-0042",
+    "inherited": false,
+    "capturedAt": "2026-12-02T02:58:00Z"
+  },
+  "createdAt": "2026-12-02T03:00:05Z",
+  "expiresAt": "2026-12-02T03:07:00Z",
+  "paidAt": "2026-12-02T03:15:00Z",
+  "attempts": [
+    {
+      "paymentAttemptId": "0193a0ff-7c3e-700d-8b2c-1d2e3f40500d",
+      "providerCode": "PAYOS",
+      "status": "Succeeded",
+      "amount": 300000,
+      "createdAt": "2026-12-02T03:00:10Z",
+      "expiresAt": "2026-12-02T03:07:00Z"
+    }
+  ],
+  "fulfillment": {
+    "status": "Granted",
+    "entitlementId": "0193a0ff-7c3e-700e-8b2c-1d2e3f40500e",
+    "grantedAt": "2026-12-02T03:15:04Z",
+    "recordedAt": "2026-12-02T03:15:05Z"
+  }
+}

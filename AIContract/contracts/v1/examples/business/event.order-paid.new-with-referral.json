@@ -1,0 +1,50 @@
+{
+  "eventId": "0193a200-0000-7002-9000-000000000002",
+  "eventType": "OrderPaid",
+  "version": 1,
+  "occurredAt": "2026-12-02T03:15:00Z",
+  "producer": "billing",
+  "productCode": "PICKLECUP",
+  "correlationId": "c0ffee-0002",
+  "causationId": "0193a200-0000-7001-9000-000000000001",
+  "aggregateType": "Order",
+  "aggregateId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+  "aggregateVersion": 3,
+  "data": {
+    "orderId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+    "orderCode": "PC-2026-000123",
+    "orderType": "New",
+    "parentOrderId": null,
+    "source": {
+      "refType": "Tournament",
+      "refId": "0193a0ff-7c3e-7001-8b2c-1d2e3f405001"
+    },
+    "buyer": {
+      "productUserId": "0193a0ff-7c3e-7002-8b2c-1d2e3f405002"
+    },
+    "quoteId": "0193a0ff-7c3e-7003-8b2c-1d2e3f405003",
+    "priceListVersionId": "0193a0ff-7c3e-7004-8b2c-1d2e3f405004",
+    "items": [
+      {
+        "sku": "PICKLECUP.TOURNAMENT.TIER2",
+        "quantity": 1,
+        "lineTotal": 300000,
+        "entitlement": {
+          "key": "TournamentTier",
+          "value": "TIER2",
+          "maxMatches": 64
+        }
+      }
+    ],
+    "discount": 0,
+    "discounts": [],
+    "total": 300000,
+    "paidAmount": 300000,
+    "currency": "VND",
+    "paidAt": "2026-12-02T03:15:00Z",
+    "salesAttribution": {
+      "referralCode": "HN-CTV-0042",
+      "inherited": false
+    }
+  }
+}

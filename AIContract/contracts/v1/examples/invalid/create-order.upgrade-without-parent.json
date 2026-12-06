@@ -1,0 +1,45 @@
+{
+  "productCode": "PICKLECUP",
+  "orderType": "Upgrade",
+  "source": {
+    "refType": "Tournament",
+    "refId": "0193a0ff-7c3e-7001-8b2c-1d2e3f405001",
+    "displayName": "Giải Mở rộng Hà Nội 2026"
+  },
+  "buyer": {
+    "productUserId": "0193a0ff-7c3e-7002-8b2c-1d2e3f405002",
+    "displayName": "Nguyễn Văn A",
+    "email": "btc.a@example.com",
+    "phone": "+84900000001"
+  },
+  "quote": {
+    "quoteId": "0193a0ff-7c3e-7006-8b2c-1d2e3f405006",
+    "priceListVersionId": "0193a0ff-7c3e-7004-8b2c-1d2e3f405004",
+    "quotedAt": "2026-12-05T09:00:00Z",
+    "expiresAt": "2026-12-05T09:07:00Z"
+  },
+  "items": [
+    {
+      "sku": "PICKLECUP.TOURNAMENT.TIER3",
+      "description": "Nâng cấp lên bậc 3 (tới 128 trận) — SỐ GIẢ – DEV",
+      "quantity": 1,
+      "unitPrice": 200000,
+      "lineTotal": 200000,
+      "entitlement": {
+        "key": "TournamentTier",
+        "value": "TIER3",
+        "maxMatches": 128
+      }
+    }
+  ],
+  "discount": 0,
+  "discounts": [],
+  "total": 200000,
+  "currency": "VND",
+  "salesAttribution": {
+    "referralCode": "HN-CTV-0042",
+    "inherited": true,
+    "capturedAt": "2026-12-05T08:59:00Z"
+  },
+  "termsVersion": "2026-12-01"
+}

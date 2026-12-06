@@ -1,0 +1,10 @@
+extends:
+  - recommended
+rules:
+  info-license: off
+  operation-4xx-response: error
+  security-defined: error
+  # if/then dùng required cho thuộc tính đã khai báo ở schema cha: cảnh báo giả
+  no-required-schema-properties-undefined: off
+  # DEV dùng localhost có chủ đích
+  no-server-example.com: off

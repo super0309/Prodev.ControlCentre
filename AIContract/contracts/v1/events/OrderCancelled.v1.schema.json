@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.prodev.vn/v1/events/OrderCancelled.v1.schema.json",
+  "title": "OrderCancelled v1",
+  "description": "13 §5: hủy trước khi trả. Superseded = cùng source có đơn mới (13 §4.1 lớp 2); Admin = nhân viên Billing hủy.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "OrderCancelled"
+    },
+    "version": {
+      "const": 1
+    },
+    "producer": {
+      "const": "billing"
+    },
+    "aggregateType": {
+      "const": "Order"
+    },
+    "data": {
+      "$ref": "#/$defs/Data"
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "Data": {
+      "type": "object",
+      "required": [
+        "orderId",
+        "orderCode",
+        "orderType",
+        "parentOrderId",
+        "source",
+        "buyer",
+        "quoteId",
+        "total",
+        "currency",
+        "cancelledAt",
+        "reason"
+      ],
+      "properties": {
+        "orderId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        "orderCode": {
+          "$ref": "../schemas/billing.schema.json#/$defs/OrderCode"
+        },
+        "orderType": {
+          "$ref": "../schemas/common.schema.json#/$defs/OrderType"
+        },
+        "parentOrderId": {
+          "$ref": "../schemas/common.schema.json#/$defs/NullableUuid"
+        },
+        "source": {
+          "$ref": "../schemas/common.schema.json#/$defs/SourceRef"
+        },
+        "buyer": {
+          "$ref": "../schemas/common.schema.json#/$defs/BuyerRef"
+        },
+        "quoteId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        "total": {
+          "$ref": "../schemas/common.schema.json#/$defs/PositiveAmount"
+        },
+        "currency": {
+          "$ref": "../schemas/common.schema.json#/$defs/Currency"
+        },
+        "cancelledAt": {
+          "$ref": "../schemas/common.schema.json#/$defs/UtcTimestamp"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "Superseded",
+            "Admin"
+          ]
+        },
+        "supersededByOrderId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        }
+      },
+      "unevaluatedProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "reason": {
+                "const": "Superseded"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "supersededByOrderId"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

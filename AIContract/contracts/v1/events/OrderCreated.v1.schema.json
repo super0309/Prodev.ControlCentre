@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.prodev.vn/v1/events/OrderCreated.v1.schema.json",
+  "title": "OrderCreated v1",
+  "description": "13 §5: Billing tạo đơn thành công. Chỉ Sales nhận (PickleCup không đăng ký). Mang PII tối thiểu của người mua (13 §8; C-08 quyết định ai trong Sales được xem).",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "OrderCreated"
+    },
+    "version": {
+      "const": 1
+    },
+    "producer": {
+      "const": "billing"
+    },
+    "aggregateType": {
+      "const": "Order"
+    },
+    "data": {
+      "$ref": "#/$defs/Data"
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "Data": {
+      "type": "object",
+      "required": [
+        "orderId",
+        "orderCode",
+        "orderType",
+        "parentOrderId",
+        "source",
+        "buyer",
+        "quoteId",
+        "priceListVersionId",
+        "items",
+        "discount",
+        "discounts",
+        "total",
+        "currency",
+        "status",
+        "createdAt",
+        "expiresAt",
+        "salesAttribution",
+        "termsVersion"
+      ],
+      "properties": {
+        "orderId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        "orderCode": {
+          "$ref": "../schemas/billing.schema.json#/$defs/OrderCode"
+        },
+        "orderType": {
+          "$ref": "../schemas/common.schema.json#/$defs/OrderType"
+        },
+        "parentOrderId": {
+          "$ref": "../schemas/common.schema.json#/$defs/NullableUuid"
+        },
+        "source": {
+          "$ref": "../schemas/common.schema.json#/$defs/Source"
+        },
+        "buyer": {
+          "$ref": "../schemas/common.schema.json#/$defs/BuyerContact"
+        },
+        "quoteId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        "priceListVersionId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "../schemas/common.schema.json#/$defs/OrderItem"
+          }
+        },
+        "discount": {
+          "$ref": "../schemas/common.schema.json#/$defs/Amount"
+        },
+        "discounts": {
+          "type": "array",
+          "items": {
+            "$ref": "../schemas/common.schema.json#/$defs/Discount"
+          }
+        },
+        "total": {
+          "$ref": "../schemas/common.schema.json#/$defs/PositiveAmount"
+        },
+        "currency": {
+          "$ref": "../schemas/common.schema.json#/$defs/Currency"
+        },
+        "status": {
+          "const": "PendingPayment"
+        },
+        "createdAt": {
+          "$ref": "../schemas/common.schema.json#/$defs/UtcTimestamp"
+        },
+        "expiresAt": {
+          "$ref": "../schemas/common.schema.json#/$defs/UtcTimestamp"
+        },
+        "salesAttribution": {
+          "$ref": "../schemas/common.schema.json#/$defs/NullableSalesAttribution"
+        },
+        "termsVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

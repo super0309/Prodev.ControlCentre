@@ -1,0 +1,33 @@
+{
+  "eventId": "0193a200-0000-7007-9000-000000000007",
+  "eventType": "RefundCompleted",
+  "version": 1,
+  "occurredAt": "2026-12-06T08:00:00Z",
+  "producer": "billing",
+  "productCode": "PICKLECUP",
+  "correlationId": "c0ffee-0007",
+  "causationId": null,
+  "aggregateType": "Order",
+  "aggregateId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+  "aggregateVersion": 5,
+  "data": {
+    "refundId": "0193a0ff-7c3e-700f-8b2c-1d2e3f40500f",
+    "refundCode": "RF-2026-000045",
+    "rootOrderId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+    "orders": [
+      {
+        "orderId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+        "refundedAmount": 300000
+      },
+      {
+        "orderId": "0193a0ff-7c3e-7007-8b2c-1d2e3f405007",
+        "refundedAmount": 200000
+      }
+    ],
+    "totalRefunded": 500000,
+    "currency": "VND",
+    "reason": "SystemError",
+    "entitlementAction": "ConvertToManualGrant",
+    "completedAt": "2026-12-06T08:00:00Z"
+  }
+}

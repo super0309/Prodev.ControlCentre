@@ -1,0 +1,351 @@
+openapi: 3.1.0
+info:
+  title: Billing Centre — service API v1
+  version: 1.1.0
+  description: |
+    API service-to-service của Billing cho PickleCup, Sales và PickleCup Admin API (đặc tả `13` §2–§5, §9).
+    Không dùng cho trình duyệt. Route nhân viên `/admin/v1/...` nằm ngoài file này.
+
+    - Xác thực: Entra client credentials (token app-only), audience `billing-api`. App role yêu cầu ghi ở `x-required-app-roles` (cần **một** trong các role).
+    - Billing giới hạn dữ liệu theo `productCode` gắn với app id của bên gọi (Sales thấy mọi product được cấp).
+    - Mọi request nên gửi `X-Correlation-Id`; thiếu thì Billing tự sinh và trả lại trong header response.
+    - Tiền là số nguyên VND; thời gian là UTC có `Z`; enum PascalCase (`13` §1).
+    - Lỗi: Problem Details + `code` (`13` §9). Bên gọi phải xử lý cả lỗi gateway không có body JSON.
+  x-contract-source: picklecup_mvp2_billing_sales_docs_v0.3/13_INTEGRATION_CONTRACTS.md
+servers:
+  - url: http://127.0.0.1:5210
+    description: DEV, gọi trực tiếp Billing.Api (15 §9)
+security:
+  - EntraApp: []
+tags:
+  - name: Orders
+    description: Tạo, tra và liệt kê đơn.
+  - name: Payments
+    description: Lượt thanh toán PayOS.
+  - name: Fulfillment
+    description: PickleCup báo đã cấp quyền.
+  - name: Refunds
+    description: Đề nghị hoàn tiền.
+  - name: Events
+    description: Feed đọc bù.
+paths:
+  /v1/orders:
+    post:
+      tags: [Orders]
+      operationId: createOrder
+      summary: Tạo đơn từ báo giá PickleCup (13 §4.1)
+      description: |
+        Billing kiểm 3 lớp, lớp nào lỗi thì không tạo đơn (C-02):
+        1. Dữ liệu request: productCode khớp token; Σ lineTotal − discount = total; discount = Σ discounts[].amount; total > 0; quote.expiresAt chưa qua.
+        2. Billing DB: quoteId chưa dùng (unique ProductCode + QuoteId); Upgrade cần parentOrderId Paid, chưa hoàn, cùng source; đơn PendingPayment cũ cùng source bị hủy (OrderCancelled reason Superseded).
+        3. Gọi `GET /integration/billing/quotes/{quoteId}` của PickleCup (timeout 3 giây, thử lại 1 lần) và so từng trường.
+        `salesAttribution` tùy chọn, đóng băng nguyên trạng, không kiểm.
+      x-required-app-roles: [orders.write]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/billing.schema.json#/$defs/CreateOrderRequest'
+      responses:
+        '201':
+          description: Đã tạo đơn PendingPayment.
+          headers:
+            X-Correlation-Id:
+              $ref: '#/components/headers/CorrelationId'
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/billing.schema.json#/$defs/CreateOrderResponse'
+        '200':
+          description: Gửi lại cùng Idempotency-Key và cùng body; trả đúng kết quả cũ.
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/billing.schema.json#/$defs/CreateOrderResponse'
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenProduct' }
+        '409':
+          description: IDEMPOTENCY_CONFLICT (cùng key khác body).
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '422':
+          description: QUOTE_EXPIRED, AMOUNT_MISMATCH, PARENT_ORDER_INVALID, QUOTE_MISMATCH, QUOTE_INVALID.
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '503':
+          description: QUOTE_VERIFY_UNAVAILABLE (không gọi được PickleCup) hoặc PROVIDER_UNAVAILABLE (công tắc ngưng mua mới).
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '500': { $ref: '#/components/responses/Internal' }
+    get:
+      tags: [Orders]
+      operationId: listOrders
+      summary: Lịch sử đơn (13 §4.3, F4)
+      description: PickleCup lọc theo productUserId trước khi trả cho UI. Phân trang cursor, tối đa 100.
+      x-required-app-roles: [orders.read]
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - { name: productCode, in: query, required: false, schema: { $ref: '../schemas/common.schema.json#/$defs/ProductCode' } }
+        - { name: buyerRef, in: query, required: false, description: buyer.productUserId, schema: { $ref: '../schemas/common.schema.json#/$defs/Uuid' } }
+        - { name: sourceRefId, in: query, required: false, schema: { $ref: '../schemas/common.schema.json#/$defs/Uuid' } }
+        - { name: status, in: query, required: false, schema: { $ref: '../schemas/common.schema.json#/$defs/OrderStatus' } }
+        - { name: from, in: query, required: false, description: createdAt ≥ from, schema: { $ref: '../schemas/common.schema.json#/$defs/UtcTimestamp' } }
+        - { name: to, in: query, required: false, description: createdAt < to, schema: { $ref: '../schemas/common.schema.json#/$defs/UtcTimestamp' } }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Một trang đơn, mới nhất trước.
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/billing.schema.json#/$defs/OrderPage'
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenProduct' }
+        '500': { $ref: '#/components/responses/Internal' }
+  /v1/orders/{orderId}:
+    get:
+      tags: [Orders]
+      operationId: getOrder
+      summary: Tra đơn (13 §4.3)
+      description: Chỉ để hiển thị và đối soát. Quyền sử dụng chỉ cấp theo OrderPaid hoặc bước đối soát.
+      x-required-app-roles: [orders.read, orders.write]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Đơn, các attempt (không có dữ liệu nhạy cảm), tổng đã thu, đã hoàn và fulfillment.
+          content:
+            application/json:
+              schema:
+                $ref: '../schemas/billing.schema.json#/$defs/OrderView'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenProduct' }
+        '404': { $ref: '#/components/responses/OrderNotFound' }
+        '500': { $ref: '#/components/responses/Internal' }
+  /v1/orders/{orderId}/payment-attempts:
+    post:
+      tags: [Payments]
+      operationId: createPaymentAttempt
+      summary: Tạo lượt thanh toán PayOS (13 §4.2)
+      description: |
+        Mỗi Order tối đa một attempt Pending. Đang có attempt Pending thì trả lại attempt đó (200), không tạo mới (IT04).
+        Link/QR hết hạn cùng giờ với đơn (C-03).
+      x-required-app-roles: [orders.write]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/billing.schema.json#/$defs/CreatePaymentAttemptRequest'
+      responses:
+        '201':
+          description: Đã tạo attempt mới.
+          content:
+            application/json:
+              schema: { $ref: '../schemas/billing.schema.json#/$defs/PaymentAttempt' }
+        '200':
+          description: Trả lại attempt Pending đang có, hoặc kết quả cũ của cùng Idempotency-Key.
+          content:
+            application/json:
+              schema: { $ref: '../schemas/billing.schema.json#/$defs/PaymentAttempt' }
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenProduct' }
+        '404': { $ref: '#/components/responses/OrderNotFound' }
+        '409':
+          description: ORDER_STATE_CONFLICT (đơn không còn PendingPayment) hoặc IDEMPOTENCY_CONFLICT.
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '503':
+          description: PROVIDER_UNAVAILABLE.
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '500': { $ref: '#/components/responses/Internal' }
+  /v1/orders/{orderId}/fulfillment:
+    post:
+      tags: [Fulfillment]
+      operationId: reportFulfillment
+      summary: Báo kết quả cấp quyền (13 §4.4)
+      description: Idempotent theo orderId. Quá 5 phút sau Paid chưa có Granted thì Billing cảnh báo.
+      x-required-app-roles: [orders.write]
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '../schemas/billing.schema.json#/$defs/FulfillmentRequest' }
+      responses:
+        '200':
+          description: Trạng thái fulfillment đã ghi.
+          content:
+            application/json:
+              schema: { $ref: '../schemas/billing.schema.json#/$defs/FulfillmentView' }
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenProduct' }
+        '404': { $ref: '#/components/responses/OrderNotFound' }
+        '409':
+          description: ORDER_STATE_CONFLICT (đơn chưa Paid).
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '500': { $ref: '#/components/responses/Internal' }
+  /v1/refunds:
+    post:
+      tags: [Refunds]
+      operationId: requestRefund
+      summary: Đề nghị hoàn tiền lỗi hệ thống (13 §4.5)
+      description: |
+        Chỉ PickleCup.Admin.Api gọi sau khi SuperAdmin xác nhận. scope OrderChain: Billing gom đơn gốc và mọi đơn Upgrade, hoàn 100% tổng đã thu.
+        Trùng/thừa Billing tự phát hiện và tự hoàn, không qua lệnh này. Hoàn xong phát RefundCompleted.
+      x-required-app-roles: [refunds.request]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '../schemas/billing.schema.json#/$defs/RefundRequest' }
+      responses:
+        '202':
+          description: Đã nhận yêu cầu hoàn tiền.
+          content:
+            application/json:
+              schema: { $ref: '../schemas/billing.schema.json#/$defs/RefundAccepted' }
+        '200':
+          description: Kết quả cũ của cùng Idempotency-Key và cùng body.
+          content:
+            application/json:
+              schema: { $ref: '../schemas/billing.schema.json#/$defs/RefundAccepted' }
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenProduct' }
+        '404': { $ref: '#/components/responses/OrderNotFound' }
+        '409':
+          description: IDEMPOTENCY_CONFLICT hoặc ORDER_STATE_CONFLICT (đơn chưa Paid hoặc đã hoàn).
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '422':
+          description: REFUND_NOT_ALLOWED.
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '500': { $ref: '#/components/responses/Internal' }
+  /v1/events:
+    get:
+      tags: [Events]
+      operationId: readEventFeed
+      summary: Feed đọc bù (13 §3.3)
+      description: |
+        Trả event theo thứ tự ghi outbox, giữ ít nhất 90 ngày. Consumer lưu nextCursor của mình.
+        Không có `after` thì đọc từ đầu phần còn giữ. Bên gọi chỉ thấy productCode được cấp.
+        PickleCup đọc bằng role orders.read, Sales bằng events.read (13 §2).
+      x-required-app-roles: [events.read, orders.read]
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - { name: after, in: query, required: false, description: Cursor mờ từ nextCursor lần trước., schema: { type: string, minLength: 1 } }
+        - name: types
+          in: query
+          required: false
+          description: Danh sách eventType, cách nhau bằng dấu phẩy.
+          style: form
+          explode: false
+          schema:
+            type: array
+            items: { type: string, enum: [OrderCreated, OrderPaid, OrderExpired, OrderCancelled, RefundCompleted] }
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Một trang event.
+          content:
+            application/json:
+              schema: { $ref: '../schemas/billing.schema.json#/$defs/EventPage' }
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/ForbiddenProduct' }
+        '500': { $ref: '#/components/responses/Internal' }
+components:
+  securitySchemes:
+    EntraApp:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'Token app-only của Entra (idtyp=app), audience `billing-api`, claim `roles` chứa app role. DEV dùng `Authorization: Dev <base64 JSON>` theo 15 §4.3.'
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Một key cho một lần bấm của người dùng. Giữ 7 ngày. Cùng key cùng body → kết quả cũ; khác body → 409 IDEMPOTENCY_CONFLICT.
+      schema: { $ref: '../schemas/common.schema.json#/$defs/Uuid' }
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema: { $ref: '../schemas/common.schema.json#/$defs/CorrelationId' }
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.schema.json#/$defs/Uuid' }
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema: { type: string, minLength: 1 }
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+  headers:
+    CorrelationId:
+      description: Correlation id đã dùng (nhận từ request hoặc tự sinh).
+      schema: { $ref: '../schemas/common.schema.json#/$defs/CorrelationId' }
+  responses:
+    ValidationFailed:
+      description: VALIDATION_FAILED.
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+    Unauthorized:
+      description: UNAUTHORIZED (token thiếu, sai audience, hết hạn hoặc thiếu app role).
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+    ForbiddenProduct:
+      description: FORBIDDEN_PRODUCT (productCode không thuộc bên gọi).
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+    OrderNotFound:
+      description: ORDER_NOT_FOUND.
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+    Internal:
+      description: INTERNAL. Retry với cùng Idempotency-Key.
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }

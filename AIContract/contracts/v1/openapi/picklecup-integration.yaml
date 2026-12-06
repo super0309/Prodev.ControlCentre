@@ -1,0 +1,148 @@
+openapi: 3.1.0
+info:
+  title: PickleCup — integration API v1 (cho Billing)
+  version: 1.1.0
+  description: |
+    Endpoint PickleCup mở cho Billing (đặc tả `13` §2, §3.2, §4.1 lớp 3, §10). Nằm trong `PickleCup.Api`, route `/integration/*`, không dành cho trình duyệt.
+
+    - Đối chiếu báo giá: Entra client credentials, audience `picklecup-integration-api`, app role `quotes.verify`.
+    - Nhận event: chữ ký HMAC `X-Billing-Signature` (xem `../hmac.md`), không dùng bearer token.
+    - Lỗi: Problem Details + `code` (`13` §9).
+  x-contract-source: picklecup_mvp2_billing_sales_docs_v0.3/13_INTEGRATION_CONTRACTS.md
+servers:
+  - url: http://127.0.0.1:5098
+    description: DEV, gọi trực tiếp PickleCup.Api (15 §9)
+paths:
+  /integration/billing/quotes/{quoteId}:
+    get:
+      tags: [Quotes]
+      operationId: getQuoteForBilling
+      summary: Báo giá đang lưu trong PickleCup DB (13 §4.1 lớp 3, C-02)
+      description: Billing gọi với timeout 3 giây, thử lại 1 lần; không trả lời → Billing trả 503 QUOTE_VERIFY_UNAVAILABLE và không tạo đơn.
+      security:
+        - EntraApp: []
+      x-required-app-roles: [quotes.verify]
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Báo giá, kể cả khi status không còn Active (Billing tự trả QUOTE_INVALID).
+          content:
+            application/json:
+              schema: { $ref: '../schemas/picklecup-integration.schema.json#/$defs/QuoteView' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404':
+          description: QUOTE_NOT_FOUND. Billing xử lý như QUOTE_MISMATCH (không tạo đơn, ghi audit).
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '500': { $ref: '#/components/responses/Internal' }
+  /integration/billing/quotes/{quoteId}/revalidate:
+    post:
+      tags: [Quotes]
+      operationId: revalidateLatePayment
+      summary: Kiểm lại khi tiền về sau khi đơn hết hạn (13 §10, C-06)
+      description: |
+        PickleCup tính lại báo giá cho giải ở thời điểm gọi. Accept khi đủ cả hai: giá và bậc y như báo giá cũ; giải chưa có quyền từ đơn khác.
+        Điều kiện 3 (tiền về trong cửa sổ, mặc định 24 giờ) do Billing kiểm trước khi gọi bằng cấu hình LatePaymentWindowHours.
+        Idempotent theo quoteId + orderId.
+      security:
+        - EntraApp: []
+      x-required-app-roles: [quotes.verify]
+      parameters:
+        - $ref: '#/components/parameters/QuoteId'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '../schemas/picklecup-integration.schema.json#/$defs/RevalidateRequest' }
+      responses:
+        '200':
+          description: Quyết định nhận hoặc từ chối.
+          content:
+            application/json:
+              schema: { $ref: '../schemas/picklecup-integration.schema.json#/$defs/RevalidateResult' }
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404':
+          description: QUOTE_NOT_FOUND.
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '500': { $ref: '#/components/responses/Internal' }
+  /integration/billing/events:
+    post:
+      tags: [Events]
+      operationId: receiveBillingEvent
+      summary: Nhận event Billing đẩy sang (13 §3.2)
+      description: |
+        Kiểm HMAC → INSERT inbox theo eventId (trùng thì bỏ qua) → trả 202 ngay; xử lý nghiệp vụ bất đồng bộ (15 §4.6).
+        PickleCup đăng ký OrderPaid, OrderExpired, OrderCancelled, RefundCompleted; event khác loại vẫn ghi inbox và bỏ qua.
+        Bỏ qua event có aggregateVersion ≤ bản đã xử lý của cùng aggregate.
+      security:
+        - BillingHmac: []
+      parameters:
+        - $ref: '#/components/parameters/BillingSignature'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        description: Ký trên đúng chuỗi byte gốc của body; không parse rồi serialize lại trước khi kiểm chữ ký.
+        content:
+          application/json:
+            schema: { $ref: '../events/any-event.schema.json' }
+      responses:
+        '202':
+          description: Đã ghi inbox (kể cả khi trùng). Không có body.
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401':
+          description: SIGNATURE_INVALID (sai chữ ký, thiếu header hoặc lệch giờ quá 5 phút). Billing không retry vô hạn mà theo lịch 13 §3.2.
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '500': { $ref: '#/components/responses/Internal' }
+components:
+  securitySchemes:
+    EntraApp:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Token app-only của Billing, audience `picklecup-integration-api`, app role `quotes.verify`.
+    BillingHmac:
+      type: apiKey
+      in: header
+      name: X-Billing-Signature
+      description: '`t=<unix giây>,v1=<hex HMAC-SHA256>` theo `../hmac.md`. Hỗ trợ 2 secret cùng lúc.'
+  parameters:
+    QuoteId:
+      name: quoteId
+      in: path
+      required: true
+      schema: { $ref: '../schemas/common.schema.json#/$defs/Uuid' }
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema: { $ref: '../schemas/common.schema.json#/$defs/CorrelationId' }
+    BillingSignature:
+      name: X-Billing-Signature
+      in: header
+      required: true
+      schema: { type: string, pattern: '^t=[0-9]{10},v1=[0-9a-f]{64}(,v1=[0-9a-f]{64})?$' }
+  responses:
+    ValidationFailed:
+      description: VALIDATION_FAILED.
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+    Unauthorized:
+      description: UNAUTHORIZED.
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+    Internal:
+      description: INTERNAL.
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }

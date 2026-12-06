@@ -1,0 +1,17 @@
+{
+  "name": "prodev-aicontract-validate",
+  "private": true,
+  "description": "Kiểm hợp đồng v1: JSON Schema, OpenAPI, ví dụ, vector HMAC. Chạy qua validate.ps1.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "lint:openapi": "redocly lint --config tools/redocly.yaml v1/openapi/billing-service.yaml v1/openapi/picklecup-integration.yaml v1/openapi/sales-service.yaml v1/openapi/admin-access.openapi.json"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.0.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.6.0"
+  }
+}

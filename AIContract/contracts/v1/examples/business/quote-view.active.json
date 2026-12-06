@@ -1,0 +1,29 @@
+{
+  "quoteId": "0193a0ff-7c3e-7003-8b2c-1d2e3f405003",
+  "productCode": "PICKLECUP",
+  "tournamentId": "0193a0ff-7c3e-7001-8b2c-1d2e3f405001",
+  "orderType": "New",
+  "parentOrderId": null,
+  "priceListVersionId": "0193a0ff-7c3e-7004-8b2c-1d2e3f405004",
+  "items": [
+    {
+      "sku": "PICKLECUP.TOURNAMENT.TIER2",
+      "description": "Gói giải đấu bậc 2 (tới 64 trận) — SỐ GIẢ – DEV",
+      "quantity": 1,
+      "unitPrice": 300000,
+      "lineTotal": 300000,
+      "entitlement": {
+        "key": "TournamentTier",
+        "value": "TIER2",
+        "maxMatches": 64
+      }
+    }
+  ],
+  "discount": 0,
+  "discounts": [],
+  "total": 300000,
+  "currency": "VND",
+  "quotedAt": "2026-12-02T03:00:00Z",
+  "expiresAt": "2026-12-02T03:07:00Z",
+  "status": "Active"
+}

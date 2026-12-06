@@ -1,0 +1,5 @@
+{
+  "providerCode": "PAYOS",
+  "returnUrl": "https://picklecup.vn/g/abc/billing/return",
+  "cancelUrl": "https://picklecup.vn/g/abc/billing/cancel"
+}

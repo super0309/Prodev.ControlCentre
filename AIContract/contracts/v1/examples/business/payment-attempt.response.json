@@ -1,0 +1,8 @@
+{
+  "paymentAttemptId": "0193a0ff-7c3e-700d-8b2c-1d2e3f40500d",
+  "status": "Pending",
+  "checkoutUrl": "http://localhost:8080/api/billing/dev/fake-payos/0193a0ff-7c3e-700d-8b2c-1d2e3f40500d",
+  "qrCode": "SO-GIA-DEV-QR",
+  "amount": 300000,
+  "expiresAt": "2026-12-02T03:07:00Z"
+}

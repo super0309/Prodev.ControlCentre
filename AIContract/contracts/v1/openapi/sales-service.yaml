@@ -1,0 +1,104 @@
+openapi: 3.1.0
+info:
+  title: Sales Management — service API v1
+  version: 1.1.0
+  description: |
+    Endpoint Sales mở cho PickleCup và Billing (đặc tả `13` §2, §3.2, §6). Sales **không** nằm trên đường thanh toán: Sales lỗi thì mua và cấp quyền vẫn chạy.
+
+    - Kiểm mã giới thiệu: Entra client credentials, audience `sales-api`, app role `referrals.validate`. PickleCup timeout 2 giây; lỗi hoặc timeout vẫn nhận mã.
+    - Nhận event: chữ ký HMAC `X-Billing-Signature` (xem `../hmac.md`).
+    - Route nhân viên `/v1/...` của Sales FE nằm ngoài file này.
+  x-contract-source: picklecup_mvp2_billing_sales_docs_v0.3/13_INTEGRATION_CONTRACTS.md
+servers:
+  - url: http://127.0.0.1:5310
+    description: DEV, gọi trực tiếp Sales.Api (15 §9)
+paths:
+  /v1/referrals/{code}:
+    get:
+      tags: [Referrals]
+      operationId: checkReferralCode
+      summary: Kiểm mã giới thiệu lúc nhập, không chặn mua (13 §6)
+      security:
+        - EntraApp: []
+      x-required-app-roles: [referrals.validate]
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ReferralCode' }
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Kết quả kiểm. Mã không tồn tại hoặc không hoạt động → valid=false.
+          content:
+            application/json:
+              schema: { $ref: '../schemas/sales.schema.json#/$defs/ReferralCheck' }
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/Internal' }
+  /integration/billing/events:
+    post:
+      tags: [Events]
+      operationId: receiveBillingEvent
+      summary: Nhận event Billing đẩy sang (13 §3.2)
+      description: |
+        Kiểm HMAC → INSERT inbox theo eventId (trùng thì bỏ qua) → trả 202 ngay; xử lý sau (15 §4.6).
+        Sales đăng ký OrderCreated, OrderPaid, OrderExpired, OrderCancelled, RefundCompleted.
+      security:
+        - BillingHmac: []
+      parameters:
+        - name: X-Billing-Signature
+          in: header
+          required: true
+          schema: { type: string, pattern: '^t=[0-9]{10},v1=[0-9a-f]{64}(,v1=[0-9a-f]{64})?$' }
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        description: Ký trên đúng chuỗi byte gốc của body.
+        content:
+          application/json:
+            schema: { $ref: '../events/any-event.schema.json' }
+      responses:
+        '202':
+          description: Đã ghi inbox (kể cả khi trùng). Không có body.
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401':
+          description: SIGNATURE_INVALID.
+          content:
+            application/problem+json:
+              schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+        '500': { $ref: '#/components/responses/Internal' }
+components:
+  securitySchemes:
+    EntraApp:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Token app-only của PickleCup, audience `sales-api`, app role `referrals.validate`.
+    BillingHmac:
+      type: apiKey
+      in: header
+      name: X-Billing-Signature
+      description: '`t=<unix giây>,v1=<hex HMAC-SHA256>` theo `../hmac.md`.'
+  parameters:
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema: { $ref: '../schemas/common.schema.json#/$defs/CorrelationId' }
+  responses:
+    ValidationFailed:
+      description: VALIDATION_FAILED.
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+    Unauthorized:
+      description: UNAUTHORIZED.
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
+    Internal:
+      description: INTERNAL.
+      content:
+        application/problem+json:
+          schema: { $ref: '../schemas/common.schema.json#/$defs/ProblemDetails' }
