@@ -1,0 +1,217 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PickleCup Portal — admin app access",
+    "version": "1.0.0",
+    "description": "Authenticated identity and role projection on the admin host, with an access token for the target Entra resource."
+  },
+  "security": [
+    {
+      "entraAccessToken": []
+    }
+  ],
+  "paths": {
+    "/api/picklecup-admin/v1/me": {
+      "get": {
+        "operationId": "getPickleCupAdminMe",
+        "summary": "Get PickleCup Admin employee identity and access",
+        "x-entra-resource": "picklecup-admin-api",
+        "x-upstream-path": "/v1/me",
+        "x-employee-roles": [
+          "PickleCup.Admin",
+          "PickleCup.SuperAdmin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Employee has at least one allowed role for this application.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminIdentity"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/billing-admin/v1/me": {
+      "get": {
+        "operationId": "getBillingAdminMe",
+        "summary": "Get Billing Centre employee identity and access",
+        "x-entra-resource": "billing-api",
+        "x-upstream-path": "/admin/v1/me",
+        "x-employee-roles": [
+          "Billing.Viewer",
+          "Billing.Accountant",
+          "Billing.RefundApprover",
+          "Company.Director"
+        ],
+        "responses": {
+          "200": {
+            "description": "Employee has at least one allowed role for this application.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminIdentity"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/sales/v1/me": {
+      "get": {
+        "operationId": "getSalesMe",
+        "summary": "Get Sale Management employee identity and access",
+        "x-entra-resource": "sales-api",
+        "x-upstream-path": "/v1/me",
+        "x-employee-roles": [
+          "Sales.Rep",
+          "Sales.Lead",
+          "Sales.Manager",
+          "Sales.Admin",
+          "Company.Director"
+        ],
+        "responses": {
+          "200": {
+            "description": "Employee has at least one allowed role for this application.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminIdentity"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "entraAccessToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Delegated employee access token for this operation's Entra resource."
+      }
+    },
+    "schemas": {
+      "AdminIdentity": {
+        "type": "object",
+        "required": [
+          "oid",
+          "tid",
+          "displayName",
+          "roles"
+        ],
+        "properties": {
+          "oid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "roles": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            },
+            "description": "Allowed employee roles for the API."
+          }
+        },
+        "additionalProperties": true
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string"
+          },
+          "correlationId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Authentication is missing, expired, or invalid for this API.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Valid identity lacks delegated employee access for this API.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "API is temporarily unable to check access.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      }
+    }
+  }
+}
