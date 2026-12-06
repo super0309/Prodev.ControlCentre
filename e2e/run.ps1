@@ -34,6 +34,8 @@ foreach ($f in "h1", "m1", "m2", "m3") { $all += @(. (Join-Path $PSScriptRoot "s
 
 $want = switch ($Milestone) { "H1" { @("H1") } "M1" { @("M1") } "M2" { @("M1", "M2") } "M3" { @("M1", "M2", "M3") } }
 $selected = @($all | Where-Object { $want -contains $_.Milestone })
+# "powershell -File run.ps1 -Only A,B" passes one string "A,B": split it.
+if ($Only) { $Only = @($Only | ForEach-Object { $_ -split "," } | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
 if ($Only) { $selected = @($selected | Where-Object { $Only -contains $_.Id }) }
 
 if ($List) {
