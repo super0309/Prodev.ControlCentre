@@ -18,6 +18,9 @@ $root = Split-Path -Parent $repo          # E:\Project\PickleCup
 $fixtures = Join-Path $PSScriptRoot 'dev-fixtures.json'
 $contracts = Join-Path $repo 'AIContract\contracts\v1'
 
+# Portal Shell: DEV sign-in with fake staff (fixture) unless PRODEV_SHELL_MODE=entra and public/config.json is filled.
+$shellCmd = if ($env:PRODEV_SHELL_MODE -eq 'entra') { 'npm start' } else { 'npm run start:fixture' }
+
 # Ports: 15 sec.9. Paths: 15 sec.3. A frontend is served under its Nginx path (ng serve --serve-path).
 $apps = @(
     @{ Name = 'PickleCup.Api';       Kind = 'api';    Port = 5098; Dir = 'PickleCup.App\src\backend\PickleCup.Api' }
@@ -28,7 +31,7 @@ $apps = @(
     @{ Name = 'Sales.Api';           Kind = 'api';    Port = 5310; Dir = 'SaleManagement\src\backend\Sales.Api' }
     @{ Name = 'Sales.Worker';        Kind = 'worker';              Dir = 'SaleManagement\src\backend\Sales.Worker' }
     @{ Name = 'picklecup-web';       Kind = 'web';    Port = 4200; Dir = 'PickleCup.App\src\frontend';                Path = '/' }
-    @{ Name = 'portal-shell';        Kind = 'web';    Port = 4300; Dir = (Join-Path (Split-Path -Leaf $repo) 'src\portal-shell'); Path = '/' }
+    @{ Name = 'portal-shell';        Kind = 'web';    Port = 4300; Dir = (Join-Path (Split-Path -Leaf $repo) 'src\portal-shell'); Path = '/'; Cmd = $shellCmd }
     @{ Name = 'picklecup-admin';     Kind = 'web';    Port = 4310; Dir = 'Portal.PickleCup.Admin';                    Path = '/picklecup/' }
     @{ Name = 'billing-admin';       Kind = 'web';    Port = 4320; Dir = 'BillingCentre\src\frontend\billing-admin';  Path = '/billing/' }
     @{ Name = 'sales-app';           Kind = 'web';    Port = 4330; Dir = 'SaleManagement\src\frontend\sales-app';     Path = '/sales/' }
@@ -73,7 +76,7 @@ foreach ($a in $selected) {
         'worker' { $cmd = 'dotnet run --project .' }
         'web' {
             if (-not (Test-Path (Join-Path $dir 'node_modules'))) { Write-Output "skip   $($a.Name) (run the package install in $dir first)"; continue }
-            $cmd = "npx ng serve --host 127.0.0.1 --port $($a.Port) --serve-path $($a.Path)"
+            $cmd = if ($a.Cmd) { $a.Cmd } else { "npx ng serve --host 127.0.0.1 --port $($a.Port) --serve-path $($a.Path)" }
         }
     }
     $title = "`$Host.UI.RawUI.WindowTitle = 'DEV $($a.Name)'"

@@ -1,0 +1,10 @@
+{
+  "tenantId": "",
+  "clientId": "",
+  "scopes": {
+    "PICKLECUP_ADMIN": "",
+    "BILLING_ADMIN": "",
+    "SALES": ""
+  },
+  "idleMinutes": 30
+}

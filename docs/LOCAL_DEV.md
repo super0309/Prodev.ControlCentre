@@ -32,7 +32,7 @@ powershell -NoProfile -File local\nginx.ps1 start  # Nginx DEV: 8080 và 8081
 
 | Path | Tới | Ghi chú |
 |---|---|---|
-| `/` | portal-shell `127.0.0.1:4300` | Chưa chạy: `/` hiện trang chờ, path khác 404 |
+| `/` | portal-shell `127.0.0.1:4300` (đăng nhập nhân viên, `src/portal-shell`) | Chưa chạy: `/` hiện trang chờ, path khác 404 |
 | `/picklecup/`, `/billing/`, `/sales/` | 4310, 4320, 4330 | `ng serve --serve-path /<app>/`; chưa chạy: trang chờ |
 | `/api/picklecup-admin/` | `5110/` | Admin API PickleCup |
 | `/api/billing-admin/` | `5210/admin/` | Billing giữ prefix nội bộ `/admin` |
@@ -105,3 +105,11 @@ Thứ tự khuyến nghị: SQL → `init-db.ps1` → migration của từng h�
 | Dev server Angular báo host không hợp lệ | Nginx gửi `Host: localhost:8080`; thêm `localhost` vào `allowedHosts` nếu cần |
 | Lỗi đăng nhập `sqlcmd` | Tài khoản Windows chưa có quyền trên SQL: thêm vào `sysadmin` trên máy dev, hoặc đặt `PRODEV_SQL_SERVER` |
 | Log Nginx | `local\.nginx-runtime\logs\access.log` (có `corr=` để tra theo correlationId), `error.log` |
+
+## Đăng nhập Portal Shell trên DEV
+
+```powershell
+cd src\portal-shell; npm ci; npm run start:fixture
+```
+
+Mở http://localhost:8080/ và chọn một nhân viên DEV hoặc một kịch bản Shell. Chi tiết ở [`src/portal-shell/README.md`](../src/portal-shell/README.md). Chọn "Gọi API thật qua Nginx" để Shell gửi DevAuth tới `/api/<app>/v1/me` của các API đang chạy.
