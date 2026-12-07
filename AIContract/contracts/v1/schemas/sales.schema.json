@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.prodev.vn/v1/schemas/sales.schema.json",
+  "title": "Sales service API v1 — kiểm mã giới thiệu (13 §6)",
+  "$defs": {
+    "ReferralCheck": {
+      "description": "Kiểm lúc nhập, không chặn mua. Mã không tồn tại hoặc không hoạt động → 200 valid=false (không dùng 404). Không trả tên Sales/CTV cá nhân; displayName là tên nhóm.",
+      "type": "object",
+      "required": ["valid"],
+      "properties": {
+        "valid": { "type": "boolean" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 200 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "valid": { "const": false } } },
+          "then": { "not": { "required": ["displayName"] } }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

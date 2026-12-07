@@ -1,0 +1,8 @@
+{
+  "orderId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+  "orderCode": "PC-2026-000123",
+  "status": "PendingPayment",
+  "total": 300000,
+  "currency": "VND",
+  "expiresAt": "2026-12-02T03:07:00Z"
+}

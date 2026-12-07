@@ -1,0 +1,11 @@
+{
+  "orderId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+  "scope": "OrderChain",
+  "reason": "SystemError",
+  "note": "Lỗi tính số trận khiến BTC trả sai bậc",
+  "requestedBy": {
+    "source": "Internal",
+    "internalUserId": "0193a0ff-7c3e-7011-8b2c-1d2e3f405011",
+    "tenantId": "0193a0ff-7c3e-7012-8b2c-1d2e3f405012"
+  }
+}

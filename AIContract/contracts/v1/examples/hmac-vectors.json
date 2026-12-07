@@ -1,0 +1,23 @@
+{
+  "algorithm": "HMAC-SHA256",
+  "signedPayload": "<t> + '.' + rawBody (UTF-8 bytes)",
+  "vectors": [
+    {
+      "name": "ascii-body-one-secret",
+      "secret": "dev-hmac-secret-1-SO-GIA-DEV",
+      "t": 1764645300,
+      "bodyUtf8": "{\"eventId\":\"0193a200-0000-7002-9000-000000000002\",\"eventType\":\"OrderPaid\",\"version\":1}",
+      "bodySha256": "b9d4bdd8b418f821210d71d4e474bcd291fe0971c7cdfc7d164b9ba7536dae04",
+      "expectedHeader": "t=1764645300,v1=4d06fd2102a3b4e3d409d80265806a7785e834c534cc3026d98335f8c2fad182"
+    },
+    {
+      "name": "vietnamese-body-two-secrets-rotation",
+      "secret": "dev-hmac-secret-1-SO-GIA-DEV",
+      "secondarySecret": "dev-hmac-secret-2-SO-GIA-DEV",
+      "t": 1764900000,
+      "bodyUtf8": "{\"note\":\"Giải Mở rộng Hà Nội\"}",
+      "bodySha256": "e07bb2a871f2eb3884a3c7b8228cf84b93eb34d86209321504b892ca04fc1c0f",
+      "expectedHeader": "t=1764900000,v1=36f0e551e8bec5daf446d7e0779da2164c232d8c6ccf7a357cf9e6161f821f4e,v1=9a84f6a52c50fd06fbcfe72a854d8e663e06b1b0d16c0e422d213ec53e8fe155"
+    }
+  ]
+}

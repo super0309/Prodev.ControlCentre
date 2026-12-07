@@ -1,0 +1,9 @@
+{
+  "refundId": "0193a0ff-7c3e-700f-8b2c-1d2e3f40500f",
+  "refundCode": "RF-2026-000045",
+  "rootOrderId": "0193a0ff-7c3e-7005-8b2c-1d2e3f405005",
+  "status": "Requested",
+  "amount": 500000,
+  "currency": "VND",
+  "requestedAt": "2026-12-06T07:00:00Z"
+}

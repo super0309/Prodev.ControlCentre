@@ -1,0 +1,55 @@
+{
+  "eventId": "0193a200-0000-7004-9000-000000000004",
+  "eventType": "OrderPaid",
+  "version": 1,
+  "occurredAt": "2026-12-06T02:05:00Z",
+  "producer": "billing",
+  "productCode": "PICKLECUP",
+  "correlationId": "c0ffee-0004",
+  "causationId": null,
+  "aggregateType": "Order",
+  "aggregateId": "0193a0ff-7c3e-7009-8b2c-1d2e3f405009",
+  "aggregateVersion": 3,
+  "data": {
+    "orderId": "0193a0ff-7c3e-7009-8b2c-1d2e3f405009",
+    "orderCode": "PC-2026-000131",
+    "orderType": "New",
+    "parentOrderId": null,
+    "source": {
+      "refType": "Tournament",
+      "refId": "0193a0ff-7c3e-700a-8b2c-1d2e3f40500a"
+    },
+    "buyer": {
+      "productUserId": "0193a0ff-7c3e-700b-8b2c-1d2e3f40500b"
+    },
+    "quoteId": "0193a0ff-7c3e-7008-8b2c-1d2e3f405008",
+    "priceListVersionId": "0193a0ff-7c3e-7004-8b2c-1d2e3f405004",
+    "items": [
+      {
+        "sku": "PICKLECUP.TOURNAMENT.TIER1",
+        "quantity": 1,
+        "lineTotal": 150000,
+        "entitlement": {
+          "key": "TournamentTier",
+          "value": "TIER1",
+          "maxMatches": 32
+        }
+      }
+    ],
+    "discount": 30000,
+    "discounts": [
+      {
+        "campaignId": "0193a0ff-7c3e-700c-8b2c-1d2e3f40500c",
+        "campaignCode": "TET2027",
+        "campaignVersion": 1,
+        "couponCode": null,
+        "amount": 30000
+      }
+    ],
+    "total": 120000,
+    "paidAmount": 120000,
+    "currency": "VND",
+    "paidAt": "2026-12-06T02:05:00Z",
+    "salesAttribution": null
+  }
+}

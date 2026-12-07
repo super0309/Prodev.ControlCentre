@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.prodev.vn/v1/schemas/common.schema.json",
+  "title": "Kiểu dùng chung cho hợp đồng tích hợp v1 (13 §1)",
+  "description": "Nguồn: đặc tả 13. Schema chặt (unevaluatedProperties=false) để contract test bắt lệch DTO. Khi chạy thật, bên nhận vẫn phải bỏ qua trường lạ (13 §1).",
+  "$defs": {
+    "Uuid": {
+      "description": "UUID, khuyến nghị v7 (13 §1).",
+      "type": "string",
+      "format": "uuid"
+    },
+    "NullableUuid": {
+      "anyOf": [{ "$ref": "#/$defs/Uuid" }, { "type": "null" }]
+    },
+    "UtcTimestamp": {
+      "description": "ISO 8601 UTC, kết thúc bằng Z (13 §1).",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "CorrelationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "ProductCode": {
+      "description": "Mã sản phẩm. v1 chỉ có PICKLECUP.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,31}$"
+    },
+    "Currency": {
+      "type": "string",
+      "const": "VND"
+    },
+    "Amount": {
+      "description": "Số nguyên VND, không thập phân (13 §1).",
+      "type": "integer",
+      "minimum": 0
+    },
+    "PositiveAmount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "OrderType": {
+      "description": "Renewal giữ chỗ, chưa dùng ở MVP2 (13 §6, C-09).",
+      "type": "string",
+      "enum": ["New", "Upgrade", "Renewal"]
+    },
+    "OrderStatus": {
+      "description": "15 §6.1.",
+      "type": "string",
+      "enum": ["PendingPayment", "Paid", "Expired", "Cancelled", "Refunded", "PartiallyRefunded"]
+    },
+    "PaymentAttemptStatus": {
+      "description": "15 §6.1.",
+      "type": "string",
+      "enum": ["Created", "Pending", "Succeeded", "Failed", "Expired", "Cancelled"]
+    },
+    "ProviderCode": {
+      "type": "string",
+      "enum": ["PAYOS"]
+    },
+    "FulfillmentStatus": {
+      "type": "string",
+      "enum": ["None", "Granted", "Failed"]
+    },
+    "RefundReason": {
+      "description": "Lý do hoàn mà Billing thực hiện (15 §6.1).",
+      "type": "string",
+      "enum": ["SystemError", "Duplicate", "Overpayment", "LatePayment"]
+    },
+    "RefundStatus": {
+      "description": "15 §6.1.",
+      "type": "string",
+      "enum": ["Requested", "Approved", "Executing", "Completed", "Rejected", "OnHold", "Failed"]
+    },
+    "EntitlementAction": {
+      "type": "string",
+      "enum": ["ConvertToManualGrant", "None"]
+    },
+    "Source": {
+      "description": "Đối tượng được mua trong sản phẩm. PickleCup: refType = Tournament.",
+      "type": "object",
+      "required": ["refType", "refId"],
+      "properties": {
+        "refType": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{1,63}$" },
+        "refId": { "$ref": "#/$defs/Uuid" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 300 }
+      },
+      "unevaluatedProperties": false
+    },
+    "SourceRef": {
+      "description": "Source không có displayName, dùng trong event.",
+      "type": "object",
+      "required": ["refType", "refId"],
+      "properties": {
+        "refType": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{1,63}$" },
+        "refId": { "$ref": "#/$defs/Uuid" }
+      },
+      "unevaluatedProperties": false
+    },
+    "BuyerRef": {
+      "type": "object",
+      "required": ["productUserId"],
+      "properties": {
+        "productUserId": { "$ref": "#/$defs/Uuid" }
+      },
+      "unevaluatedProperties": false
+    },
+    "BuyerContact": {
+      "description": "PII tối thiểu (13 §8). Chỉ có trong CreateOrder và OrderCreated gửi Sales. Hiển thị cho CTV theo C-08.",
+      "type": "object",
+      "required": ["productUserId", "displayName"],
+      "properties": {
+        "productUserId": { "$ref": "#/$defs/Uuid" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "pattern": "^\\+[1-9][0-9]{7,14}$" }
+      },
+      "unevaluatedProperties": false
+    },
+    "Entitlement": {
+      "description": "Quyền sẽ cấp. PickleCup: key = TournamentTier, value = mã bậc, maxMatches = trần số trận.",
+      "type": "object",
+      "required": ["key", "value"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{1,63}$" },
+        "value": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "maxMatches": { "type": "integer", "minimum": 1 }
+      },
+      "unevaluatedProperties": false
+    },
+    "Sku": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+(\\.[A-Z0-9_]+)+$",
+      "maxLength": 100
+    },
+    "OrderItem": {
+      "type": "object",
+      "required": ["sku", "description", "quantity", "unitPrice", "lineTotal", "entitlement"],
+      "properties": {
+        "sku": { "$ref": "#/$defs/Sku" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "unitPrice": { "$ref": "#/$defs/Amount" },
+        "lineTotal": { "$ref": "#/$defs/Amount" },
+        "entitlement": { "$ref": "#/$defs/Entitlement" }
+      },
+      "unevaluatedProperties": false
+    },
+    "OrderItemSummary": {
+      "description": "Dòng đơn rút gọn trong OrderPaid (13 §5.1).",
+      "type": "object",
+      "required": ["sku", "lineTotal", "entitlement"],
+      "properties": {
+        "sku": { "$ref": "#/$defs/Sku" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "lineTotal": { "$ref": "#/$defs/Amount" },
+        "entitlement": { "$ref": "#/$defs/Entitlement" }
+      },
+      "unevaluatedProperties": false
+    },
+    "Discount": {
+      "description": "Một dòng giảm giá theo chiến dịch (13 §4.1, 02 F7).",
+      "type": "object",
+      "required": ["campaignId", "campaignCode", "campaignVersion", "amount"],
+      "properties": {
+        "campaignId": { "$ref": "#/$defs/Uuid" },
+        "campaignCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "campaignVersion": { "type": "integer", "minimum": 1 },
+        "couponCode": { "type": ["string", "null"], "maxLength": 64 },
+        "amount": { "$ref": "#/$defs/PositiveAmount" }
+      },
+      "unevaluatedProperties": false
+    },
+    "ReferralCode": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]{3,32}$"
+    },
+    "SalesAttribution": {
+      "description": "Tùy chọn (C-04). Billing đóng băng nguyên trạng, không kiểm. inherited=true khi mã kế thừa từ đơn gốc (C-05).",
+      "type": "object",
+      "required": ["referralCode"],
+      "properties": {
+        "referralCode": { "$ref": "#/$defs/ReferralCode" },
+        "inherited": { "type": "boolean" },
+        "capturedAt": { "$ref": "#/$defs/UtcTimestamp" }
+      },
+      "unevaluatedProperties": false
+    },
+    "NullableSalesAttribution": {
+      "anyOf": [{ "$ref": "#/$defs/SalesAttribution" }, { "type": "null" }]
+    },
+    "QuoteRef": {
+      "type": "object",
+      "required": ["quoteId", "priceListVersionId", "quotedAt", "expiresAt"],
+      "properties": {
+        "quoteId": { "$ref": "#/$defs/Uuid" },
+        "priceListVersionId": { "$ref": "#/$defs/Uuid" },
+        "quotedAt": { "$ref": "#/$defs/UtcTimestamp" },
+        "expiresAt": { "$ref": "#/$defs/UtcTimestamp" }
+      },
+      "unevaluatedProperties": false
+    },
+    "ErrorCode": {
+      "description": "Mã lỗi ổn định (13 §9). SIGNATURE_INVALID và QUOTE_NOT_FOUND bổ sung ở PF-01B cho endpoint nhận event và tra báo giá.",
+      "type": "string",
+      "enum": [
+        "VALIDATION_FAILED",
+        "UNAUTHORIZED",
+        "FORBIDDEN_PRODUCT",
+        "SIGNATURE_INVALID",
+        "ORDER_NOT_FOUND",
+        "QUOTE_NOT_FOUND",
+        "IDEMPOTENCY_CONFLICT",
+        "ORDER_STATE_CONFLICT",
+        "QUOTE_EXPIRED",
+        "AMOUNT_MISMATCH",
+        "PARENT_ORDER_INVALID",
+        "QUOTE_MISMATCH",
+        "QUOTE_INVALID",
+        "QUOTE_VERIFY_UNAVAILABLE",
+        "REFUND_NOT_ALLOWED",
+        "PROVIDER_UNAVAILABLE",
+        "INTERNAL"
+      ]
+    },
+    "ProblemDetails": {
+      "description": "RFC 9457 + code + correlationId (13 §9). errors dùng cho VALIDATION_FAILED.",
+      "type": "object",
+      "required": ["type", "title", "status", "code", "correlationId"],
+      "properties": {
+        "type": { "type": "string", "format": "uri" },
+        "title": { "type": "string", "minLength": 1 },
+        "status": { "type": "integer", "minimum": 400, "maximum": 599 },
+        "code": { "$ref": "#/$defs/ErrorCode" },
+        "correlationId": { "$ref": "#/$defs/CorrelationId" },
+        "detail": { "type": "string" },
+        "instance": { "type": "string" },
+        "errors": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

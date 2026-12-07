@@ -33,4 +33,4 @@ PF-03 và PF-05 dùng ảnh PRODEV Control Centre làm mẫu cho trang chọn ap
 
 ## Phạm vi bản bàn giao
 
-Hợp đồng máy đọc được của bản này bao phủ ba endpoint kiểm quyền Portal. Hợp đồng nghiệp vụ tại đặc tả `13` tiếp tục có hiệu lực. Việc bổ sung OpenAPI và event schema nghiệp vụ là phần PF-01B, được đánh dấu riêng trong [ma trận](contracts/v1/HANDOFF_MATRIX.md).
+Hợp đồng `contracts/v1` phiên bản **1.1.0** gồm ba endpoint kiểm quyền Portal (PF-01A) và hợp đồng nghiệp vụ PickleCup ↔ Billing ↔ Sales (PF-01B): OpenAPI, JSON Schema của 5 event, mẫu và vector HMAC. Đặc tả `13` vẫn là nguồn nghiệp vụ; chỗ `13` chưa nói rõ được liệt kê trong `from-pf/PF-MSG-0002`. Kiểm cả bộ bằng `contracts/validate.ps1`, hướng dẫn viết contract test ở [contracts/README.md](contracts/README.md).

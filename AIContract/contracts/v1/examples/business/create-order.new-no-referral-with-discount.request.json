@@ -1,0 +1,47 @@
+{
+  "productCode": "PICKLECUP",
+  "orderType": "New",
+  "source": {
+    "refType": "Tournament",
+    "refId": "0193a0ff-7c3e-700a-8b2c-1d2e3f40500a",
+    "displayName": "Giải CLB Cầu Giấy"
+  },
+  "buyer": {
+    "productUserId": "0193a0ff-7c3e-700b-8b2c-1d2e3f40500b",
+    "displayName": "Trần Thị B",
+    "email": "btc.b@example.com"
+  },
+  "quote": {
+    "quoteId": "0193a0ff-7c3e-7008-8b2c-1d2e3f405008",
+    "priceListVersionId": "0193a0ff-7c3e-7004-8b2c-1d2e3f405004",
+    "quotedAt": "2026-12-06T02:00:00Z",
+    "expiresAt": "2026-12-06T02:07:00Z"
+  },
+  "items": [
+    {
+      "sku": "PICKLECUP.TOURNAMENT.TIER1",
+      "description": "Gói giải đấu bậc 1 (tới 32 trận) — SỐ GIẢ – DEV",
+      "quantity": 1,
+      "unitPrice": 150000,
+      "lineTotal": 150000,
+      "entitlement": {
+        "key": "TournamentTier",
+        "value": "TIER1",
+        "maxMatches": 32
+      }
+    }
+  ],
+  "discount": 30000,
+  "discounts": [
+    {
+      "campaignId": "0193a0ff-7c3e-700c-8b2c-1d2e3f40500c",
+      "campaignCode": "TET2027",
+      "campaignVersion": 1,
+      "couponCode": null,
+      "amount": 30000
+    }
+  ],
+  "total": 120000,
+  "currency": "VND",
+  "termsVersion": "2026-12-01"
+}

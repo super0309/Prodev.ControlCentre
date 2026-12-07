@@ -1,0 +1,30 @@
+{
+  "eventId": "0193a200-0000-7005-9000-000000000005",
+  "eventType": "OrderExpired",
+  "version": 1,
+  "occurredAt": "2026-12-06T01:07:01Z",
+  "producer": "billing",
+  "productCode": "PICKLECUP",
+  "correlationId": "c0ffee-0005",
+  "causationId": null,
+  "aggregateType": "Order",
+  "aggregateId": "0193a0ff-7c3e-7014-8b2c-1d2e3f405014",
+  "aggregateVersion": 2,
+  "data": {
+    "orderId": "0193a0ff-7c3e-7014-8b2c-1d2e3f405014",
+    "orderCode": "PC-2026-000141",
+    "orderType": "New",
+    "parentOrderId": null,
+    "source": {
+      "refType": "Tournament",
+      "refId": "0193a0ff-7c3e-700a-8b2c-1d2e3f40500a"
+    },
+    "buyer": {
+      "productUserId": "0193a0ff-7c3e-700b-8b2c-1d2e3f40500b"
+    },
+    "quoteId": "0193a0ff-7c3e-7013-8b2c-1d2e3f405013",
+    "total": 150000,
+    "currency": "VND",
+    "expiredAt": "2026-12-06T01:07:00Z"
+  }
+}

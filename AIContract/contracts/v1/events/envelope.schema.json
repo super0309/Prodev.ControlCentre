@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.prodev.vn/v1/events/envelope.schema.json",
+  "title": "Phong bì sự kiện v1 (13 §3.1)",
+  "description": "Consumer bỏ qua event có aggregateVersion ≤ bản đã xử lý của cùng aggregate. Schema này không đóng (không có unevaluatedProperties) để từng event mở rộng; schema từng event mới đóng.",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "version",
+    "occurredAt",
+    "producer",
+    "productCode",
+    "correlationId",
+    "aggregateType",
+    "aggregateId",
+    "aggregateVersion",
+    "data"
+  ],
+  "properties": {
+    "eventId": {
+      "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+    },
+    "eventType": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]{2,63}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "occurredAt": {
+      "$ref": "../schemas/common.schema.json#/$defs/UtcTimestamp"
+    },
+    "producer": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "productCode": {
+      "$ref": "../schemas/common.schema.json#/$defs/ProductCode"
+    },
+    "correlationId": {
+      "$ref": "../schemas/common.schema.json#/$defs/CorrelationId"
+    },
+    "causationId": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "aggregateType": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]{1,63}$"
+    },
+    "aggregateId": {
+      "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+    },
+    "aggregateVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}

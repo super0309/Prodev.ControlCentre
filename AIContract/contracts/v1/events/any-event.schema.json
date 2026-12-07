@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.prodev.vn/v1/events/any-event.schema.json",
+  "title": "Mọi event v1 mà Billing đẩy hoặc trả trong feed",
+  "oneOf": [
+    {
+      "$ref": "OrderCreated.v1.schema.json"
+    },
+    {
+      "$ref": "OrderPaid.v1.schema.json"
+    },
+    {
+      "$ref": "OrderExpired.v1.schema.json"
+    },
+    {
+      "$ref": "OrderCancelled.v1.schema.json"
+    },
+    {
+      "$ref": "RefundCompleted.v1.schema.json"
+    }
+  ]
+}

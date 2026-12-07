@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.prodev.vn/v1/events/RefundCompleted.v1.schema.json",
+  "title": "RefundCompleted v1",
+  "description": "13 §5.2: hoàn tiền đã thực hiện xong. aggregateType=Order, aggregateId=rootOrderId để thứ tự xử lý theo cùng chuỗi đơn với OrderPaid. Sales ghi bút toán âm cho mọi orderId.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "RefundCompleted"
+    },
+    "version": {
+      "const": 1
+    },
+    "producer": {
+      "const": "billing"
+    },
+    "aggregateType": {
+      "const": "Order"
+    },
+    "data": {
+      "$ref": "#/$defs/Data"
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "Data": {
+      "type": "object",
+      "required": [
+        "refundId",
+        "rootOrderId",
+        "orders",
+        "totalRefunded",
+        "currency",
+        "reason",
+        "entitlementAction",
+        "completedAt"
+      ],
+      "properties": {
+        "refundId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        "refundCode": {
+          "type": "string",
+          "pattern": "^RF-[0-9]{4}-[0-9]{6,}$"
+        },
+        "rootOrderId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        "orders": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "orderId",
+              "refundedAmount"
+            ],
+            "properties": {
+              "orderId": {
+                "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+              },
+              "refundedAmount": {
+                "$ref": "../schemas/common.schema.json#/$defs/PositiveAmount"
+              }
+            },
+            "unevaluatedProperties": false
+          }
+        },
+        "totalRefunded": {
+          "$ref": "../schemas/common.schema.json#/$defs/PositiveAmount"
+        },
+        "currency": {
+          "$ref": "../schemas/common.schema.json#/$defs/Currency"
+        },
+        "reason": {
+          "$ref": "../schemas/common.schema.json#/$defs/RefundReason"
+        },
+        "entitlementAction": {
+          "$ref": "../schemas/common.schema.json#/$defs/EntitlementAction"
+        },
+        "completedAt": {
+          "$ref": "../schemas/common.schema.json#/$defs/UtcTimestamp"
+        }
+      },
+      "unevaluatedProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "reason": {
+                "const": "SystemError"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "entitlementAction": {
+                "const": "ConvertToManualGrant"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "entitlementAction": {
+                "const": "None"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

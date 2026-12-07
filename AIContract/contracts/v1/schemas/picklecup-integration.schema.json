@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.prodev.vn/v1/schemas/picklecup-integration.schema.json",
+  "title": "PickleCup integration API v1 — đối chiếu báo giá (13 §4.1 lớp 3, §10)",
+  "$defs": {
+    "QuoteStatus": {
+      "type": "string",
+      "enum": [
+        "Active",
+        "Expired",
+        "Superseded"
+      ]
+    },
+    "QuoteView": {
+      "description": "Báo giá đang lưu trong PickleCup DB (13 §4.1 lớp 3). Billing so từng trường với CreateOrder; lệch → 422 QUOTE_MISMATCH; status khác Active → 422 QUOTE_INVALID.",
+      "type": "object",
+      "required": [
+        "quoteId",
+        "productCode",
+        "tournamentId",
+        "orderType",
+        "parentOrderId",
+        "priceListVersionId",
+        "items",
+        "discount",
+        "discounts",
+        "total",
+        "currency",
+        "quotedAt",
+        "expiresAt",
+        "status"
+      ],
+      "properties": {
+        "quoteId": {
+          "$ref": "common.schema.json#/$defs/Uuid"
+        },
+        "productCode": {
+          "$ref": "common.schema.json#/$defs/ProductCode"
+        },
+        "tournamentId": {
+          "$ref": "common.schema.json#/$defs/Uuid",
+          "description": "So với CreateOrder.source.refId."
+        },
+        "orderType": {
+          "$ref": "common.schema.json#/$defs/OrderType"
+        },
+        "parentOrderId": {
+          "$ref": "common.schema.json#/$defs/NullableUuid"
+        },
+        "priceListVersionId": {
+          "$ref": "common.schema.json#/$defs/Uuid"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/OrderItem"
+          }
+        },
+        "discount": {
+          "$ref": "common.schema.json#/$defs/Amount"
+        },
+        "discounts": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Discount"
+          }
+        },
+        "total": {
+          "$ref": "common.schema.json#/$defs/PositiveAmount"
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/Currency"
+        },
+        "quotedAt": {
+          "$ref": "common.schema.json#/$defs/UtcTimestamp"
+        },
+        "expiresAt": {
+          "$ref": "common.schema.json#/$defs/UtcTimestamp"
+        },
+        "status": {
+          "$ref": "#/$defs/QuoteStatus"
+        },
+        "transferredFromRefId": {
+          "$ref": "common.schema.json#/$defs/Uuid",
+          "description": "Chỉ có khi gói đã chuyển giải (02 F-TRANSFER)."
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "RevalidateRequest": {
+      "description": "13 §10 (C-06): Billing đã nhận tiền cho đơn đã hết hạn và đã tự kiểm điều kiện 3 (tiền về trong LatePaymentWindowHours, cấu hình Billing 15 §6.1). Quá cửa sổ thì Billing tự hoàn, không gọi endpoint này.",
+      "type": "object",
+      "required": [
+        "orderId",
+        "paidAmount",
+        "currency",
+        "paidAt",
+        "orderExpiredAt"
+      ],
+      "properties": {
+        "orderId": {
+          "$ref": "common.schema.json#/$defs/Uuid"
+        },
+        "paidAmount": {
+          "$ref": "common.schema.json#/$defs/PositiveAmount"
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/Currency"
+        },
+        "paidAt": {
+          "$ref": "common.schema.json#/$defs/UtcTimestamp"
+        },
+        "orderExpiredAt": {
+          "$ref": "common.schema.json#/$defs/UtcTimestamp"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "RevalidateResult": {
+      "description": "PickleCup kiểm điều kiện 1 (giá và bậc y như báo giá cũ) và 2 (giải chưa có quyền từ đơn khác) của 13 §10. Reject kèm rejectReason; Billing tự hoàn 100% (reason=LatePayment).",
+      "type": "object",
+      "required": [
+        "quoteId",
+        "decision",
+        "evaluatedAt"
+      ],
+      "properties": {
+        "quoteId": {
+          "$ref": "common.schema.json#/$defs/Uuid"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "Accept",
+            "Reject"
+          ]
+        },
+        "rejectReason": {
+          "type": "string",
+          "enum": [
+            "PriceOrTierChanged",
+            "AlreadyEntitled",
+            "TournamentUnavailable"
+          ]
+        },
+        "evaluatedAt": {
+          "$ref": "common.schema.json#/$defs/UtcTimestamp"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "Reject"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rejectReason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "rejectReason"
+              ]
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

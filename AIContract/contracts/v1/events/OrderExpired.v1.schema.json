@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.prodev.vn/v1/events/OrderExpired.v1.schema.json",
+  "title": "OrderExpired v1",
+  "description": "13 §5: hết hạn chưa trả. PickleCup dọn màn hình chờ; Sales ghi nhận.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "OrderExpired"
+    },
+    "version": {
+      "const": 1
+    },
+    "producer": {
+      "const": "billing"
+    },
+    "aggregateType": {
+      "const": "Order"
+    },
+    "data": {
+      "$ref": "#/$defs/Data"
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "Data": {
+      "type": "object",
+      "required": [
+        "orderId",
+        "orderCode",
+        "orderType",
+        "parentOrderId",
+        "source",
+        "buyer",
+        "quoteId",
+        "total",
+        "currency",
+        "expiredAt"
+      ],
+      "properties": {
+        "orderId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        "orderCode": {
+          "$ref": "../schemas/billing.schema.json#/$defs/OrderCode"
+        },
+        "orderType": {
+          "$ref": "../schemas/common.schema.json#/$defs/OrderType"
+        },
+        "parentOrderId": {
+          "$ref": "../schemas/common.schema.json#/$defs/NullableUuid"
+        },
+        "source": {
+          "$ref": "../schemas/common.schema.json#/$defs/SourceRef"
+        },
+        "buyer": {
+          "$ref": "../schemas/common.schema.json#/$defs/BuyerRef"
+        },
+        "quoteId": {
+          "$ref": "../schemas/common.schema.json#/$defs/Uuid"
+        },
+        "total": {
+          "$ref": "../schemas/common.schema.json#/$defs/PositiveAmount"
+        },
+        "currency": {
+          "$ref": "../schemas/common.schema.json#/$defs/Currency"
+        },
+        "expiredAt": {
+          "$ref": "../schemas/common.schema.json#/$defs/UtcTimestamp"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

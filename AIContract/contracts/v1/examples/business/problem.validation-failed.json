@@ -1,0 +1,12 @@
+{
+  "type": "https://errors.prodev.vn/validation-failed",
+  "title": "Dữ liệu không hợp lệ",
+  "status": 400,
+  "code": "VALIDATION_FAILED",
+  "correlationId": "c0ffee-0002",
+  "errors": {
+    "items[0].quantity": [
+      "Phải ≥ 1"
+    ]
+  }
+}

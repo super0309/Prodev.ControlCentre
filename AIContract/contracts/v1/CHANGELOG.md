@@ -1,6 +1,19 @@
 # Changelog v1
 
-## 1.0.0 · 2026-12-06
+`VERSION` áp dụng cho cả bộ `contracts/v1` (kiểm quyền Portal và hợp đồng nghiệp vụ).
+
+## 1.1.0 · 2026-12-06 · PF-01B
+
+Thêm hợp đồng nghiệp vụ máy đọc được theo đặc tả `13`. Không đổi gì ở phần kiểm quyền `/me` (chỉ tăng số phiên bản chung).
+
+- `schemas/`: JSON Schema 2020-12 cho kiểu chung (`common`), thân request/response của Billing service, PickleCup integration và Sales.
+- `events/`: phong bì (`13` §3.1) và `OrderCreated`, `OrderPaid`, `OrderExpired`, `OrderCancelled`, `RefundCompleted` v1; `any-event` cho endpoint nhận và feed.
+- `openapi/`: `billing-service.yaml`, `picklecup-integration.yaml`, `sales-service.yaml` (OpenAPI 3.1, `$ref` tới `schemas/` và `events/`).
+- `examples/business/`, `examples/invalid/`, `examples/manifest.json`: mẫu hợp lệ cho mọi request/response/event và mẫu sai cố ý.
+- `hmac.md` + `examples/hmac-vectors.json`: thuật toán `X-Billing-Signature` và 2 vector.
+- Bổ sung so với `13` §9: mã lỗi `SIGNATURE_INVALID` (401, endpoint nhận event) và `QUOTE_NOT_FOUND` (404, tra báo giá). Các điểm `13` chưa nói rõ được ghi trong tin `PF-MSG-0002`.
+- Bộ kiểm: `../validate.ps1` (chạy cả kiểm quyền và nghiệp vụ).
+
+## 1.0.0 · 2026-12-06 · PF-01A
 
 - Nguồn máy đọc được cho ba endpoint kiểm quyền Portal. Thêm OpenAPI, danh mục app, fixture và bộ kiểm tra nhất quán.
-- Hợp đồng nghiệp vụ thanh toán và sự kiện tiếp tục theo đặc tả `13`; PF-01B phụ trách bổ sung schema.

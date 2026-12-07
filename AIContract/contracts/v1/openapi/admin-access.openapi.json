@@ -2,9 +2,15 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PickleCup Portal — admin app access",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Authenticated identity and role projection on the admin host, with an access token for the target Entra resource."
   },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "DEV qua Nginx cục bộ (PF-02, 15 §9)"
+    }
+  ],
   "security": [
     {
       "entraAccessToken": []

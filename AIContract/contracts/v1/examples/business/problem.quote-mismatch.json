@@ -1,0 +1,8 @@
+{
+  "type": "https://errors.prodev.vn/billing/quote-mismatch",
+  "title": "Đơn không khớp báo giá",
+  "status": 422,
+  "code": "QUOTE_MISMATCH",
+  "correlationId": "c0ffee-0001",
+  "detail": "items[0].unitPrice khác báo giá đã lưu"
+}
