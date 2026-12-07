@@ -10,8 +10,8 @@
 - SM-08A (khách, nhận/chuyển khách, lead, hoạt động, cơ hội): PR SaleManagement #8, đã merge. Giai đoạn cơ hội lấy từ `Crm:OpportunityStages` (danh sách đề xuất, chủ sản phẩm sửa được)
 - SM-08B (nhập lead bằng Excel): PR SaleManagement #9, chờ merge. `GET /api/sales/v1/leads/import-template`, `POST /api/sales/v1/leads/import` (multipart `file`, `dryRun`, Idempotency-Key; tất cả hoặc không, báo lỗi theo dòng/cột)
 - SM-09 (xem đơn theo quyền, xuất Excel có ExportLog): PR SaleManagement #10 xếp trên #9. `GET /api/sales/v1/orders[/{id}|/export]`, `GET /api/sales/v1/commission-ledger/export` (tối đa `Export:MaxRows`, quá thì 400 `EXPORT_TOO_LARGE`, CTV 403). Kèm sửa IT19 chập chờn (người thua nhận 404 thay vì 409)
-- Task hiện tại: SM-11 (báo cáo Sales, API) trong lúc SM-10 FE chờ UI kit PF-05 + SSO
+- Task hiện tại: SM-11 (API báo cáo Sales)
 - Trạng thái: in-progress
 - Hợp đồng kiểm quyền: 1.0.0; hợp đồng nghiệp vụ 1.1.0 (trên `main`)
 - Endpoint xác nhận chạy DEV: `GET /api/sales/v1/me`, `POST /svc/sales/integration/billing/events`, `/api/sales/v1/employees|teams|login-candidates|referral-codes`, `GET /svc/sales/v1/referrals/{code}`, `/api/sales/v1/commission-policies`, `/api/sales/v1/orders/{id}/attribution[/fix]`, `/api/sales/v1/commission-ledger[/approve|/mark-paid]`, `/api/sales/v1/customers|leads|activities|opportunities` (SM-08A, trên `main`)
-- Tiếp theo: SM-11 → SM-10 FE (xem đơn + xuất Excel/ExportLog, gồm xuất sổ hoa hồng) → SM-10 FE
+- Tiếp theo: SM-11 (API báo cáo) → SM-10 FE (`src/frontend/sales-app`)
