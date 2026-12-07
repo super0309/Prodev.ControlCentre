@@ -7,7 +7,7 @@ import {
   PublicClientApplication,
 } from "@azure/msal-browser";
 import { AuthDriver, CONFIG, LoginOption, fetchMe } from "./driver";
-import { AppEntry, MeResponse } from "./model";
+import { AppEntry, MeResponse } from "@prodev/ui-kit";
 
 const GUID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const REDIRECT_AT = "shell.entra.redirectAt";

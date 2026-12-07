@@ -1,5 +1,8 @@
 /* Portal Shell styles. Tokens copied from the TailAdmin theme (free-angular-tailwind-dashboard-main/src/styles.css). */
 @import "tailwindcss";
+@import "@angular/cdk/overlay-prebuilt.css";
+/* The ui-kit copy is gitignored in this repo and Tailwind skips gitignored files: list it explicitly. */
+@source "./app/ui-kit";
 @custom-variant dark (&:is(.dark *));
 
 @theme {

@@ -1,5 +1,5 @@
 import { InjectionToken, Type } from "@angular/core";
-import { AppEntry, MeResponse } from "./model";
+import { AppEntry, MeResponse } from "@prodev/ui-kit";
 
 /** public/config.json. Values come from the real Entra registrations (no secret: the Shell is a SPA). */
 export interface RuntimeConfig {

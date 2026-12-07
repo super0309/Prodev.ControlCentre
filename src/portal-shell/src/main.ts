@@ -6,6 +6,8 @@ import { driverProviders } from "./app/access/driver-provider";
 import { HomePage } from "./app/pages/home.page";
 import { LoginPage } from "./app/pages/login.page";
 import { Theme } from "./app/layout/theme";
+import { DEMO_ROUTES } from "./app/demo/demo-routes";
+import { ToastHost } from "@prodev/ui-kit";
 
 const signedIn: CanActivateFn = () =>
   inject(AuthDriver).signedIn() || inject(Router).parseUrl("/dang-nhap");
@@ -14,10 +16,11 @@ const signedOut: CanActivateFn = () => !inject(AuthDriver).signedIn() || inject(
 const routes: Routes = [
   { path: "", component: HomePage, canActivate: [signedIn], title: "Ứng dụng · PRODEV Control Centre" },
   { path: "dang-nhap", component: LoginPage, canActivate: [signedOut], title: "Đăng nhập · PRODEV Control Centre" },
+  ...DEMO_ROUTES,
   { path: "**", redirectTo: "" },
 ];
 
-@Component({ selector: "app-root", imports: [RouterOutlet], template: "<router-outlet />" })
+@Component({ selector: "app-root", imports: [RouterOutlet, ToastHost], template: "<router-outlet /><ui-toast-host />" })
 class App {
   constructor() {
     inject(Theme); // apply the saved light/dark mode before the first paint

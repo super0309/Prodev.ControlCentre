@@ -1,0 +1,10 @@
+{
+  "name": "prodev-ui-kit",
+  "private": true,
+  "description": "Source folder copied into each admin app (see README). No dependencies to install for tests.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "sync": "node scripts/sync-catalog.mjs"
+  }
+}

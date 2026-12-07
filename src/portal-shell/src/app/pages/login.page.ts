@@ -3,12 +3,12 @@ import { NgComponentOutlet } from "@angular/common";
 import { Router } from "@angular/router";
 import { AuthDriver } from "../access/driver";
 import { AccessService } from "../access/access.service";
-import { Icon } from "../layout/icon";
+import { AppIcon } from "@prodev/ui-kit";
 import { Theme } from "../layout/theme";
 
 @Component({
   selector: "app-login-page",
-  imports: [Icon, NgComponentOutlet],
+  imports: [AppIcon, NgComponentOutlet],
   template: `
     <div class="min-h-screen flex flex-col items-center justify-center px-4 py-10">
       <div class="w-full max-w-xl">
@@ -22,7 +22,7 @@ import { Theme } from "../layout/theme";
           </div>
           <button type="button" class="icon-btn" (click)="theme.toggle()"
                   [attr.aria-label]="theme.dark() ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'">
-            <app-icon [name]="theme.dark() ? 'sun' : 'moon'" />
+            <ui-app-icon [name]="theme.dark() ? 'sun' : 'moon'" />
           </button>
         </div>
 

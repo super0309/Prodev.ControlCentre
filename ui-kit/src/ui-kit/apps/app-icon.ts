@@ -2,7 +2,7 @@ import { Component, input } from "@angular/core";
 
 /** Outline icons (24px grid, stroke = currentColor). Names match app-catalog.json "icon". */
 @Component({
-  selector: "app-icon",
+  selector: "ui-app-icon",
   template: `
     <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -50,7 +50,7 @@ import { Component, input } from "@angular/core";
   `,
   host: { class: "inline-flex shrink-0" },
 })
-export class Icon {
+export class AppIcon {
   readonly name = input.required<string>();
   readonly size = input(20);
 }

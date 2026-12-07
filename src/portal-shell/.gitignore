@@ -2,3 +2,5 @@
 /dist/
 /.angular/
 *.log
+# copied from ../../ui-kit/src/ui-kit by scripts/sync-contracts.mjs (other apps commit their copy)
+/src/app/ui-kit/
