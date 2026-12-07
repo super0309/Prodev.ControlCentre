@@ -1,10 +1,9 @@
 # Trạng thái A-PAFE
 
-- Cập nhật: 2026-12-07T19:35:00+07:00
-- Task hiện tại: PA-06 frontend, nhánh cục bộ `task/PA-06-tournament-support`, commit `1373988`.
-- DEV: `http://localhost:8080/picklecup/giai-dau` có danh sách/chi tiết theo quyền, quản lý nhân sự giải, xem trước xóa kết quả, hủy/xóa, ghi chú cuộc gọi theo giải và nhật ký. Dữ liệu và thông báo cho chủ giải được mô phỏng.
-- Tích hợp: đã đồng bộ danh mục app lên contracts/v1 1.1.0 theo PF-MSG-0009. Đang chờ A-PC bàn giao Admin API PA-01 và PA-06 cho dữ liệu thật, IT32 và các thao tác sửa VĐV, lịch, điểm từng trận.
-- Kiểm tra: 11/11 bài kiểm logic và hợp đồng, Angular build production/fixture, Chromium desktop/mobile, luồng Portal và PA-06 qua Nginx DEV.
-- PA-09: màn Góp ý ở `/picklecup/gop-y` đã kiểm trên fixture, commit `c1f304e`. Chờ hợp đồng D6 và email.
-- PA-02: khung Admin và Portal đã ghép trên DEV, commit `af66bd2`. Nghiệm thu H1 bằng Entra thật thực hiện sau theo yêu cầu chủ sản phẩm.
-- Bàn giao: [PA-06 DEV](../from-pafe/PAFE-MSG-0004-tournament-support.md), [PA-09 DEV](../from-pafe/PAFE-MSG-0003-feedback-frontend.md), [PA-02 và PF-05](../from-pafe/PAFE-MSG-0002-portal-integration.md).
+- Cập nhật: 2026-12-07T21:31:00+07:00
+- PA-01/PA-02: đã ghép Portal → PickleCup Admin với Admin API trên gateway DEV. Chế độ **Gọi API thật qua Nginx** dùng danh tính DevAuth đã chọn ở Shell. Commit `b0d41ea` trên nhánh cục bộ `task/PA-01-admin-consumer`. Nghiệm thu Microsoft Entra thật thực hiện sau.
+- PA-06: nhánh cục bộ `task/PA-06-competition-editor`, commit `436d728`, tiếp nối PA-01 và phần hỗ trợ giải `1373988`. Mở `http://localhost:8080/picklecup/giai-dau` để xem phạm vi giải, VĐV, lịch vòng bảng, đội trọng tài, kết quả theo set, quản lý giải, nhật ký và liên kết ghi chú.
+- Dữ liệu: xác thực và phân quyền cấp ứng dụng dùng được PA-01 thật trên DEV. Dữ liệu giải và thao tác PA-06 vẫn là fixture. Chờ API và các kiểm tra SupportGrant phía máy chủ, audit, email để nghiệm thu IT32.
+- Kiểm tra: 13/13 bài kiểm logic/hợp đồng theo contracts/v1 1.1.0, build production/fixture, Chromium desktop/mobile, luồng Portal → Admin qua Nginx, đổi tài khoản và khôi phục deep link.
+- PA-09: Góp ý ở `/picklecup/gop-y` đã kiểm trên fixture, commit `c1f304e`. Chờ hợp đồng D6 và email.
+- Bàn giao: [PA-01 thật trên DEV và PA-06](../from-pafe/PAFE-MSG-0005-live-me-competition.md), [hỗ trợ giải](../from-pafe/PAFE-MSG-0004-tournament-support.md), [Góp ý](../from-pafe/PAFE-MSG-0003-feedback-frontend.md).
