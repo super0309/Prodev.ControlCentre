@@ -1,8 +1,8 @@
 # Trạng thái A-SM
 
-- Cập nhật: 2026-12-07T18:40:00+07:00
+- Cập nhật: 2026-12-07T18:30:00+07:00
 - Người làm: phiên A-PF kiêm A-SM theo yêu cầu của chủ sản phẩm (2026-12-06). Tin nhắn của A-SM vẫn ở `from-sm/`.
-- Đã xong, chờ merge: SM-01 (PR SaleManagement #1, SM-MSG-0001); SM-02 (PR #2, đặt trên #1); SM-03 (PR #3, đặt trên #2, SM-MSG-0002)
+- Đã merge vào `main` SaleManagement (2026-12-07, chủ sản phẩm yêu cầu A-SM merge): SM-01 (#1), SM-02 (#2), SM-03 (#3). Bàn giao: SM-MSG-0001, SM-MSG-0002
 - Ghi chú SM-02: `/v1/me` thêm `access` = `Ready` | `PendingLink` (Rep/Lead chưa được gắn hồ sơ), không đổi phần hợp đồng chung
 - Task hiện tại: SM-04
 - Trạng thái: in-progress
