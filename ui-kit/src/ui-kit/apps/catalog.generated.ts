@@ -2,7 +2,7 @@
 import type { AppCatalog } from "./access-rules";
 
 export const APP_CATALOG: AppCatalog = {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "apps": [
     {
       "code": "PICKLECUP_ADMIN",
