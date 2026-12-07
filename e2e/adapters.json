@@ -48,7 +48,7 @@
   },
   "sales.commissionsByOrder": {
     "owner": "A-SM", "task": "SM-06/SM-07: staff API listing commission lines of one Billing order",
-    "method": "GET", "path": null, "auth": "staff:sales-admin",
+    "method": "GET", "path": "/api/sales/v1/commission-ledger?orderId={{orderId}}&limit=100", "auth": "staff:sales-admin",
     "extract": { "commissionLines": "$.items" }
   }
 }
