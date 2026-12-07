@@ -25,3 +25,6 @@ local/secrets/
 .DS_Store
 Thumbs.db
 .idea/
+
+# DEV runtime (local/nginx.ps1)
+local/.nginx-runtime/

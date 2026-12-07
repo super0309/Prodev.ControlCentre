@@ -1,0 +1,334 @@
+{
+  "_notice": "SỐ GIẢ – DEV. Không có danh tính, secret hay số tiền thật. Chỉ dùng khi ASPNETCORE_ENVIRONMENT=Development. Nguồn: 20 §7, 15 §5, 15 §9.",
+  "version": 1,
+  "productCode": "PICKLECUP",
+  "tenant": {
+    "tid": "00000000-dead-4bee-8000-000000000001",
+    "name": "prodev-dev (giả)"
+  },
+  "devAuth": {
+    "header": "Authorization",
+    "scheme": "Dev",
+    "payload": "base64(UTF-8 JSON). Nhân viên: {oid,tid,name,roles[]}. Service: {app,tid,name,roles[]} với roles là app role service cho API đích.",
+    "helper": "local/devauth.ps1 -Staff <key> | -Service <key> -Audience <api>",
+    "productionGuard": "API từ chối khởi động nếu bật DevAuth khi ASPNETCORE_ENVIRONMENT=Production (15 §4.3)."
+  },
+  "staff": [
+    {
+      "key": "pc-admin",
+      "oid": "00000000-0000-4000-8000-000000000001",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV PickleCup Admin",
+      "roles": [
+        "PickleCup.Admin"
+      ]
+    },
+    {
+      "key": "pc-superadmin",
+      "oid": "00000000-0000-4000-8000-000000000002",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV PickleCup SuperAdmin 1",
+      "roles": [
+        "PickleCup.SuperAdmin"
+      ]
+    },
+    {
+      "key": "pc-superadmin-2",
+      "oid": "00000000-0000-4000-8000-000000000003",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV PickleCup SuperAdmin 2 (duyệt hai người)",
+      "roles": [
+        "PickleCup.SuperAdmin"
+      ]
+    },
+    {
+      "key": "billing-viewer",
+      "oid": "00000000-0000-4000-8000-000000000004",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Billing Viewer",
+      "roles": [
+        "Billing.Viewer"
+      ]
+    },
+    {
+      "key": "billing-accountant",
+      "oid": "00000000-0000-4000-8000-000000000005",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Kế toán",
+      "roles": [
+        "Billing.Accountant"
+      ]
+    },
+    {
+      "key": "billing-refund-approver",
+      "oid": "00000000-0000-4000-8000-000000000006",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Duyệt hoàn tiền",
+      "roles": [
+        "Billing.RefundApprover"
+      ]
+    },
+    {
+      "key": "sales-rep-north",
+      "oid": "00000000-0000-4000-8000-000000000007",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Sales Bắc 1",
+      "roles": [
+        "Sales.Rep"
+      ]
+    },
+    {
+      "key": "sales-rep-south",
+      "oid": "00000000-0000-4000-8000-000000000008",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Sales Nam 1",
+      "roles": [
+        "Sales.Rep"
+      ]
+    },
+    {
+      "key": "sales-lead-north",
+      "oid": "00000000-0000-4000-8000-000000000009",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Trưởng nhóm Bắc",
+      "roles": [
+        "Sales.Lead"
+      ]
+    },
+    {
+      "key": "sales-manager",
+      "oid": "00000000-0000-4000-8000-000000000010",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Quản lý Sales",
+      "roles": [
+        "Sales.Manager"
+      ]
+    },
+    {
+      "key": "sales-admin",
+      "oid": "00000000-0000-4000-8000-000000000011",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Quản trị Sales",
+      "roles": [
+        "Sales.Admin"
+      ]
+    },
+    {
+      "key": "director",
+      "oid": "00000000-0000-4000-8000-000000000012",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Giám đốc",
+      "roles": [
+        "Company.Director"
+      ]
+    },
+    {
+      "key": "multi-role",
+      "oid": "00000000-0000-4000-8000-000000000013",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Nhiều quyền",
+      "roles": [
+        "PickleCup.SuperAdmin",
+        "Billing.Accountant",
+        "Sales.Manager"
+      ]
+    },
+    {
+      "key": "no-role",
+      "oid": "00000000-0000-4000-8000-000000000014",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Không có role",
+      "roles": []
+    }
+  ],
+  "services": [
+    {
+      "key": "picklecup-service",
+      "appId": "00000000-0000-4000-a000-000000000001",
+      "calls": {
+        "billing-api": [
+          "orders.write",
+          "orders.read",
+          "events.read"
+        ],
+        "sales-api": [
+          "referrals.validate"
+        ]
+      }
+    },
+    {
+      "key": "picklecup-admin-service",
+      "appId": "00000000-0000-4000-a000-000000000002",
+      "calls": {
+        "billing-api": [
+          "refunds.request"
+        ]
+      }
+    },
+    {
+      "key": "billing-service",
+      "appId": "00000000-0000-4000-a000-000000000003",
+      "calls": {
+        "picklecup-integration-api": [
+          "quotes.verify"
+        ]
+      }
+    },
+    {
+      "key": "sales-service",
+      "appId": "00000000-0000-4000-a000-000000000004",
+      "calls": {
+        "billing-api": [
+          "orders.read",
+          "events.read"
+        ]
+      }
+    }
+  ],
+  "audiences": {
+    "picklecup-admin-api": "PickleCup.Admin.Api",
+    "picklecup-integration-api": "PickleCup.Api /integration",
+    "billing-api": "Billing.Api",
+    "sales-api": "Sales.Api"
+  },
+  "webhooks": {
+    "_note": "Cấu hình bên ký (Billing) và bên nhận dùng cùng mảng; phần tử đầu là secret đang dùng. Xem contracts/v1/hmac.md.",
+    "picklecup": {
+      "url": "http://localhost:8080/svc/picklecup/integration/billing/events",
+      "secrets": [
+        "dev-hmac-picklecup-A-SO-GIA-DEV",
+        "dev-hmac-picklecup-B-SO-GIA-DEV"
+      ]
+    },
+    "sales": {
+      "url": "http://localhost:8080/svc/sales/integration/billing/events",
+      "secrets": [
+        "dev-hmac-sales-A-SO-GIA-DEV",
+        "dev-hmac-sales-B-SO-GIA-DEV"
+      ]
+    }
+  },
+  "sql": {
+    "server": "localhost",
+    "auth": "Windows (Integrated Security)",
+    "databases": {
+      "PickleCup": "PickleCup",
+      "Billing": "BillingCentre",
+      "Sales": "SalesManagement"
+    },
+    "connectionStringTemplate": "Server=localhost;Database={db};Integrated Security=True;TrustServerCertificate=True;Encrypt=True"
+  },
+  "endpoints": {
+    "direct": {
+      "PickleCup.Api": "http://127.0.0.1:5098",
+      "PickleCup.Admin.Api": "http://127.0.0.1:5110",
+      "Billing.Api": "http://127.0.0.1:5210",
+      "Sales.Api": "http://127.0.0.1:5310",
+      "picklecup-web": "http://127.0.0.1:4200",
+      "portal-shell": "http://127.0.0.1:4300",
+      "picklecup-admin": "http://127.0.0.1:4310",
+      "billing-admin": "http://127.0.0.1:4320",
+      "sales-app": "http://127.0.0.1:4330"
+    },
+    "viaNginx": {
+      "adminHost": "http://localhost:8080",
+      "publicPickleCupHost": "http://localhost:8081",
+      "portal-shell": "http://localhost:8080/",
+      "picklecup-admin": "http://localhost:8080/picklecup/",
+      "billing-admin": "http://localhost:8080/billing/",
+      "sales-app": "http://localhost:8080/sales/",
+      "picklecup-admin-api": "http://localhost:8080/api/picklecup-admin",
+      "billing-admin-api": "http://localhost:8080/api/billing-admin",
+      "sales-api-staff": "http://localhost:8080/api/sales",
+      "billing-service": "http://localhost:8080/svc/billing",
+      "sales-service": "http://localhost:8080/svc/sales",
+      "picklecup-integration": "http://localhost:8080/svc/picklecup",
+      "fakePayOs": "http://localhost:8080/svc/billing/dev/fake-payos/{attemptId}"
+    }
+  },
+  "integrations": {
+    "_note": "Giá trị cấu hình khuyến nghị trên DEV (khóa thống nhất 20 §7). Mode mặc định Real; chỉ đặt Fake khi hệ kia chưa có handoff.",
+    "PickleCup.Api": {
+      "Integrations:Billing:BaseUrl": "http://localhost:8080/svc/billing",
+      "Integrations:Billing:Audience": "billing-api",
+      "Integrations:Sales:BaseUrl": "http://localhost:8080/svc/sales",
+      "Integrations:Sales:Audience": "sales-api"
+    },
+    "PickleCup.Admin.Api": {
+      "Integrations:Billing:BaseUrl": "http://localhost:8080/svc/billing",
+      "Integrations:Billing:Audience": "billing-api"
+    },
+    "Billing.Api": {
+      "Integrations:PickleCup:BaseUrl": "http://localhost:8080/svc/picklecup",
+      "Integrations:PickleCup:Audience": "picklecup-integration-api",
+      "Billing:PaymentProvider:Mode": "Fake"
+    },
+    "Sales.Api": {
+      "Integrations:Billing:BaseUrl": "http://localhost:8080/svc/billing",
+      "Integrations:Billing:Audience": "billing-api"
+    }
+  },
+  "sales": {
+    "teams": [
+      {
+        "teamId": "0193a0ff-0000-7000-8000-000000000001",
+        "name": "Đội Sales Miền Bắc",
+        "leadKey": "sales-lead-north"
+      },
+      {
+        "teamId": "0193a0ff-0000-7000-8000-000000000002",
+        "name": "Đội Sales Miền Nam",
+        "leadKey": null
+      }
+    ],
+    "members": [
+      {
+        "staffKey": "sales-rep-north",
+        "teamId": "0193a0ff-0000-7000-8000-000000000001"
+      },
+      {
+        "staffKey": "sales-lead-north",
+        "teamId": "0193a0ff-0000-7000-8000-000000000001"
+      },
+      {
+        "staffKey": "sales-rep-south",
+        "teamId": "0193a0ff-0000-7000-8000-000000000002"
+      }
+    ],
+    "collaborators": [
+      {
+        "ctvId": "0193a0ff-0000-7000-8000-000000000011",
+        "name": "DEV CTV Bắc 42",
+        "teamId": "0193a0ff-0000-7000-8000-000000000001",
+        "referredByStaffKey": "sales-lead-north",
+        "login": false
+      }
+    ],
+    "referralCodes": [
+      {
+        "code": "HN-SALE-0001",
+        "ownerStaffKey": "sales-rep-north",
+        "teamId": "0193a0ff-0000-7000-8000-000000000001",
+        "active": true
+      },
+      {
+        "code": "HN-CTV-0042",
+        "ownerCtvId": "0193a0ff-0000-7000-8000-000000000011",
+        "teamId": "0193a0ff-0000-7000-8000-000000000001",
+        "active": true
+      },
+      {
+        "code": "HCM-SALE-0002",
+        "ownerStaffKey": "sales-rep-south",
+        "teamId": "0193a0ff-0000-7000-8000-000000000002",
+        "active": true
+      },
+      {
+        "code": "HN-OLD-0009",
+        "ownerStaffKey": "sales-rep-north",
+        "teamId": "0193a0ff-0000-7000-8000-000000000001",
+        "active": false
+      }
+    ]
+  }
+}
