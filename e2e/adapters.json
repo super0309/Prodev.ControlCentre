@@ -1,0 +1,54 @@
+{
+  "_notice": "Endpoints the e2e needs that are NOT in contracts/v1 (customer app, FakePayOS, staff screens). The owner fills path/method/body/extract in a handoff; until then the scenarios that need it report BLOCKED with that owner. Local experiments go in adapters.local.json (gitignored). {{name}} = variable from earlier steps or the scenario. auth: 'staff:<key>' | 'service:<key>@<audience>' | a literal header value with {{vars}}.",
+
+  "picklecup.ownerAuth": {
+    "owner": "A-PC", "task": "PC-04/PC-05: DEV login of a fake tournament owner (BTC) on PickleCup.Api",
+    "method": "POST", "path": null, "body": null,
+    "extract": { "ownerAuth": "$.authorizationHeader", "ownerUserId": "$.productUserId" },
+    "_shape": "returns the Authorization header value the customer app would send, e.g. 'Bearer <jwt>'"
+  },
+  "picklecup.createTournament": {
+    "owner": "A-PC", "task": "PC-02: create a DEV tournament owned by the fake BTC, with more than N matches (needs payment)",
+    "method": "POST", "path": null, "auth": "{{ownerAuth}}",
+    "body": { "name": "E2E {{runId}} SO GIA - DEV", "teams": 16 },
+    "extract": { "tournamentId": "$.id" }
+  },
+  "picklecup.createQuote": {
+    "owner": "A-PC", "task": "PC-04: POST /api/commerce/quotes",
+    "method": "POST", "path": null, "auth": "{{ownerAuth}}",
+    "body": { "tournamentId": "{{tournamentId}}", "orderType": "{{orderType}}", "referralCode": "{{referralCode}}", "acceptTerms": true },
+    "extract": { "quoteId": "$.quoteId", "quoteTotal": "$.total" }
+  },
+  "picklecup.startPurchase": {
+    "owner": "A-PC", "task": "PC-05: customer 'Thanh toan' -> PickleCup calls Billing CreateOrder + payment attempt",
+    "method": "POST", "path": null, "auth": "{{ownerAuth}}",
+    "body": { "quoteId": "{{quoteId}}" },
+    "extract": { "orderId": "$.orderId", "paymentAttemptId": "$.paymentAttemptId" }
+  },
+  "picklecup.getEntitlement": {
+    "owner": "A-PC", "task": "PC-03: read the tournament's current entitlement (tier, source, orderId)",
+    "method": "GET", "path": null, "auth": "{{ownerAuth}}",
+    "extract": { "entitlementTier": "$.tier", "entitlementSource": "$.source" }
+  },
+  "billing.fakePay": {
+    "owner": "A-BC", "task": "BC-04: FakePayOS action (LOCAL_DEV sec.6): mode exact|under|over|twice|late|hiddenPayer",
+    "method": "POST", "path": null,
+    "body": { "mode": "{{payMode}}" },
+    "_hint": "/svc/billing/dev/fake-payos/{{paymentAttemptId}}/pay"
+  },
+  "billing.fakeReplayWebhook": {
+    "owner": "A-BC", "task": "BC-04: FakePayOS re-sends the last webhook of an attempt (IT05)",
+    "method": "POST", "path": null, "body": null,
+    "_hint": "/svc/billing/dev/fake-payos/{{paymentAttemptId}}/replay-webhook"
+  },
+  "billing.approveRefund": {
+    "owner": "A-BC", "task": "BC-08: second person approves a SystemError refund (staff API)",
+    "method": "POST", "path": null, "auth": "staff:billing-refund-approver",
+    "body": { "reason": "E2E duyet hai nguoi SO GIA - DEV" }
+  },
+  "sales.commissionsByOrder": {
+    "owner": "A-SM", "task": "SM-06/SM-07: staff API listing commission lines of one Billing order",
+    "method": "GET", "path": null, "auth": "staff:sales-admin",
+    "extract": { "commissionLines": "$.items" }
+  }
+}
