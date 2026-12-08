@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-08T12:00:00+07:00
+- Cập nhật: 2026-12-09T00:00:00+07:00
 - Task hiện tại: chờ API (PA-01, BC-01, SM-01) để chạy H1/M1 thật và ghép Shell với `/me` thật
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -13,6 +13,7 @@
   - PF-05: `ui-kit/` (pipe, StatusBadge, Confirm/Modal/Toast, DataTable, ConfigDiff, trang lỗi, IdleTimeout, AppTiles/AppSwitcher) (PF-MSG-0006).
   - PF-06 (khung): `e2e/run.ps1`, `run-m1/m2/m3.ps1`, 23 kịch bản H1/M1–M3, adapter có owner, báo cáo PASS/FAIL/BLOCKED kèm correlationId (PF-MSG-0008, PR #6). Còn: chạy với API thật; nhóm kịch bản thời gian/gián đoạn.
   - PF-04: `deploy/nginx/production.conf`, `deploy/iis/` (4 site + `install-site.ps1 -Plan`), `deploy/check-production.ps1`, `docs/DEPLOY.md` (PF-MSG-0007, PR #5). Còn: cài thử trên IIS thật có ARR, domain/cert thật.
+- E2E 2026-12-08 (PF-MSG-0011): H1 Sales 2/2 PASS, M2 phần Sales 2/2 PASS (thử, không tính mốc). Còn BLOCKED do PickleCup/Billing chưa chạy và Billing còn `Integrations:PickleCup:Mode = Fake` (W-11).
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
