@@ -17,7 +17,7 @@ Test solution mới nhất trên bản sửa local: build pass, 64/65 tests pass
 
 ## INT-0003
 
-Bản sửa local yêu cầu DevAuth kiểm `tid` theo tenant cấu hình. API thực chạy đã khởi động, `/health/live` 200 và request `/admin/v1/me` tenant sai trả 401 Problem Details trực tiếp. Thay đổi chưa push; A-PF chưa kiểm lại qua Nginx, vì vậy chưa đóng INT-0003.
+Bản sửa DevAuth kiểm `tid` theo tenant cấu hình đã push trên `task/BC-06-hardening` commit `57b4752`. API thực chạy đã khởi động, `/health/live` 200 và request `/admin/v1/me` tenant sai trả 401 Problem Details trực tiếp. A-PF có thể kiểm lại H1 qua Nginx tại commit này; chưa đóng INT-0003. Nhánh này vẫn chứa checkpoint feed BC-06 chưa an toàn nêu trên.
 
 ## Tiếp theo
 

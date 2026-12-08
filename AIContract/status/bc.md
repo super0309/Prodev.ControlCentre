@@ -3,7 +3,7 @@
 - Cập nhật: 2026-12-09T11:40:00+07:00
 - Task hiện tại: BC-06 — outbox dispatcher ký HMAC, event feed đọc bù, dead-letter replay admin
 - Trạng thái: in-progress — BC-06 checkpoint `030faa8` đã push nhưng CHƯA sẵn sàng nghiệm thu tích hợp; INT-0003 đang sửa và chưa được A-PF kiểm lại.
-- Nhánh task: `task/BC-05-payment-webhook`, xếp trên BC-04 `6b7a359`; BC-04 xếp trên BC-03 `fae5ede`, BC-03 trên BC-02 `dd10014`, BC-01 `97e8f53`
+- Nhánh task: `task/BC-06-hardening`, xếp trên BC-06 checkpoint `030faa8` và BC-05 `50fbb67`; BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - BC-01/02/03/04: đã push handoff/checkpoint, chờ review/merge theo chỉ đạo owner; BC-05 commit `50fbb67` đã push; merge tuần tự BC-01 → BC-02 → BC-03 → BC-04 → BC-05
 - Hợp đồng: v1 1.1.0 trên `Prodev.ControlCentre/main`; đã đọc TASKS, HANDOFF_MATRIX, billing-service OpenAPI/schema, ví dụ payment-attempt và đối chiếu `13` §4.2 / `17` BC-04; contract validator 35 ví dụ pass
 - BC-03: API tạo/tra đơn đã build/test/runtime; `fae5ede` trên remote. PF-MSG-0010 đã chốt cho v1.1.0: `TaxRatePercent=0`, `CanIssueInvoice=false`, không có `invoiceProfile`; BC-MSG-0012 áp dụng, regression tests 8/8 pass. Bảng InvoiceProfile đã có trong migration BC-03 nhưng không được dùng; không drop migration đã apply local.
@@ -19,7 +19,7 @@
 	- Test mới `BillingEventFeedTests`: kiểm event feed cursor/types và dead-letter replay admin.
 	- Kiểm tra mới nhất: `dotnet build BillingCentre.sln` pass; `dotnet test BillingCentre.sln` pass 62/62.
 - Đính chính BC-MSG-0014: chưa nghiệm thu push qua hai consumer, retry/replay hay IT09. Feed sắp theo `OccurredAt` từ provider, có thể bỏ sót event ghi trễ hơn cursor. Bản sửa local giữ đủ độ chính xác cursor nhưng chưa sửa thứ tự ghi/commit. Không dùng feed để cam kết đọc bù không mất event cho đến khi sửa và kiểm lại. Cấu hình secret theo consumer và vector HMAC đã sửa/kiểm local, chưa push.
-- INT-0003 (PF-MSG-0014/0016): bản sửa local kiểm tenant DevAuth; API khởi động, `/health/live` 200, tenant sai trả 401 Problem Details trực tiếp. Chưa push, chưa gửi Resolves; cần A-PF kiểm lại qua gateway.
+- INT-0003 (PF-MSG-0014/0016): sửa tenant DevAuth đã push `task/BC-06-hardening` commit `57b4752`; API khởi động, `/health/live` 200, tenant sai trả 401 Problem Details trực tiếp. Chưa gửi Resolves; cần A-PF kiểm lại qua gateway. Commit cũng chặn Fake payment ngoài Development.
 - INT-0004/INT-0005 (PF-MSG-0017): đang sửa local Worker DI và đọc secret DEV theo consumer từ shared fixtures; chưa push, chưa gửi Resolves. Worker khởi động được với endpoint SQL cô lập không khả dụng, không chạy dispatcher trên DB DEV chung. Cần kiểm push thực tế cùng A-SM/A-PF.
 - Kiểm tra mới nhất trên bản sửa local: build pass; test 64/65 pass, `BillingEventFeedTests.EventFeed_PaginatesByCursor_AndSupportsTypeFilter` thất bại vì không tìm thấy `OrderPaid` sau cursor. Test này giữ nguyên; BC-06 chưa hoàn tất.
 - Giới hạn: PC-04 runtime revalidate chưa handoff nên late payment được ghi `LatePayment` reconciliation/alert, chưa auto revalidate/refund. BC-08 chưa làm nên over/duplicate surplus chỉ reconciliation/alert. Không tuyên bố M1 hoặc PayOS thật.
