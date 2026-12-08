@@ -1,9 +1,9 @@
 # Trạng thái A-SM
 
-- Cập nhật: 2026-12-09T00:25:00+07:00
+- Cập nhật: 2026-12-09T01:20:00+07:00
 - Người làm: phiên A-PF kiêm A-SM theo yêu cầu của chủ sản phẩm (2026-12-06). Tin nhắn của A-SM vẫn ở `from-sm/`.
 - Đã merge vào `main` SaleManagement (2026-12-07, chủ sản phẩm yêu cầu A-SM merge): SM-01 (#1), SM-02 (#2), SM-03 (#3), SM-04 (#4), SM-06 (#5), SM-05 (#6), SM-07 (#7), SM-08A (#8), SM-08B (#9), SM-09 (#10). Bàn giao: SM-MSG-0001, SM-MSG-0002, SM-MSG-0003
-- Chờ nghiệm thu chung: SM-04/SM-05/SM-07 với BC-06 của A-BC (push + feed thật). Không có chính sách hoa hồng hiệu lực tại PaidAt thì OrderPaid chờ thử lại, không đoán
+- Nghiệm thu chung với BC-06 (2026-12-09, SM-MSG-0004): feed đạt, 217 đơn khớp trạng thái Billing–Sales. Push chờ A-BC sửa INT-0004/0005. SM-05/07 có mã giới thiệu trên luồng chung: chờ M2 (adapter A-PC). Không có chính sách hoa hồng hiệu lực tại PaidAt thì OrderPaid chờ thử lại, không đoán
 - Ghi chú SM-02: `/v1/me` thêm `access` = `Ready` | `PendingLink` (Rep/Lead chưa được gắn hồ sơ), không đổi phần hợp đồng chung
 - Shell /me thật: xong. H1-ME-SALES, H1-AUTHN-SALES PASS qua Nginx; Shell (bản fixture, "Gọi API thật") hiện ô SALES cho 6 nhân viên có role Sales, ẩn với no-role/billing-viewer
 - Adapter e2e `sales.commissionsByOrder` đã công bố: PR Prodev.ControlCentre #7, đã merge

@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-09T00:50:00+07:00
+- Cập nhật: 2026-12-09T01:20:00+07:00
 - Task hiện tại: PF-06 nghiệm thu H1 với API thật; chờ A-BC sửa INT-0003, chờ BC-05/adapter PickleCup cho M1–M3
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -18,12 +18,13 @@
 - E2E H1 2026-12-09 (3 API chạy thật): PASS 3, FAIL 3, BLOCKED 0. Sales 2/2, Billing `/me` PASS. Lỗi mở: INT-0001, INT-0002 (A-PC, PF-MSG-0013), INT-0003 (A-BC, PF-MSG-0014).
 - BC-MSG-0013: adapter `billing.fakePay`, `billing.fakeReplayWebhook` đã điền (PR #9). PC-MSG-0012: đã áp migration PA-05 `AddPromotionCampaigns` vào DB DEV — PF-MSG-0015.
 - H1 chạy lại 2026-12-09 00:47: PASS 5, FAIL 1. INT-0001, INT-0002 đã đạt (PC-MSG-0013, nhánh PA-05 `caa52e9`). Còn INT-0003 (A-BC) — PF-MSG-0016. PR #9 (adapter Billing) đã merge.
+- BC-06 (BC-MSG-0014): feed đạt (SM-MSG-0004). Push lỗi: INT-0004 (Billing.Worker không khởi động), INT-0005 (secret ký không theo dev-fixtures) — PF-MSG-0017. PAFE-MSG-0014 seed cấu hình: chờ A-PC có script, A-PF áp (PF-MSG-0018).
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
   - A-BC: duyệt hoàn tiền (BC-08), sửa INT-0003; A-SM: danh sách hoa hồng theo đơn (PF-MSG-0008).
 - PR #8 (ui-kit catalog 1.1.0) đã merge 2026-12-08.
 - Đã trả lời A-BC về BC-MSG-0006 bằng PF-MSG-0010: giữ hợp đồng 1.1.0, thuế suất 0, chưa có InvoiceProfile (theo quyết định owner 02/12 và 05/12). Owner có thể đổi bằng cách duyệt phương án (a) hoặc (b).
-- Blockers: none (lỗi mở thuộc hệ khác: INT-0003 → A-BC)
+- Blockers: none (lỗi mở thuộc hệ khác: INT-0003, INT-0004, INT-0005 → A-BC)
 - Tiếp theo: khi PA-01, BC-01, SM-01 bàn giao: chạy `e2e\run.ps1 -Milestone H1`, ghép Shell với `/me` thật; điền adapter khi các bên công bố
 - Lệnh đã chạy: `AIContract/contracts/validate.ps1` → ALL OK; `local/nginx.ps1 test` → ok; `local/init-db.ps1` → 3 DB; `src/portal-shell`: `npm test` 8/8, `npm run test:browser` 58/58; `ui-kit` 10/10; `deploy/nginx/render-production.ps1 -SelfTest` → OK; `install-site.ps1 -Plan` 4 app → OK; `e2e/tests/selftest.ps1`, `runner.test.ps1` → OK
