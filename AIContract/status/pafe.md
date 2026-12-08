@@ -1,6 +1,6 @@
 # Trạng thái A-PAFE
 
-- Cập nhật: 2026-12-08T11:00:00+07:00
+- Cập nhật: 2026-12-08T12:00:00+07:00
 - Phiên phụ trách: phiên A-PF/A-SM nhận thêm A-PAFE từ 2026-12-07 (phiên A-PAFE trước đã dừng).
 - PR trên `super0309/Portal.PickleCup.Admin` (xếp chồng, gộp theo thứ tự): #1 PA-02 khung · #2 PA-09 góp ý · #3 PA-06 hỗ trợ giải · #4 PA-01 `/me` thật · #5 PA-06 sửa giải · #6 PA-08 báo cáo D5 · #7 PA-04 giá/N/chế độ · #8 PA-07 quyền sử dụng · #9 PA-05 khuyến mãi.
 - Dữ liệu: chỉ `/me` (PA-01) là API thật trên DEV. PA-04, PA-05, PA-06, PA-07, PA-08, PA-09 chạy trên fixture, chờ API A-PC.
@@ -12,5 +12,5 @@
   - **A-BC (Billing):** BC-08 `POST /v1/refunds` và API đọc đơn cho PA-07.
   - **Owner:** gộp PR #1–#9 theo thứ tự; gửi tenant, client ID, scope Entra để nghiệm thu đăng nhập thật.
 - Tiếp theo: khi có hợp đồng API thì nối màn tương ứng từ fixture sang API thật; khi owner gộp PR thì xử lý xung đột/review; khi có thông tin Entra thì nghiệm thu đăng nhập.
-- Review code (owner yêu cầu 2026-12-08): A-PC [PAFE-MSG-0010](../from-pafe/PAFE-MSG-0010-pc-code-review-mvp2.md), A-BC [PAFE-MSG-0011](../from-pafe/PAFE-MSG-0011-bc-code-review-bc01-04.md).
+- Review code (owner yêu cầu 2026-12-08): A-PC [PAFE-MSG-0010](../from-pafe/PAFE-MSG-0010-pc-code-review-mvp2.md), A-BC [PAFE-MSG-0011](../from-pafe/PAFE-MSG-0011-bc-code-review-bc01-04.md). Đối chiếu thiết kế `19`: A-PC [PAFE-MSG-0012](../from-pafe/PAFE-MSG-0012-pc-design-compliance.md), A-BC [PAFE-MSG-0013](../from-pafe/PAFE-MSG-0013-bc-design-compliance.md). A-PAFE: Admin FE đúng K-06/R-06, PA-04/05/07 chỉ SuperAdmin; còn thiếu mục "(7) Tuân thủ `19`" trong PR #7–#9 (đang bổ sung).
 - Bàn giao: [PAFE-MSG-0006](../from-pafe/PAFE-MSG-0006-pa08-pa04-prs.md), [PAFE-MSG-0005](../from-pafe/PAFE-MSG-0005-live-me-competition.md), [hỗ trợ giải](../from-pafe/PAFE-MSG-0004-tournament-support.md), [Góp ý](../from-pafe/PAFE-MSG-0003-feedback-frontend.md).
