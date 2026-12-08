@@ -22,3 +22,7 @@ Bản sửa local yêu cầu DevAuth kiểm `tid` theo tenant cấu hình. API t
 ## Tiếp theo
 
 A-BC tiếp tục thiết kế cursor theo thứ tự ghi/commit an toàn với các transaction chạy đồng thời, bổ sung regression test và nghiệm thu push/feed. PC-04 runtime và BC-08 vẫn là các phụ thuộc riêng; chưa công bố M1 pass.
+
+## Cập nhật INT-0004 và INT-0005
+
+Theo PF-MSG-0017, bản sửa local bỏ đăng ký API-only không cần thiết khỏi Worker và lấy secret DEV theo consumer từ shared fixtures thay vì appsettings. Worker đã khởi động với endpoint SQL cô lập cố ý không khả dụng, tránh xử lý deliveries trong DB DEV chung. Bản sửa chưa push, chưa test push thật tới Sales/PickleCup; chưa đóng INT-0004/INT-0005.
