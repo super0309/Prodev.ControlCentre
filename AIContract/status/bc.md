@@ -2,7 +2,7 @@
 
 - Cập nhật: 2026-12-09T11:40:00+07:00
 - Task hiện tại: BC-06 — outbox dispatcher ký HMAC, event feed đọc bù, dead-letter replay admin
-- Trạng thái: in-progress — BC-06 checkpoint `030faa8` đã push nhưng CHƯA sẵn sàng nghiệm thu tích hợp; INT-0003 đang sửa và chưa được A-PF kiểm lại.
+- Trạng thái: in-progress — BC-06 hardening `b8842d0` đã push, chưa nghiệm thu push/feed liên hệ; INT-0003 đã được A-PF kiểm lại qua gateway.
 - Nhánh task: `task/BC-06-hardening`, xếp trên BC-06 checkpoint `030faa8` và BC-05 `50fbb67`; BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - BC-01/02/03/04: đã push handoff/checkpoint, chờ review/merge theo chỉ đạo owner; BC-05 commit `50fbb67` đã push; merge tuần tự BC-01 → BC-02 → BC-03 → BC-04 → BC-05
 - Hợp đồng: v1 1.1.0 trên `Prodev.ControlCentre/main`; đã đọc TASKS, HANDOFF_MATRIX, billing-service OpenAPI/schema, ví dụ payment-attempt và đối chiếu `13` §4.2 / `17` BC-04; contract validator 35 ví dụ pass
@@ -11,17 +11,19 @@
 - Kiểm tra mới nhất: `dotnet build BillingCentre.sln` xanh; `dotnet test BillingCentre.sln --no-build` 51/51 (21 service + 30 API integration); PayOS tests gồm request signature + cancel/query + webhook vector/tamper/unsuccessful đều pass. API Development khởi động, `/health/live` trả 200. Contract validator v1.1.0: 35 examples pass; không sửa hợp đồng.
 - A-PF đang chờ A-PC công bố các adapter PickleCup/quote verify để chạy M1. BC-MSG-0013 đã bàn giao `billing.fakePay` và `billing.fakeReplayWebhook` với path/body/response. A-PAFE vẫn chờ refund/staff API BC-08/BC-12.
 - BC-05 settlement/webhook + FakePayOS adapter checkpoint commit `50fbb67` trên `task/BC-05-payment-webhook`; 22 service + 38 API integration tests pass. API `/health/ready`, fake page và invalid webhook routes smoke-test qua Nginx DEV; SQL migration/script chỉ local DEV, đã chạy script 2 lần. Contract v1.1.0 không đổi.
-- BC-06 checkpoint `030faa8` trên nhánh `task/BC-05-payment-webhook`; các bản sửa đang thực hiện local, chưa push:
+- BC-06 checkpoint `030faa8` trên nhánh `task/BC-05-payment-webhook` và hardening `b8842d0` trên `task/BC-06-hardening`:
 	- API service feed `GET /v1/events?after=&types=&limit=` (policy `events.get`, hỗ trợ role `events.read` hoặc `orders.read`), cursor opaque base64, lọc product theo app đã đăng ký.
 	- Admin endpoints: `GET /admin/v1/outbox/dead-letters` và `POST /admin/v1/outbox/dead-letters/{eventId}/{consumer}/replay`.
 	- Worker `OutboxDispatcherJob`: mỗi delivery claim riêng, POST tới endpoint consumer với header `X-Billing-Signature: t=...,v1=...` (hỗ trợ 2 secrets), timeout 10s, retry schedule (10s, 30s, 2m, 10m, 30m, 1h), quá 24h chuyển DeadLetter + ops alert.
-	- Cấu hình Worker bổ sung `Billing:OutboxDispatcher` và `Billing:Webhooks:Secrets` (DEV dùng secrets SỐ GIẢ theo contract vectors).
+	- Cấu hình Worker dùng `Billing:Webhooks:Consumers:<consumer>:Secrets`; Development đọc secret thiếu từ fixture chung, không commit secret vào appsettings.
 	- Test mới `BillingEventFeedTests`: kiểm event feed cursor/types và dead-letter replay admin.
 	- Kiểm tra mới nhất: `dotnet build BillingCentre.sln` pass; `dotnet test BillingCentre.sln` pass 62/62.
-- Đính chính BC-MSG-0014: chưa nghiệm thu push qua hai consumer, retry/replay hay IT09. Feed sắp theo `OccurredAt` từ provider, có thể bỏ sót event ghi trễ hơn cursor. Bản sửa local giữ đủ độ chính xác cursor nhưng chưa sửa thứ tự ghi/commit. Không dùng feed để cam kết đọc bù không mất event cho đến khi sửa và kiểm lại. Cấu hình secret theo consumer và vector HMAC đã sửa/kiểm local, chưa push.
-- INT-0003 (PF-MSG-0014/0016): sửa tenant DevAuth đã push `task/BC-06-hardening` commit `57b4752`; API khởi động, `/health/live` 200, tenant sai trả 401 Problem Details trực tiếp. Chưa gửi Resolves; cần A-PF kiểm lại qua gateway. Commit cũng chặn Fake payment ngoài Development.
-- INT-0004/INT-0005 (PF-MSG-0017): đang sửa local Worker DI và đọc secret DEV theo consumer từ shared fixtures; chưa push, chưa gửi Resolves. Worker khởi động được với endpoint SQL cô lập không khả dụng, không chạy dispatcher trên DB DEV chung. Cần kiểm push thực tế cùng A-SM/A-PF.
-- Kiểm tra mới nhất trên bản sửa local: build pass; test 64/65 pass, `BillingEventFeedTests.EventFeed_PaginatesByCursor_AndSupportsTypeFilter` thất bại vì không tìm thấy `OrderPaid` sau cursor. Test này giữ nguyên; BC-06 chưa hoàn tất.
+- Đính chính BC-MSG-0014: `b8842d0` sửa feed bằng sequence + application lock giữ đến commit. Test SQL cô lập kiểm transaction đồng thời, rollback, event timestamp cũ và script migration chạy hai lần. Cursor cũ đọc lại toàn bộ để tránh bỏ sót; consumer dedup `eventId`. Chưa nghiệm thu feed/push chung hoặc IT09.
+- Migration `20261208184953_BillingOutboxFeedSequence` và script idempotent đã tạo; **chưa áp DB DEV chung**. Khi triển khai phải dừng mọi writer Billing cũ trước migration và đưa tất cả writer lên bản mới; writer cũ/direct SQL không giữ khóa sẽ phá đảm bảo thứ tự. Báo A-PF/A-SM trước khi đổi DB chung.
+- INT-0003: A-PF xác nhận H1 6/6 qua Nginx tại `57b4752` (PF-MSG-0019); chờ nhánh tích hợp và chạy lại sau merge.
+- INT-0004/INT-0005: `b8842d0` sửa Worker DI và secret theo consumer từ shared DEV fixture; Worker đã startup với SQL cô lập, test ký từng consumer và retry bằng HTTP giả. Chưa xác nhận push thật với Sales/PickleCup; chưa gửi Resolves.
+- Kiểm tra `b8842d0`: build pass; 78/78 tests pass trên DB tạm, test SQL migration/đồng thời và HMAC vectors pass; test Worker HTTP giả 4/4. Contract validator v1.1.0 ALL OK. Không tự áp DB DEV hoặc production.
+- Còn mở theo review PAFE-MSG-0016: replay dead-letter chưa audit/lý do và chưa reset cửa sổ 24h; cần xử lý trước chốt BC-06. Chưa tuyên bố M1 hay IT09 pass.
 - Giới hạn: PC-04 runtime revalidate chưa handoff nên late payment được ghi `LatePayment` reconciliation/alert, chưa auto revalidate/refund. BC-08 chưa làm nên over/duplicate surplus chỉ reconciliation/alert. Không tuyên bố M1 hoặc PayOS thật.
 - Blocker còn lại: PC-04 runtime quote verification/revalidate chưa handoff; automatic refunds chờ BC-08.
 - Idempotency BC-04: cùng key/cùng body replay; cùng key/khác body 409; key mới reuse Pending trả 200 và lưu request hash.
