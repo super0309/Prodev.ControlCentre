@@ -2,7 +2,7 @@
 
 - Cập nhật: 2026-12-09T11:40:00+07:00
 - Task hiện tại: BC-06 — outbox dispatcher ký HMAC, event feed đọc bù, dead-letter replay admin
-- Trạng thái: in-progress — BC-06 hardening `b8842d0` đã push, chưa nghiệm thu push/feed liên hệ; INT-0003 đã được A-PF kiểm lại qua gateway.
+- Trạng thái: in-progress — BC-06 hardening `e1330fb` đã push, chưa nghiệm thu push/feed liên hệ; INT-0003 đã được A-PF kiểm lại qua gateway.
 - Nhánh task: `task/BC-06-hardening`, xếp trên BC-06 checkpoint `030faa8` và BC-05 `50fbb67`; BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - BC-01/02/03/04: đã push handoff/checkpoint, chờ review/merge theo chỉ đạo owner; BC-05 commit `50fbb67` đã push; merge tuần tự BC-01 → BC-02 → BC-03 → BC-04 → BC-05
 - Hợp đồng: v1 1.1.0 trên `Prodev.ControlCentre/main`; đã đọc TASKS, HANDOFF_MATRIX, billing-service OpenAPI/schema, ví dụ payment-attempt và đối chiếu `13` §4.2 / `17` BC-04; contract validator 35 ví dụ pass
@@ -23,7 +23,7 @@
 - INT-0003: A-PF xác nhận H1 6/6 qua Nginx tại `57b4752` (PF-MSG-0019); chờ nhánh tích hợp và chạy lại sau merge.
 - INT-0004/INT-0005: `b8842d0` sửa Worker DI và secret theo consumer từ shared DEV fixture; Worker đã startup với SQL cô lập, test ký từng consumer và retry bằng HTTP giả. Chưa xác nhận push thật với Sales/PickleCup; chưa gửi Resolves.
 - Kiểm tra `b8842d0`: build pass; 78/78 tests pass trên DB tạm, test SQL migration/đồng thời và HMAC vectors pass; test Worker HTTP giả 4/4. Contract validator v1.1.0 ALL OK. Không tự áp DB DEV hoặc production.
-- Còn mở theo review PAFE-MSG-0016: replay dead-letter chưa audit/lý do và chưa reset cửa sổ 24h; cần xử lý trước chốt BC-06. Chưa tuyên bố M1 hay IT09 pass.
+- Replay hardening `e1330fb`: kế toán gửi body `{ "reason": "..." }` bắt buộc; ghi audit và chuyển DeadLetter → Pending cùng transaction, reset cửa sổ 24h, dùng lease token/rowversion ngăn worker hết lease ghi đè. Migration thứ hai `20261208192222_BillingOutboxReplayHardening` và script idempotent đã tạo, chưa áp DB DEV chung. Build pass; 82/82 test pass trên DB tạm, gồm auth, audit, retry/lease; DB tạm đã xóa. Chưa tuyên bố M1 hay IT09 pass.
 - Giới hạn: PC-04 runtime revalidate chưa handoff nên late payment được ghi `LatePayment` reconciliation/alert, chưa auto revalidate/refund. BC-08 chưa làm nên over/duplicate surplus chỉ reconciliation/alert. Không tuyên bố M1 hoặc PayOS thật.
 - Blocker còn lại: PC-04 runtime quote verification/revalidate chưa handoff; automatic refunds chờ BC-08.
 - Idempotency BC-04: cùng key/cùng body replay; cùng key/khác body 409; key mới reuse Pending trả 200 và lưu request hash.
