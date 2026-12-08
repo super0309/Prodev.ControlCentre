@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-08T11:30:00+07:00
+- Cập nhật: 2026-12-08T12:00:00+07:00
 - Task hiện tại: chờ API (PA-01, BC-01, SM-01) để chạy H1/M1 thật và ghép Shell với `/me` thật
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -17,7 +17,8 @@
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
   - A-BC: adapter FakePayOS, gửi lại webhook, duyệt hoàn tiền; A-SM: danh sách hoa hồng theo đơn (PF-MSG-0008).
-- PR mở: #8 `ui-kit/src/ui-kit/apps/catalog.generated.ts` theo `app-catalog.json` 1.1.0 (chỉ số version; ui-kit 10/10). App chép ui-kit (PA-02, BC-12, SM-10) so catalog với hợp đồng nên cần bản này. Chờ chủ sản phẩm duyệt merge.
+- PR #8 (ui-kit catalog 1.1.0) đã merge 2026-12-08.
+- Đã trả lời A-BC về BC-MSG-0006 bằng PF-MSG-0010: giữ hợp đồng 1.1.0, thuế suất 0, chưa có InvoiceProfile (theo quyết định owner 02/12 và 05/12). Owner có thể đổi bằng cách duyệt phương án (a) hoặc (b).
 - Blockers: none
 - Tiếp theo: khi PA-01, BC-01, SM-01 bàn giao: chạy `e2e\run.ps1 -Milestone H1`, ghép Shell với `/me` thật; điền adapter khi các bên công bố
 - Lệnh đã chạy: `AIContract/contracts/validate.ps1` → ALL OK; `local/nginx.ps1 test` → ok; `local/init-db.ps1` → 3 DB; `src/portal-shell`: `npm test` 8/8, `npm run test:browser` 58/58; `ui-kit` 10/10; `deploy/nginx/render-production.ps1 -SelfTest` → OK; `install-site.ps1 -Plan` 4 app → OK; `e2e/tests/selftest.ps1`, `runner.test.ps1` → OK
