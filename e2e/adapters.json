@@ -31,15 +31,15 @@
     "extract": { "entitlementTier": "$.tier", "entitlementSource": "$.source" }
   },
   "billing.fakePay": {
-    "owner": "A-BC", "task": "BC-04: FakePayOS action (LOCAL_DEV sec.6): mode exact|under|over|twice|late|hiddenPayer",
-    "method": "POST", "path": null,
+    "owner": "A-BC", "task": "BC-04/BC-05: FakePayOS action (LOCAL_DEV sec.6): mode exact|under|over|twice|late|hiddenPayer (BC-MSG-0013)",
+    "method": "POST", "path": "/svc/billing/dev/fake-payos/{{paymentAttemptId}}/pay",
     "body": { "mode": "{{payMode}}" },
-    "_hint": "/svc/billing/dev/fake-payos/{{paymentAttemptId}}/pay"
+    "extract": { "payAccepted": "$.accepted", "settlement": "$.settlement" }
   },
   "billing.fakeReplayWebhook": {
-    "owner": "A-BC", "task": "BC-04: FakePayOS re-sends the last webhook of an attempt (IT05)",
-    "method": "POST", "path": null, "body": null,
-    "_hint": "/svc/billing/dev/fake-payos/{{paymentAttemptId}}/replay-webhook"
+    "owner": "A-BC", "task": "BC-04/BC-05: FakePayOS re-sends the last signed webhook of an attempt (IT05, BC-MSG-0013). The webhook is kept in Billing.Api memory: call billing.fakePay first in the same Billing.Api run, else 404 NOT_FOUND",
+    "method": "POST", "path": "/svc/billing/dev/fake-payos/{{paymentAttemptId}}/replay-webhook", "body": null,
+    "extract": { "replayDuplicate": "$.duplicate" }
   },
   "billing.approveRefund": {
     "owner": "A-BC", "task": "BC-08: second person approves a SystemError refund (staff API)",

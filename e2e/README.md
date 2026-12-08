@@ -47,8 +47,8 @@ Owner công bố adapter trong tin handoff. A-PF điền `path`, `method`, `body
 | `picklecup.createQuote` | A-PC | `POST /api/commerce/quotes` (PC-04) |
 | `picklecup.startPurchase` | A-PC | Bấm Thanh toán: PickleCup tạo đơn Billing và lần thanh toán (PC-05) |
 | `picklecup.getEntitlement` | A-PC | Đọc quyền sử dụng hiện tại của giải (PC-03) |
-| `billing.fakePay` | A-BC | Nút FakePayOS: `exact`, `under`, `over`, `twice`, `late`, `hiddenPayer` (BC-04) |
-| `billing.fakeReplayWebhook` | A-BC | Gửi lại webhook của một lần thanh toán (IT05) |
+| `billing.fakePay` | A-BC | Nút FakePayOS: `exact`, `under`, `over`, `twice`, `late`, `hiddenPayer` (BC-04). Đã công bố (BC-MSG-0013) |
+| `billing.fakeReplayWebhook` | A-BC | Gửi lại webhook của một lần thanh toán (IT05). Đã công bố (BC-MSG-0013). Webhook giữ trong bộ nhớ Billing.Api: phải gọi `billing.fakePay` trước trong cùng lần chạy |
 | `billing.approveRefund` | A-BC | Người thứ hai duyệt hoàn tiền `SystemError` (BC-08) |
 | `sales.commissionsByOrder` | A-SM | Danh sách dòng hoa hồng của một đơn (SM-06, SM-07) |
 
