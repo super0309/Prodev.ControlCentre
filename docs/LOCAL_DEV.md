@@ -62,12 +62,14 @@ Mọi repo đọc file này ở môi trường Development qua biến `PICKLECUP
 ## 5. DevAuth
 
 Chỉ ở Development (`15` §4.3, A-05). Header `Authorization: Dev <base64 JSON>`:
-- Nhân viên: `{ "oid", "tid", "name", "roles": [...] }`
+- Nhân viên: `{ "oid", "tid", "name", "roles": [...], "auth_time"? }`. `auth_time` là lúc đăng nhập, **số** unix giây (JSON number), giống claim `auth_time` của token Entra. Thao tác cần đăng nhập gần đây (kích hoạt cấu hình tiền, duyệt chính sách hoa hồng: `15` §4.3) trả `401 REAUTH_REQUIRED` khi thiếu hoặc quá 30 phút. API nên nhận cả chuỗi số để không vỡ client cũ. FE ở chế độ fixture đặt lại `auth_time` khi người dùng bấm "Đăng nhập lại".
 - Service: `{ "app", "tid", "name", "roles": [...] }`, với `roles` là app role service trên API đích.
 
 ```powershell
 $h = powershell -NoProfile -File local\devauth.ps1 -Staff billing-accountant
 curl.exe -H "Authorization: $h" http://localhost:8080/api/billing-admin/v1/me
+
+$a = powershell -NoProfile -File local\devauth.ps1 -Staff pc-superadmin -Fresh   # có auth_time = bây giờ
 
 $s = powershell -NoProfile -File local\devauth.ps1 -Service picklecup-service -Audience billing-api
 curl.exe -H "Authorization: $s" http://localhost:8080/svc/billing/v1/orders/<id>

@@ -23,6 +23,11 @@ Write-Host "DevAuth"
 $h = Get-DevAuth -Staff "multi-role"
 $p = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($h.Substring(4))) | ConvertFrom-Json
 Check ($h.StartsWith("Dev ") -and @($p.roles).Count -eq 3 -and $p.oid -and $p.tid) "staff payload {oid,tid,name,roles}"
+Check (-not $p.PSObject.Properties["auth_time"]) "staff payload has no auth_time unless asked"
+$raw = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String((Get-DevAuth -Staff "pc-superadmin" -AuthTime 1765200000).Substring(4)))
+Check ($raw -match '"auth_time":1765200000[,}]') "auth_time is a JSON number (unix seconds)"
+$p = (Get-DevAuth -Staff "pc-superadmin" -Fresh).Substring(4) | ForEach-Object { [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($_)) } | ConvertFrom-Json
+Check ([Math]::Abs([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - [long]$p.auth_time) -lt 60) "-Fresh sets auth_time to now"
 $h = Get-DevAuth -Service "sales-service" -Audience "billing-api"
 $p = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($h.Substring(4))) | ConvertFrom-Json
 Check ((@($p.roles) -join ",") -eq "orders.read,events.read" -and $p.app) "service payload roles for audience"
