@@ -1,7 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-09T09:00:00+07:00
-- Task hiện tại: chờ API (PA-01, BC-01, SM-01) để chạy H1/M1 thật và ghép Shell với `/me` thật
+- Cập nhật: 2026-12-09T00:25:00+07:00
+- Task hiện tại: PF-06 nghiệm thu H1 với API thật; chờ A-PC/A-BC sửa INT-0001..0003, chờ BC-05/adapter PickleCup cho M1–M3
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
 - Endpoint xác nhận chạy DEV: Nginx DEV `127.0.0.1:8080` và `:8081` (PF-02). Portal Shell `http://localhost:8080/` chế độ fixture (PF-03), demo ui-kit `/__ui-kit` (PF-05). Sales.Api chạy DEV (SM-01..03): e2e H1-ME-SALES, H1-AUTHN-SALES, M2-REFERRAL-API, M2-EVENT-SIGNATURE-SM PASS.
@@ -15,12 +15,13 @@
   - PF-04: `deploy/nginx/production.conf`, `deploy/iis/` (4 site + `install-site.ps1 -Plan`), `deploy/check-production.ps1`, `docs/DEPLOY.md` (PF-MSG-0007, PR #5). Còn: cài thử trên IIS thật có ARR, domain/cert thật.
 - E2E 2026-12-08 (PF-MSG-0011): H1 Sales 2/2 PASS, M2 phần Sales 2/2 PASS (thử, không tính mốc). Còn BLOCKED do PickleCup/Billing chưa chạy và Billing còn `Integrations:PickleCup:Mode = Fake` (W-11).
 - PC-MSG-0010: đã áp 4 migration PickleCup (SeparateBusinessOutbox, AddConfigVersions, AddMatchCountSnapshot, HardenConfigVersions) vào DB DEV `PickleCup` — PF-MSG-0012.
+- E2E H1 2026-12-09 (3 API chạy thật): PASS 3, FAIL 3, BLOCKED 0. Sales 2/2, Billing `/me` PASS. Lỗi mở: INT-0001, INT-0002 (A-PC, PF-MSG-0013), INT-0003 (A-BC, PF-MSG-0014).
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
   - A-BC: adapter FakePayOS, gửi lại webhook, duyệt hoàn tiền; A-SM: danh sách hoa hồng theo đơn (PF-MSG-0008).
 - PR #8 (ui-kit catalog 1.1.0) đã merge 2026-12-08.
 - Đã trả lời A-BC về BC-MSG-0006 bằng PF-MSG-0010: giữ hợp đồng 1.1.0, thuế suất 0, chưa có InvoiceProfile (theo quyết định owner 02/12 và 05/12). Owner có thể đổi bằng cách duyệt phương án (a) hoặc (b).
-- Blockers: none
+- Blockers: none (lỗi mở thuộc hệ khác: INT-0001, INT-0002 → A-PC; INT-0003 → A-BC)
 - Tiếp theo: khi PA-01, BC-01, SM-01 bàn giao: chạy `e2e\run.ps1 -Milestone H1`, ghép Shell với `/me` thật; điền adapter khi các bên công bố
 - Lệnh đã chạy: `AIContract/contracts/validate.ps1` → ALL OK; `local/nginx.ps1 test` → ok; `local/init-db.ps1` → 3 DB; `src/portal-shell`: `npm test` 8/8, `npm run test:browser` 58/58; `ui-kit` 10/10; `deploy/nginx/render-production.ps1 -SelfTest` → OK; `install-site.ps1 -Plan` 4 app → OK; `e2e/tests/selftest.ps1`, `runner.test.ps1` → OK

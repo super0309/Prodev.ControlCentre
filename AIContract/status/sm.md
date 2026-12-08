@@ -1,6 +1,6 @@
 # Trạng thái A-SM
 
-- Cập nhật: 2026-12-09T00:10:00+07:00
+- Cập nhật: 2026-12-09T00:25:00+07:00
 - Người làm: phiên A-PF kiêm A-SM theo yêu cầu của chủ sản phẩm (2026-12-06). Tin nhắn của A-SM vẫn ở `from-sm/`.
 - Đã merge vào `main` SaleManagement (2026-12-07, chủ sản phẩm yêu cầu A-SM merge): SM-01 (#1), SM-02 (#2), SM-03 (#3), SM-04 (#4), SM-06 (#5), SM-05 (#6), SM-07 (#7), SM-08A (#8), SM-08B (#9), SM-09 (#10). Bàn giao: SM-MSG-0001, SM-MSG-0002, SM-MSG-0003
 - Chờ nghiệm thu chung: SM-04/SM-05/SM-07 với BC-06 của A-BC (push + feed thật). Không có chính sách hoa hồng hiệu lực tại PaidAt thì OrderPaid chờ thử lại, không đoán
@@ -14,9 +14,9 @@
 - SM-11 (API báo cáo): đã merge vào main (PR #11). `GET /api/sales/v1/reports/sales?from=yyyy-MM&to=yyyy-MM&groupBy=person|team|product|orderType|campaign|employmentType|month`, `/export` (ExportLog, CTV 403)
 - SM-10 FE (bản đầu): PR SaleManagement #12, đã merge. `src/frontend/sales-app` (base `/sales/`, dev server 4330, MSAL `sales-api`, `/me` trước khi mở màn, REAUTH, AppSwitcher). Menu: Rep/Lead 8 màn bán hàng; Manager + Chính sách hoa hồng; Admin + Đội Sales + Chính sách; Director: Tổng quan, Khách hàng, Đơn hàng, Hoa hồng, Báo cáo; PendingLink chỉ trang chờ; CTV không có Xuất Excel. Màn xem + Excel; Đã chạy thật qua Nginx :8080 với 5 role.
 - SM-10 thao tác ghi: PR SaleManagement #13, đã merge. Lead (thêm/sửa/nhập Excel/hoạt động/tạo cơ hội), khách (nhận, chuyển), việc (xong), cơ hội (sửa), hoa hồng (Manager duyệt kỳ, đánh dấu đã chi), mã giới thiệu (Admin/Lead tạo, tắt). Nút theo role, API kiểm lại. Đã chạy thật qua Nginx :8080 với Sales.Api DEV, gồm nhập Excel 2 dòng.
-- SM-10 phần cuối: PR SaleManagement #14, chờ merge. Đội Sales (Admin: thêm/sửa/đổi nhóm/gắn đăng nhập/cho nghỉ, nhóm), chính sách hoa hồng (xem, so sánh, thử tính, Manager soạn nháp, Manager/Admin duyệt theo four-eyes; `REAUTH_REQUIRED` → đăng nhập lại → quay về trang), sửa người hưởng đơn (Manager/Lead trong hạn). Đã chạy thật với Sales.Api DEV. Với #14, SM-10 đủ màn theo `18`. Báo cáo có mục (7) Tuân thủ `19`.
+- SM-10 phần cuối: PR SaleManagement #14, đã merge. Đội Sales (Admin: thêm/sửa/đổi nhóm/gắn đăng nhập/cho nghỉ, nhóm), chính sách hoa hồng (xem, so sánh, thử tính, Manager soạn nháp, Manager/Admin duyệt theo four-eyes; `REAUTH_REQUIRED` → đăng nhập lại → quay về trang), sửa người hưởng đơn (Manager/Lead trong hạn). Đã chạy thật với Sales.Api DEV. Với #14, SM-10 đủ màn theo `18`. Báo cáo có mục (7) Tuân thủ `19`.
 - A-PF: ui-kit `catalog.generated.ts` theo `app-catalog.json` 1.1.0 đã merge (Prodev.ControlCentre #8).
-- Trạng thái: in-progress
+- Trạng thái: waiting (nghiệm thu chung)
 - Hợp đồng kiểm quyền: 1.0.0; hợp đồng nghiệp vụ 1.1.0 (trên `main`)
 - Endpoint xác nhận chạy DEV: `GET /api/sales/v1/me`, `POST /svc/sales/integration/billing/events`, `/api/sales/v1/employees|teams|login-candidates|referral-codes`, `GET /svc/sales/v1/referrals/{code}`, `/api/sales/v1/commission-policies`, `/api/sales/v1/orders/{id}/attribution[/fix]`, `/api/sales/v1/commission-ledger[/approve|/mark-paid]`, `/api/sales/v1/customers|leads|activities|opportunities` (SM-08A, trên `main`)
-- Tiếp theo: chờ owner merge #14; nghiệm thu chung với BC-06 khi A-BC sẵn sàng; nghiệm thu Entra thật khi có tenant/client ID/scope `sales-api`.
+- Tiếp theo: SM-01..SM-11 xong; nghiệm thu chung với BC-06 khi A-BC sẵn sàng; nghiệm thu Entra thật khi có tenant/client ID/scope `sales-api`.
