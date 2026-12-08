@@ -2,10 +2,10 @@
 
 - Cập nhật: 2026-12-09
 - Task hiện tại: PA-05 (in-progress)
-- Trạng thái: Đã bắt đầu PA-05 trên nhánh task riêng; hoàn tất phase-1 cho Pricing Engine áp khuyến mãi và test
+- Trạng thái: Hoàn tất phase-1/2/3 trên nhánh task (pricing + schema DB + API quản lý campaign), chờ FE nối API và review merge
 - Hợp đồng: v1 1.1.0
 - Nhánh task: `task/PA-05-promotions`
-- Commit task: `9621dc3` — `PA-05: add promotion-aware pricing quote logic`
-- Kiểm tra: `dotnet test tests/PickleCup.Services.Tests/PickleCup.Services.Tests.csproj` 265/265
-- Migration: chưa có migration mới ở phase-1 (mới thay đổi service logic + unit tests)
-- Tiếp theo: tiếp tục PA-05 schema/API campaign + coupon/redemption; sau đó bàn giao contract endpoint cho A-PAFE
+- Commit task: `c7bb351` — `PA-05: add promotion schema and admin campaign API`
+- Kiểm tra: `dotnet build PickleCup.sln` xanh; `dotnet test tests/PickleCup.Services.Tests/PickleCup.Services.Tests.csproj` 265/265; `dotnet test tests/PickleCup.Admin.Api.IntegrationTests/PickleCup.Admin.Api.IntegrationTests.csproj` 4/4
+- Migration: thêm `20261208172234_AddPromotionCampaigns`; SQL idempotent đã regen (`database/sqlserver/PickleCup_CreateOrUpgrade.sql`)
+- Tiếp theo: A-PAFE chuyển PA-05 từ fixture sang API thật; A-PC bổ sung endpoint update/activate và luồng redemption Reserved/Used/Released
