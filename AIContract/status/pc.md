@@ -1,11 +1,11 @@
 # Trạng thái A-PC
 
 - Cập nhật: 2026-12-09
-- Task hiện tại: PA-04 (đã gộp vào mvp2)
-- Trạng thái: PA-04 backend/hardening đã merge vào `mvp2`, sẵn sàng cho FE nối API thật
+- Task hiện tại: PA-05 (in-progress)
+- Trạng thái: Đã bắt đầu PA-05 trên nhánh task riêng; hoàn tất phase-1 cho Pricing Engine áp khuyến mãi và test
 - Hợp đồng: v1 1.1.0
-- Nhánh task: `task/PA-04-commercial-config` (đã ff vào `mvp2`)
-- Commit task: `3ebadf3` — `PA-04: Add commercial configuration API and hardening`
-- Kiểm tra: solution build xanh; service tests 261/261; Admin integration tests 3/3; runtime live/ready 200; Admin role route PA-04 403
-- Migration: `HardenConfigVersions` và SQL idempotent đã sinh; chưa apply production/dev
-- Tiếp theo: A-PAFE chuyển PA-04 từ fixture sang API thật; owner apply migration DEV; A-PC chuẩn bị PA-05 hoặc PC-02 theo dependency
+- Nhánh task: `task/PA-05-promotions`
+- Commit task: `9621dc3` — `PA-05: add promotion-aware pricing quote logic`
+- Kiểm tra: `dotnet test tests/PickleCup.Services.Tests/PickleCup.Services.Tests.csproj` 265/265
+- Migration: chưa có migration mới ở phase-1 (mới thay đổi service logic + unit tests)
+- Tiếp theo: tiếp tục PA-05 schema/API campaign + coupon/redemption; sau đó bàn giao contract endpoint cho A-PAFE
