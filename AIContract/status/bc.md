@@ -1,7 +1,7 @@
 # Trạng thái A-BC
 
 - Cập nhật: 2026-12-09T11:40:00+07:00
-- Task hiện tại: BC-06 — outbox dispatcher ký HMAC, event feed đọc bù, dead-letter replay admin
+- Task hiện tại: BC-07 — fulfillment, hết hạn đơn, giám sát chưa cấp quyền; BC-06 đang chờ nghiệm thu chung.
 - Trạng thái: in-progress — BC-06 hardening `e1330fb` đã push, chưa nghiệm thu push/feed liên hệ; INT-0003 đã được A-PF kiểm lại qua gateway.
 - Nhánh task: `task/BC-06-hardening`, xếp trên BC-06 checkpoint `030faa8` và BC-05 `50fbb67`; BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - BC-01/02/03/04: đã push handoff/checkpoint, chờ review/merge theo chỉ đạo owner; BC-05 commit `50fbb67` đã push; merge tuần tự BC-01 → BC-02 → BC-03 → BC-04 → BC-05
@@ -24,6 +24,7 @@
 - INT-0004/INT-0005: `b8842d0` sửa Worker DI và secret theo consumer từ shared DEV fixture; Worker đã startup với SQL cô lập, test ký từng consumer và retry bằng HTTP giả. Chưa xác nhận push thật với Sales/PickleCup; chưa gửi Resolves.
 - Kiểm tra `b8842d0`: build pass; 78/78 tests pass trên DB tạm, test SQL migration/đồng thời và HMAC vectors pass; test Worker HTTP giả 4/4. Contract validator v1.1.0 ALL OK. Không tự áp DB DEV hoặc production.
 - Replay hardening `e1330fb`: kế toán gửi body `{ "reason": "..." }` bắt buộc; ghi audit và chuyển DeadLetter → Pending cùng transaction, reset cửa sổ 24h, dùng lease token/rowversion ngăn worker hết lease ghi đè. Migration thứ hai `20261208192222_BillingOutboxReplayHardening` và script idempotent đã tạo, chưa áp DB DEV chung. Build pass; 82/82 test pass trên DB tạm, gồm auth, audit, retry/lease; DB tạm đã xóa. Chưa tuyên bố M1 hay IT09 pass.
+- BC-07 fulfillment checkpoint `e4560bc` đã push nhánh `task/BC-07-fulfillment` trên `e1330fb`: `POST /v1/orders/{id}/fulfillment` role `orders.write`, lọc product, chỉ đơn Paid, ghi audit và fulfillment transaction. Cùng báo cáo replay; báo cáo khác trả 409. Migration `20261208212255_BillingOrderFulfillment` và script idempotent chưa áp DB DEV chung; build và 89/89 test trên SQL tạm pass, API/Worker startup kiểm riêng, script test hai lần. Chưa triển khai OrderExpiryJob/PaidNotGrantedMonitor; chưa nghiệm thu ghép PC-06/M1. Chuyển `Failed` → `Granted` hiện trả 409; cần thống nhất nghiệp vụ với A-PC/A-PF.
 - Giới hạn: PC-04 runtime revalidate chưa handoff nên late payment được ghi `LatePayment` reconciliation/alert, chưa auto revalidate/refund. BC-08 chưa làm nên over/duplicate surplus chỉ reconciliation/alert. Không tuyên bố M1 hoặc PayOS thật.
 - Blocker còn lại: PC-04 runtime quote verification/revalidate chưa handoff; automatic refunds chờ BC-08.
 - Idempotency BC-04: cùng key/cùng body replay; cùng key/khác body 409; key mới reuse Pending trả 200 và lưu request hash.
