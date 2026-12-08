@@ -42,7 +42,7 @@ $j = '{"items":[{"id":7}],"x":{"y":"z"}}' | ConvertFrom-Json
 Check ((Get-JsonPath $j '$.items[0].id') -eq 7 -and (Get-JsonPath $j '$.x.y') -eq "z" -and $null -eq (Get-JsonPath $j '$.nope.deeper')) "Get-JsonPath"
 
 Write-Host "Adapters"
-$msg = ""; try { [void](Invoke-Adapter "billing.fakePay" @{ paymentAttemptId = "a"; payMode = "exact" }) } catch { $msg = "$($_.Exception.Message)" }
+$msg = ""; try { [void](Invoke-Adapter "billing.approveRefund") } catch { $msg = "$($_.Exception.Message)" }
 Check ($msg -like "BLOCKED|A-BC|*") "unpublished adapter -> BLOCKED with owner ($msg)"
 $ad = Get-Content -Raw -Encoding UTF8 (Join-Path $e2e "adapters.json") | ConvertFrom-Json
 Check (@($ad.PSObject.Properties | Where-Object { $_.Name -notlike "_*" -and -not $_.Value.owner }).Count -eq 0) "every adapter names an owner"
