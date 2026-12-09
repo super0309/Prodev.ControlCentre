@@ -55,13 +55,16 @@ function ConvertTo-DevAuth([hashtable]$payload) {
 }
 
 function Get-DevAuth {
-    param([string]$Staff, [string]$Service, [string]$Audience, [string]$TenantOverride)
+    param([string]$Staff, [string]$Service, [string]$Audience, [string]$TenantOverride, [long]$AuthTime = 0, [switch]$Fresh)
     $fx = (Get-E2EContext).Fixtures
     if ($Staff) {
         $s = $fx.staff | Where-Object { $_.key -eq $Staff }
         if (-not $s) { throw "Unknown staff '$Staff'" }
         $tid = if ($TenantOverride) { $TenantOverride } else { $s.tid }
-        return ConvertTo-DevAuth ([ordered]@{ oid = $s.oid; tid = $tid; name = $s.name; roles = @($s.roles) })
+        $payload = [ordered]@{ oid = $s.oid; tid = $tid; name = $s.name; roles = @($s.roles) }
+        if ($Fresh) { $AuthTime = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
+        if ($AuthTime -gt 0) { $payload['auth_time'] = $AuthTime }   # JSON number, as in an Entra token
+        return ConvertTo-DevAuth $payload
     }
     if ($Service) {
         $svc = $fx.services | Where-Object { $_.key -eq $Service }
