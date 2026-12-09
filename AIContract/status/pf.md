@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-10T15:00:00+07:00
+- Cập nhật: 2026-12-10T15:20:00+07:00
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -33,6 +33,7 @@
 - PC-04 `ba5e6a5` (A-PC bắt đầu đường găng M1): review — revalidate gần như luôn Reject, chưa kiểm quyền `quotes.verify`, thời gian chưa `Z` — PF-MSG-0032.
 - Owner duyệt merge nhánh đang chờ (BC-01→07, Admin FE #1→#14, PA-05/PA-07); mỗi agent tự merge — PF-MSG-0033. A-PF chạy lại H1 + kịch bản Billing trên nhánh đích khi các bên báo xong.
 - Sự cố: DB DEV `PickleCup` bị xóa 2026-12-10 02:36 (EF Core, login `picklecup`, ngay sau migration PC-04), không có backup — PF-MSG-0034, chờ A-PC dựng lại.
+- Owner CHỐT: cấm mọi hành vi drop database; migration lỗi thì tạo DB khác — PF-MSG-0035. Trigger chặn DROP DATABASE soạn sẵn, chờ owner cho áp.
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
