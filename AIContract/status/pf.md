@@ -37,6 +37,7 @@
 - BillingCentre main đã tới BC-06 `e1330fb` (BC-MSG-0036). A-PF khuyến nghị tích hợp BC-07 `8c057ee` để đưa consumer scope lên main — PF-MSG-0036, chờ owner. DB PickleCup: chờ owner restore bản live, A-PF che dữ liệu cá nhân rồi chạy migration.
 - BillingCentre `main` = `3acbf0d` (BC-07 `8c057ee` + webhook `abe711c`), owner duyệt — BC-MSG-0037. PR #17 (trigger chống drop) đã merge.
 - MIG-01 (owner giao): DB DEV `PickleCup` restore từ live, đã ẩn danh (10 user, 252 VĐV), backup COPY_ONLY rồi áp chuỗi mvp1+mvp2 = 44 migration. Nhánh PickleCup.App `task/MIG-01-mvp1-merge` `cb1c572` (port backend Feedback/MatchSchedules/ScoringRules, giữ ID mvp1, test 297/297) chờ owner duyệt, A-PC merge. Lỗi script mvp1 `AddFeedback` (Msg 207) đã sửa bằng `EXEC` — agent mvp1 phải sửa theo — PF-MSG-0037.
+- PAFE-MSG-0045: trả lời phạm vi MIG-01 và Feedback mvp1 là nền PA-09 (bảng FeedbackInvitations/FeedbackResponses, API admin hiện ở PickleCup.Api) — PF-MSG-0038.
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
