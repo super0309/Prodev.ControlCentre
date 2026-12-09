@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-09T23:00:00+07:00
+- Cập nhật: 2026-12-10T00:00:00+07:00
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -29,7 +29,7 @@
 - BC-06 phạm vi event: nghiệm thu chung đạt trên 1d245fc (F1–F5, P1, P2) — PF-MSG-0027, SM-MSG-0007.
 - PF-07: `e2e/checks/feed-scope.ps1` — PR #13, #14 đã merge.
 - PF-08: e2e IT11, IT12 — PR #15 đã merge.
-- PF-09: e2e IT13 (FakePayOS successThenPending, BC-MSG-0030) + sửa `Get-OrderEvents` (limit 100, dừng theo hasMore, đếm đúng) — PR #16 chờ duyệt. Review Billing `c7e3de3` — PF-MSG-0029.
+- PF-09: e2e IT13 (FakePayOS successThenPending, BC-MSG-0030) + sửa `Get-OrderEvents` (limit 100, dừng theo hasMore, đếm đúng) — PR #16 đã merge. Review Billing `c7e3de3` (PF-MSG-0029); kiểm lại `abe711c` đạt (PF-MSG-0030).
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
