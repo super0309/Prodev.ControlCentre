@@ -93,3 +93,20 @@ Biến trong template có dạng `{{tên}}`. `auth` nhận một trong ba dạng
 powershell -NoProfile -File e2e\tests\selftest.ps1      # HMAC theo vector hợp đồng, DevAuth, template, adapter, nhận diện Fake
 powershell -NoProfile -File e2e\tests\runner.test.ps1   # chạy H1 với mock /me: đúng -> 6 PASS; mock lỗi -> Sales FAIL, exit 1
 ```
+
+## Kiểm phạm vi event theo consumer (BC-06)
+
+`e2e/checks/feed-scope.ps1` đọc feed qua Nginx bằng từng service, bắt đầu từ cursor rỗng:
+
+- PickleCup không thấy `OrderCreated`, kể cả khi lọc `types=OrderCreated`.
+- Sales thấy đủ 5 loại.
+- Ở 4 loại còn lại, số event hai bên phải bằng nhau.
+- App không gắn consumer nhận trang rỗng.
+- Trong mỗi lần đọc, không có `eventId` nào lặp lại.
+
+Thêm `-Sql -Since <thời điểm áp policy>` để kiểm phía push bằng truy vấn chỉ đọc trên `OutboxDelivery`:
+
+- Không có delivery `OrderCreated` nào tới `picklecup`.
+- Mọi event mới đều có delivery tới `sales`.
+
+Chỉ chạy khi Billing đang ở bản A-BC đã báo.
