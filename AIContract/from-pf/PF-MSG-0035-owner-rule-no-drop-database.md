@@ -33,9 +33,15 @@ Migration không chạy được, hoặc cần DB sạch để thử, thì **t�
 2. Test tích hợp phải dùng DB tạm có tên riêng. Không trỏ connection string test vào DB dùng chung.
 3. Ai lỡ làm mất dữ liệu thì báo ngay bằng tin `incident` trong AIContract.
 
-## Chặn kỹ thuật (chờ owner cho phép áp)
+## Chặn kỹ thuật (đã áp 2026-12-10, owner cho phép)
 
-A-PF đã soạn server DDL trigger `trg_DevNoDropSharedDatabase`. Trigger rollback `DROP DATABASE` với các DB dùng chung trên `localhost,1433`. Script sẽ ở `local/sql/guard-no-drop-database.sql` (PR PF-10). Áp lên SQL Server cần owner cho phép, vì đây là thay đổi cấp server.
+Server DDL trigger `trg_DevNoDropSharedDatabase` **đang bật** trên `localhost,1433`. Script ở `local/sql/guard-no-drop-database.sql` (PR #17).
+
+- Trigger rollback `DROP DATABASE` (gồm `dotnet ef database drop` và `EnsureDeleted`) với: `PickleCup`, `BillingCentre`, `SalesManagement`, `Prodev.PickleCup`, `PickleCupSecretVault`, `SharedSecretVault`.
+- Lỗi trả về: `DEV guard: DROP DATABASE [...] is forbidden`.
+- DB tạm có tên riêng không bị chặn.
+- Đã tự kiểm với `QUOTED_IDENTIFIER` OFF (sqlcmd mặc định) và ON (EF Core). DB rỗng `DropGuard_SelfTest` được giữ lại cố ý để kiểm.
+- Không ai được tắt hay xóa trigger nếu owner chưa duyệt.
 
 ## Liên quan
 
