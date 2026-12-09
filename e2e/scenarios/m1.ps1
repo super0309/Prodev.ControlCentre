@@ -205,4 +205,24 @@
             [void](Assert-Status (Invoke-E2E POST $path -Body "not json") 401 "body is not JSON" $s.Owner)
         }
     }
+    [pscustomobject]@{
+        Id = "IT13"; Milestone = "M1"; Ref = "05 IT13; BC-MSG-0030 FakePayOS successThenPending"; Owner = "A-BC"
+        Title = "Provider sends 'not paid' after success -> order stays Paid, one OrderPaid, entitlement kept"
+        Needs = @("PickleCup", "Billing")
+        Run = {
+            param($s)
+            $p = Start-Purchase
+            $r = Invoke-E2E POST "/svc/billing/dev/fake-payos/$($p.AttemptId)/pay" -Body @{ mode = "successThenPending" }
+            if (Assert-Status $r 200 "FakePayOS successThenPending" $s.Owner) {
+                $res = @($r.Json.results)
+                [void](Assert-True ($res.Count -eq 2 -and $res[0].result -eq "Paid" -and $res[1].result -eq "IgnoredUnsuccessful") "webhooks: Paid then IgnoredUnsuccessful (got $(($res | ForEach-Object { $_.result }) -join ', '))" $s.Owner $r)
+            }
+            [void](Wait-OrderStatus $p.OrderId "Paid")
+            Start-Sleep -Seconds 5
+            $o = Get-BillingOrder $p.OrderId
+            [void](Assert-True ($o.Json.status -eq "Paid") "order still Paid after the later webhook (got $($o.Json.status))" $s.Owner $o)
+            [void](Assert-True (@(Get-OrderEvents $p.OrderId "OrderPaid").Count -eq 1) "one OrderPaid in feed" $s.Owner)
+            Wait-Entitlement -Source "Purchase"
+        }
+    }
 )

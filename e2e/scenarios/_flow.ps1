@@ -39,12 +39,14 @@ function Wait-OrderStatus([string]$OrderId, [string]$Status, [int]$Seconds = 60,
     return $last
 }
 
-# Billing feed (13 sec.3.3) read as Sales would. Returns the events whose aggregate or data.orderId is the order.
+# Billing feed (13 sec.3.3) read as Sales would. Returns the events whose aggregate or data.orderId is the order,
+# unrolled: @(Get-OrderEvents ...).Count is the number of events. limit <= 100 (Limit in billing-service.yaml).
+# A page can be empty while hasMore is true (scope/type filtering), so stop on hasMore, not on an empty page.
 function Get-OrderEvents([string]$OrderId, [string]$Types = "OrderCreated,OrderPaid,OrderExpired,OrderCancelled,RefundCompleted", [int]$MaxPages = 50) {
     $auth = Get-SvcAuth "sales-service" "billing-api"
     $after = $null; $found = @()
     for ($i = 0; $i -lt $MaxPages; $i++) {
-        $q = "/svc/billing/v1/events?types=$Types&limit=200" + $(if ($after) { "&after=" + [uri]::EscapeDataString($after) } else { "" })
+        $q = "/svc/billing/v1/events?types=$Types&limit=100" + $(if ($after) { "&after=" + [uri]::EscapeDataString($after) } else { "" })
         $r = Invoke-E2E GET $q -Auth $auth
         if ($r.Status -ne 200 -or -not $r.Json) { Add-Step -Ok $false -Text "events feed page $i" -Owner "A-BC" -Response $r; break }
         foreach ($e in @($r.Json.items)) {
@@ -52,10 +54,10 @@ function Get-OrderEvents([string]$OrderId, [string]$Types = "OrderCreated,OrderP
             $inChain = $e.data.PSObject.Properties["orders"] -and (@($e.data.orders | Where-Object { $_.orderId -eq $OrderId }).Count -gt 0)
             if ($e.aggregateId -eq $OrderId -or $oid -eq $OrderId -or $inChain) { $found += $e }
         }
-        if (-not $r.Json.PSObject.Properties["nextCursor"] -or -not $r.Json.nextCursor -or @($r.Json.items).Count -eq 0) { break }
+        if (-not $r.Json.hasMore -or -not $r.Json.nextCursor) { break }
         $after = $r.Json.nextCursor
     }
-    return , $found
+    return $found
 }
 
 # Customer side through adapters: fake BTC, a tournament over N, a quote, then PickleCup starts the Billing order.
