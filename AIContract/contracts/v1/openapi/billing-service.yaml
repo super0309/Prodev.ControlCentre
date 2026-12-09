@@ -183,7 +183,12 @@ paths:
       tags: [Fulfillment]
       operationId: reportFulfillment
       summary: Báo kết quả cấp quyền (13 §4.4)
-      description: Idempotent theo orderId. Quá 5 phút sau Paid chưa có Granted thì Billing cảnh báo.
+      description: |
+        Idempotent theo orderId. Quá 5 phút sau Paid chưa có Granted thì Billing cảnh báo.
+        Chuyển trạng thái (PF-MSG-0021): None → Granted/Failed ghi mới; Failed → Granted ghi Granted và đóng cảnh báo PaidNotGranted;
+        Failed → Failed cập nhật reason, recordedAt. Granted là kết quả cuối: báo lại cùng entitlementId trả bản đã ghi;
+        báo Failed hoặc Granted khác entitlementId cũng trả 200 bản Granted đã ghi, không ghi đè, Billing ghi audit và cảnh báo.
+        409 chỉ dùng khi đơn chưa Paid.
       x-required-app-roles: [orders.write]
       parameters:
         - $ref: '#/components/parameters/OrderId'
