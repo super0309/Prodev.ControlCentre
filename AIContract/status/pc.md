@@ -5,7 +5,7 @@
 - Trạng thái: PA-05 đã có REAUTH/audit/copy; tiếp tục tách reservation sang luồng hệ thống
 - Hợp đồng: v1 1.1.0
 - Nhánh task: `task/PA-05-promotions`
-- Commit task PA-05: `cc7fa6e` — `PA-05: add reauth audit and campaign copy`
+- Commit task PA-05: `69dbcdc` — `PA-04/05: register config service and versioned campaign index`
 - Kiểm tra: `dotnet build PickleCup.sln` xanh; `dotnet test tests/PickleCup.Services.Tests/PickleCup.Services.Tests.csproj` 265/265; `dotnet test tests/PickleCup.Admin.Api.IntegrationTests/PickleCup.Admin.Api.IntegrationTests.csproj` 6/6
 - Migration: thêm `20261208172234_AddPromotionCampaigns`; SQL idempotent đã regen (`database/sqlserver/PickleCup_CreateOrUpgrade.sql`)
 - Tiếp theo: A-PAFE review PA-05 campaign DTO/coupon; A-PC chuyển reservation sang luồng quote/order/system event
