@@ -65,13 +65,15 @@ Biến trong template có dạng `{{tên}}`. `auth` nhận một trong ba dạng
 | IT03 cùng `Idempotency-Key` | `IT03` | 201 rồi 200 cùng `orderId`; khác body thì 409 |
 | IT04 tạo lại lần thanh toán | `IT04` | Trả lại attempt `Pending` |
 | IT05/IT16 webhook lặp | `IT05` | 1 `OrderPaid`, không hoàn tiền nhầm, 1 quyền |
+| IT11 số tiền khác đơn | `IT11` | Trả thiếu: `Underpayment`, đơn vẫn `PendingPayment`, không `OrderPaid`, không quyền. Trả thừa: `PaidWithSurplus`, `Paid`, đúng 1 `OrderPaid` |
+| IT12 chữ ký webhook PayOS sai | `IT12` | Sai chữ ký, thiếu chữ ký, body không phải JSON: 401 |
 | Hợp đồng: chữ ký event | `M1-EVENT-SIGNATURE-PC`, `M2-EVENT-SIGNATURE-SM` | Chỉ gửi chữ ký **sai**, không bao giờ chèn event hợp lệ vào inbox |
 | Hợp đồng: quyền gọi service API | `M1-BILLING-AUTHZ`, `M1-FEED-AUTHZ`, `M2-REFERRAL-API`, `M3-REFUND-AUTHZ` | |
 | Billing kiểm 3 lớp | `M1-BILLING-VALIDATION`, `M1-QUOTE-VERIFY` | |
 | IT36 trả 2 lần | `IT36` | Tự hoàn 100% phần trùng, `entitlementAction = None` |
 | IT37 hoàn do lỗi hệ thống | `IT37` | Duyệt hai người; quyền thành `ManualGrant`; có dòng hoa hồng âm |
 | IT09 Sales tắt | `IT09` (làm tay) | Xem mục 5 |
-| IT06/IT07 thứ tự redirect và webhook, IT08 PickleCup tắt 1 giờ, `OrderExpired` sau `OrderPaid`, cảnh báo fulfillment 5 phút, Sales timeout khi kiểm mã, nâng cấp đổi mã (IT33) | chưa có | Sẽ thêm khi PC-05/PC-07, BC-05/BC-06 công bố cách điều khiển thời gian và trạng thái trên DEV |
+| IT06/IT07 thứ tự redirect và webhook, IT08 PickleCup tắt 1 giờ, `OrderExpired` sau `OrderPaid`, cảnh báo fulfillment 5 phút, Sales timeout khi kiểm mã, nâng cấp đổi mã (IT33), IT13 pending sau success (FakePayOS chưa có mode) | chưa có | Sẽ thêm khi PC-05/PC-07, BC-05/BC-06 công bố cách điều khiển thời gian và trạng thái trên DEV |
 
 ## 5. Làm tay
 

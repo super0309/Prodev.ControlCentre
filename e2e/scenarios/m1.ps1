@@ -164,4 +164,45 @@
             [void](Assert-Status (Invoke-E2E GET "/svc/billing/v1/events?limit=5") 401 "no token" $s.Owner)
         }
     }
+    [pscustomobject]@{
+        Id = "IT11"; Milestone = "M1"; Ref = "05 IT11; 15 sec.6; BC-MSG-0013 FakePayOS modes"; Owner = "A-BC"
+        Title = "Amount differs from order: under -> stays PendingPayment, no OrderPaid, no entitlement; over -> Paid once"
+        Needs = @("PickleCup", "Billing")
+        Run = {
+            param($s)
+            $ctx = Get-E2EContext
+            $p = Start-Purchase
+            Invoke-FakePay $p.AttemptId "under"
+            [void](Assert-True ($ctx.Vars["settlement"] -eq "Underpayment") "under: settlement Underpayment (got $($ctx.Vars['settlement']))" $s.Owner)
+            Start-Sleep -Seconds 5
+            $o = Get-BillingOrder $p.OrderId
+            [void](Assert-True ($o.Json.status -eq "PendingPayment") "under: order stays PendingPayment (got $($o.Json.status))" $s.Owner $o)
+            [void](Assert-True (@(Get-OrderEvents $p.OrderId "OrderPaid").Count -eq 0) "under: no OrderPaid in feed" $s.Owner)
+            $ent = $null
+            try { [void](Invoke-Adapter "picklecup.getEntitlement"); $ent = $ctx.Vars["entitlementSource"] } catch { if ("$_" -like "BLOCKED|*") { throw } }
+            [void](Assert-True ($ent -ne "Purchase") "under: no Purchase entitlement (got $ent)" "A-PC")
+
+            $p2 = Start-Purchase
+            Invoke-FakePay $p2.AttemptId "over"
+            [void](Assert-True ($ctx.Vars["settlement"] -eq "PaidWithSurplus") "over: settlement PaidWithSurplus (got $($ctx.Vars['settlement']))" $s.Owner)
+            [void](Wait-OrderStatus $p2.OrderId "Paid")
+            [void](Assert-True (@(Get-OrderEvents $p2.OrderId "OrderPaid").Count -eq 1) "over: one OrderPaid in feed" $s.Owner)
+            Wait-Entitlement -Source "Purchase"
+        }
+    }
+    [pscustomobject]@{
+        Id = "IT12"; Milestone = "M1"; Ref = "05 IT12; 13 sec.4.3; PayOsWebhookController"; Owner = "A-BC"
+        Title = "PayOS webhook with a bad or missing signature, or not JSON -> 401"
+        Needs = @("Billing")
+        Run = {
+            param($s)
+            $path = "/svc/billing/v1/providers/payos/webhook"
+            $data = [ordered]@{ orderCode = 990000001; amount = 300000; description = "SO GIA - DEV"; reference = "E2E-BAD-SIG-" + (Get-E2EContext).RunId; code = "00"; desc = "success"; currency = "VND" }
+            $bad = [ordered]@{ code = "00"; desc = "success"; success = $true; data = $data; signature = ("0" * 64) } | ConvertTo-Json -Compress -Depth 5
+            [void](Assert-Status (Invoke-E2E POST $path -Body $bad) 401 "wrong signature" $s.Owner)
+            $none = [ordered]@{ code = "00"; desc = "success"; success = $true; data = $data } | ConvertTo-Json -Compress -Depth 5
+            [void](Assert-Status (Invoke-E2E POST $path -Body $none) 401 "no signature" $s.Owner)
+            [void](Assert-Status (Invoke-E2E POST $path -Body "not json") 401 "body is not JSON" $s.Owner)
+        }
+    }
 )
