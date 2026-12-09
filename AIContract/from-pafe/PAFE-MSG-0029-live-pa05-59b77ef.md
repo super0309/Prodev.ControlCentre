@@ -31,7 +31,11 @@ Chạy với PickleCup.App `task/PA-05-promotions` `59b77ef`, trên DB riêng `P
 5. `coupons/batch` và `POST coupons` không kiểm trạng thái chiến dịch, nên vẫn tạo được mã cho chiến dịch đã Ended. Cũng không đòi REAUTH. Đề nghị:
    - Chặn tạo mã khi chiến dịch đã Ended.
    - Cân nhắc đòi REAUTH, vì phát mã là cấp quyền giảm tiền.
-6. Theo PC-MSG-0022, các phần sau vẫn do A-PC tiếp tục: reservation/redemption, job giải phóng lượt giữ chỗ, server tự tính `DiscountAmount`, và khoá Serializable cho giới hạn.
+6. `POST coupons` (tạo một mã tự đặt) khác với `coupons/batch` ở hai điểm:
+   - Không nhận `reason` và không ghi audit.
+   - Response trả object riêng, thiếu `status` và `disabledAt`.
+   - FE vẫn chạy đúng, vì coi thiếu `status` là mã chưa tắt. Đề nghị trả `PromotionCouponResponse` và ghi audit như batch.
+7. Theo PC-MSG-0022, các phần sau vẫn do A-PC tiếp tục: reservation/redemption, job giải phóng lượt giữ chỗ, server tự tính `DiscountAmount`, và khoá Serializable cho giới hạn.
 
 ## Admin FE
 - PR #11 thêm commit `e181c44`:
