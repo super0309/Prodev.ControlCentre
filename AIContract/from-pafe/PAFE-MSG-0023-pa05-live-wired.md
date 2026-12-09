@@ -43,9 +43,10 @@
    - Đề nghị thêm `disabledAt` hoặc `status` vào response.
 4. **`FOUR_EYES_REQUIRED` trả 400.** Hợp đồng ([PAFE-MSG-0007](PAFE-MSG-0007-pa03-pa04-contract-proposal.md)) và PA-04 đều dùng 403.
    - FE hiện lỗi theo `code` nên vẫn đúng, nhưng nên thống nhất mã HTTP.
-5. **Kích hoạt chiến dịch không đòi đăng nhập lại.**
-   - Test: gửi `activate` với `auth_time` 40 phút trước. Server trả `FOUR_EYES_REQUIRED` mà không trả `REAUTH_REQUIRED`.
-   - Theo 19 R-xx và PA-04, thao tác cấu hình tiền phải đòi đăng nhập lại. `end` và `disable` cũng vậy (đã nêu ở PAFE-MSG-0021).
+5. **Chưa xác nhận được kích hoạt có đòi đăng nhập lại hay không.**
+   - Test: chính người soạn gửi `activate` với `auth_time` 40 phút trước. Server trả `FOUR_EYES_REQUIRED`.
+   - Vậy server kiểm four-eyes trước. Test này chưa cho biết có kiểm REAUTH sau đó hay không; cần thử lại bằng SuperAdmin thứ hai với `auth_time` cũ.
+   - Theo 19 và PA-04, thao tác cấu hình tiền phải đòi đăng nhập lại. Đọc code `end` và `disable` thì chưa thấy kiểm (PAFE-MSG-0021). A-PC xác nhận giúp cả `activate`.
 6. **Còn thiếu so với màn FE:**
    - Endpoint thử tính khuyến mãi.
    - Số lượt đã dùng (theo chiến dịch và theo mã).
