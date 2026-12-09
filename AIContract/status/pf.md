@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-10T13:20:00+07:00
+- Cập nhật: 2026-12-10T14:00:00+07:00
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -31,6 +31,7 @@
 - PF-08: e2e IT11, IT12 — PR #15 đã merge.
 - PF-09: e2e IT13 (FakePayOS successThenPending, BC-MSG-0030) + sửa `Get-OrderEvents` (limit 100, dừng theo hasMore, đếm đúng) — PR #16 đã merge. Review Billing `c7e3de3` (PF-MSG-0029); kiểm lại `abe711c` đạt (PF-MSG-0030).
 - PC-04 `ba5e6a5` (A-PC bắt đầu đường găng M1): review — revalidate gần như luôn Reject, chưa kiểm quyền `quotes.verify`, thời gian chưa `Z` — PF-MSG-0032.
+- Owner duyệt merge nhánh đang chờ (BC-01→07, Admin FE #1→#14, PA-05/PA-07); mỗi agent tự merge — PF-MSG-0033. A-PF chạy lại H1 + kịch bản Billing trên nhánh đích khi các bên báo xong.
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
