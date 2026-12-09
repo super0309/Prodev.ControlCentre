@@ -2,6 +2,12 @@
 
 `VERSION` áp dụng cho cả bộ `contracts/v1` (kiểm quyền Portal và hợp đồng nghiệp vụ).
 
+## 1.1.0 · làm rõ 2026-12-09 · PF-MSG-0023
+
+Chỉ sửa chữ, giữ phiên bản.
+
+- `openapi/billing-service.yaml` `readEventFeed`: phạm vi feed theo loại event của consumer (`13` §5). `OrderCreated` chỉ Sales đọc được (C-08 còn chờ pháp lý). Loại không được phép bị lọc bỏ, cursor không phụ thuộc bộ lọc.
+
 ## 1.1.0 · làm rõ 2026-12-09 · PF-MSG-0021
 
 Chỉ sửa chữ, không đổi schema, ví dụ hay mã lỗi. Vì vậy giữ số phiên bản: các test hợp đồng ở repo khác đang kiểm `VERSION`.
