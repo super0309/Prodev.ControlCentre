@@ -266,6 +266,11 @@ paths:
         Trả event theo thứ tự ghi outbox, giữ ít nhất 90 ngày. Consumer lưu nextCursor của mình.
         Không có `after` thì đọc từ đầu phần còn giữ. Bên gọi chỉ thấy productCode được cấp.
         PickleCup đọc bằng role orders.read, Sales bằng events.read (13 §2).
+        Phạm vi theo loại event (PF-MSG-0023): mỗi app chỉ đọc được loại event mà consumer của nó nhận qua push (13 §5).
+        PickleCup: OrderPaid, OrderExpired, OrderCancelled, RefundCompleted. Sales: cả 5 loại.
+        OrderCreated có liên hệ người mua nên chỉ Sales đọc được, trong lúc chờ C-08.
+        Loại không được phép bị bỏ khỏi kết quả (không lỗi); nextCursor vẫn đi qua chúng. App không gắn consumer nào thì trang rỗng.
+        Cursor là vị trí trong thứ tự ghi chung, không phụ thuộc bộ lọc. Khi phạm vi được mở rộng, consumer đọc lại từ đầu và dedup theo eventId.
       x-required-app-roles: [events.read, orders.read]
       parameters:
         - $ref: '#/components/parameters/CorrelationId'

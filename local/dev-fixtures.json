@@ -192,8 +192,10 @@
     "sales-api": "Sales.Api"
   },
   "webhooks": {
-    "_note": "Cấu hình bên ký (Billing) và bên nhận dùng cùng mảng; phần tử đầu là secret đang dùng. Xem contracts/v1/hmac.md.",
+    "_note": "Cấu hình bên ký (Billing) và bên nhận dùng cùng mảng; phần tử đầu là secret đang dùng. Xem contracts/v1/hmac.md. app = service đọc feed của consumer; events = loại event consumer nhận, dùng cho cả push và feed (13 §5, PF-MSG-0023).",
     "picklecup": {
+      "app": "picklecup-service",
+      "events": ["OrderPaid", "OrderExpired", "OrderCancelled", "RefundCompleted"],
       "url": "http://localhost:8080/svc/picklecup/integration/billing/events",
       "secrets": [
         "dev-hmac-picklecup-A-SO-GIA-DEV",
@@ -201,6 +203,8 @@
       ]
     },
     "sales": {
+      "app": "sales-service",
+      "events": ["OrderCreated", "OrderPaid", "OrderExpired", "OrderCancelled", "RefundCompleted"],
       "url": "http://localhost:8080/svc/sales/integration/billing/events",
       "secrets": [
         "dev-hmac-sales-A-SO-GIA-DEV",
