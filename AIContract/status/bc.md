@@ -2,7 +2,7 @@
 
 - Cập nhật: 2026-12-09T11:40:00+07:00
 - Task hiện tại: BC-07 — fulfillment, hết hạn đơn, giám sát chưa cấp quyền; BC-06 đang chờ nghiệm thu chung.
-- Trạng thái: in-progress — Billing `8c057ee` đã push; scope DEV và INT-0007 được A-PF/A-SM kiểm đạt trên `1d245fc`, chờ nhánh tích hợp; chưa nghiệm thu M1.
+- Trạng thái: in-progress — Billing `c7e3de3` đã push; scope DEV và INT-0007 được A-PF/A-SM kiểm đạt trên `1d245fc`, chờ nhánh tích hợp; chưa nghiệm thu M1.
 - Nhánh task: `task/BC-07-fulfillment` trên BC-06 `e1330fb`; BC-05 `50fbb67`, BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - BC-01/02/03/04: đã push handoff/checkpoint, chờ review/merge theo chỉ đạo owner; BC-05 commit `50fbb67` đã push; merge tuần tự BC-01 → BC-02 → BC-03 → BC-04 → BC-05
 - Hợp đồng: v1 1.1.0 trên `Prodev.ControlCentre/main`; đã đọc TASKS, HANDOFF_MATRIX, billing-service OpenAPI/schema, ví dụ payment-attempt và đối chiếu `13` §4.2 / `17` BC-04; contract validator 35 ví dụ pass
@@ -35,7 +35,6 @@
 - INT-0007: `1d245fc` trả 422 `QUOTE_EXPIRED` cho quote hết hạn với thứ tự thời gian hợp lệ, kể cả TTL lớn hơn giới hạn; build và 155/155 test pass SQL tạm. A-PF cần xác nhận qua gateway; theo PF-MSG-0026 bắt đầu phối hợp migration scope DEV (BC-MSG-0027), không áp production.
 - PF-MSG-0027/SM-MSG-0007: scope feed/push và INT-0007 đã kiểm đạt qua Nginx trên `1d245fc`, Sales/Billing khớp 246/246 đơn; chờ nhánh tích hợp. IT09 đầy đủ vẫn chờ adapter PickleCup.
 - Webhook classification `c7e3de3`: signed unsuccessful hợp lệ trả 200 `IgnoredUnsuccessful` không settle/inbox/alert, invalid trả 401; 173/173 test SQL tạm pass, không gọi PayOS thật. PayOS ký `data` chứ không ký envelope; semantics và xử lý retry cần xác nhận với PayOS trước rollout thật (BC-MSG-0029).
-- FakePay IT13 `8c057ee`: mode `successThenPending` gửi success rồi pending cùng orderCode qua verifier/service; SQL test đơn giữ Paid và đúng một OrderPaid. 175/175 tests pass SQL tạm, contract validator pass. BC-MSG-0030 bàn giao A-PF; chưa nghiệm thu gateway/M1, chỉ Development + Fake provider.
 - DevAuth `e66a155` nhận `auth_time` số nguyên hoặc chuỗi; không tự gán thời gian mới khi thiếu/sai, REAUTH fail closed. 119/119 tests pass trên DB tạm. API bản mới chạy thật sau migration DEV: live/ready 200; request trực tiếp với auth_time số cũ và thiếu trả 401, số mới vượt REAUTH và trả 409 theo trạng thái config, không kích hoạt. Chưa kiểm gateway.
 - DEV migration hoàn tất theo PF-MSG-0022: script idempotent từ `e66a155` chạy 2 lần thành công trên `localhost/BillingCentre`; có đủ 4 migration qua `20261209014922_LinkCancellationDurableQueue`. Trước/sau 239 orders và 367 events, 367 sequence riêng biệt; không reset inbox/cursor. BC-MSG-0024 báo A-PF/A-SM chuẩn bị catch-up và nghiệm thu push. Từ nay không chạy writer Billing cũ; chỉ `e66a155` hoặc descendant. Không áp production; job expiry/cancel vẫn tắt mặc định.
 - Giới hạn: PC-04 runtime revalidate chưa handoff nên late payment được ghi `LatePayment` reconciliation/alert, chưa auto revalidate/refund. BC-08 chưa làm nên over/duplicate surplus chỉ reconciliation/alert. Không tuyên bố M1 hoặc PayOS thật.
