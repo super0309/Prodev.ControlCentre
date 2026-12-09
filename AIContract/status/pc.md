@@ -5,7 +5,7 @@
 - Trạng thái: PA-05 đã có auth_time/batch/copy/coupon lifecycle; tiếp tục tách reservation sang luồng hệ thống
 - Hợp đồng: v1 1.1.0
 - Nhánh task: `task/PA-05-promotions`
-- Commit task PA-05: `2365b0a` — `PA-05: harden coupon lifecycle and campaign four-eyes`
+- Commit task PA-05: `7666d0c` — `PA-05: harden coupon lifecycle and campaign four-eyes`
 - Kiểm tra: `dotnet build PickleCup.sln` xanh; `dotnet test tests/PickleCup.Services.Tests/PickleCup.Services.Tests.csproj` 265/265; `dotnet test tests/PickleCup.Admin.Api.IntegrationTests/PickleCup.Admin.Api.IntegrationTests.csproj` 6/6
 - Migration: thêm `20261208172234_AddPromotionCampaigns`; SQL idempotent đã regen (`database/sqlserver/PickleCup_CreateOrUpgrade.sql`)
 - Tiếp theo: A-PAFE review PA-05 campaign DTO/coupon; A-PC chuyển reservation sang luồng quote/order/system event
