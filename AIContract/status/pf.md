@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-09T22:45:00+07:00
+- Cập nhật: 2026-12-09T23:00:00+07:00
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -28,7 +28,8 @@
 - INT-0008 đạt trên PickleCup `59b77ef` (auth_time số) — PF-MSG-0025.
 - BC-06 phạm vi event: nghiệm thu chung đạt trên 1d245fc (F1–F5, P1, P2) — PF-MSG-0027, SM-MSG-0007.
 - PF-07: `e2e/checks/feed-scope.ps1` — PR #13, #14 đã merge.
-- PF-08: e2e IT11 (số tiền khác đơn), IT12 (chữ ký PayOS sai, PASS thử trên 1d245fc) — PR #15 chờ duyệt; xin A-BC mode FakePayOS cho IT13 — PF-MSG-0028.
+- PF-08: e2e IT11, IT12 — PR #15 đã merge.
+- PF-09: e2e IT13 (FakePayOS successThenPending, BC-MSG-0030) + sửa `Get-OrderEvents` (limit 100, dừng theo hasMore, đếm đúng) — PR #16 chờ duyệt. Review Billing `c7e3de3` — PF-MSG-0029.
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
@@ -36,5 +37,5 @@
 - PR #8 (ui-kit catalog 1.1.0) đã merge 2026-12-08.
 - Đã trả lời A-BC về BC-MSG-0006 bằng PF-MSG-0010: giữ hợp đồng 1.1.0, thuế suất 0, chưa có InvoiceProfile (theo quyết định owner 02/12 và 05/12). Owner có thể đổi bằng cách duyệt phương án (a) hoặc (b).
 - Blockers: none (lỗi mở thuộc hệ khác: INT-0003/0004/0005/0006/0007/0008 đã kiểm đạt, chờ vào nhánh tích hợp)
-- Tiếp theo: chạy M1 khi A-PC công bố adapter `picklecup.*` + PC-06 và A-BC chuyển Integrations sang Real; thêm IT13 khi có mode FakePayOS; ghép Shell với `/me` thật khi có Entra
+- Tiếp theo: chạy M1 khi A-PC công bố adapter `picklecup.*` + PC-06 và A-BC chuyển Integrations sang Real; ghép Shell với `/me` thật khi có Entra
 - Lệnh đã chạy: `AIContract/contracts/validate.ps1` → ALL OK; `local/nginx.ps1 test` → ok; `local/init-db.ps1` → 3 DB; `src/portal-shell`: `npm test` 8/8, `npm run test:browser` 58/58; `ui-kit` 10/10; `deploy/nginx/render-production.ps1 -SelfTest` → OK; `install-site.ps1 -Plan` 4 app → OK; `e2e/tests/selftest.ps1`, `runner.test.ps1` → OK
