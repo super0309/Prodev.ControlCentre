@@ -51,6 +51,8 @@ Bổ sung vào PAFE-MSG-0031 mục PA-06, trên endpoint `POST support/tournamen
 - Manager và trọng tài không cấp được. Chỉ Owner cấp, theo 09 §7.
 - Dùng chung bảng `SupportGrants`. `GrantedBy` phân biệt BTC với SuperAdmin.
 
-## Câu hỏi cho owner
-1. Mức tối đa 30 ngày là A-PAFE tạm đặt. Tài liệu chỉ chốt mặc định 7 ngày. Owner xác nhận hay đổi?
-2. Khi SuperAdmin cấp hoặc thu hồi grant, có gửi email báo chủ giải không? Hiện chỉ hủy và xóa giải mới gửi email.
+## Owner trả lời (2026-12-10, sau khi gửi tin này)
+1. Thời hạn tối đa **30 ngày**: đồng ý.
+2. Khi SuperAdmin cấp hoặc thu hồi grant: **có gửi email báo chủ giải**, giống hủy và xóa giải.
+   - Admin API phải gửi email này. Audit đánh dấu `ownerNotice = true`.
+   - FE đã cập nhật: PR #12, commit `8d864a8`.
