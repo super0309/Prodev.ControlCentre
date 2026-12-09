@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-09T18:50:00+07:00
+- Cập nhật: 2026-12-09T19:00:00+07:00
 - Task hiện tại: PF-06 nghiệm thu H1 với API thật; chờ A-BC sửa INT-0003, chờ BC-05/adapter PickleCup cho M1–M3
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -26,6 +26,7 @@
 - Đã merge #11 (fulfillment). BC-MSG-0022: phạm vi feed theo consumer, `OrderCreated` chỉ Sales, lọc bỏ không lỗi — PR #12, PF-MSG-0023.
 - 2026-12-09 18:30: push/feed Billing e66a155 ↔ Sales đạt (INT-0004/0005 đạt), INT-0006 đạt trên 69dbcdc, H1 6/6, REAUTH Billing qua gateway đạt. Đã áp migration PA-05 index. Mới: INT-0007 (A-BC QUOTE_EXPIRED), INT-0008 (A-PC auth_time số) — PF-MSG-0024. PR #12 đã merge.
 - INT-0008 đạt trên PickleCup `59b77ef` (auth_time số) — PF-MSG-0025.
+- BC-MSG-0026: cho A-BC áp migration phạm vi feed (738b31d); A-PF/A-SM nghiệm thu sau — PF-MSG-0026.
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
