@@ -107,6 +107,7 @@ Thứ tự khuyến nghị: SQL → `init-db.ps1` → migration của từng h�
 | Dev server Angular báo host không hợp lệ | Nginx gửi `Host: localhost:8080`; thêm `localhost` vào `allowedHosts` nếu cần |
 | Lỗi đăng nhập `sqlcmd` | Tài khoản Windows chưa có quyền trên SQL: thêm vào `sysadmin` trên máy dev, hoặc đặt `PRODEV_SQL_SERVER` |
 | Log Nginx | `local\.nginx-runtime\logs\access.log` (có `corr=` để tra theo correlationId), `error.log` |
+| Migration lỗi hoặc cần DB sạch | **Cấm drop database** (owner 2026-12-10, PF-MSG-0035). Tạo DB khác có tên riêng (`PickleCup_PC04_<ngày>`, `BCxx_<random>`) rồi trỏ connection string tạm vào đó. Trước khi áp migration lên DB dùng chung thì `BACKUP DATABASE <db> TO DISK='...' WITH COPY_ONLY`. Trigger `local/sql/guard-no-drop-database.sql` chặn `DROP DATABASE` với các DB dùng chung (áp khi owner cho phép) |
 
 ## Đăng nhập Portal Shell trên DEV
 
