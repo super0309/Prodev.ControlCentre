@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-10T00:00:00+07:00
+- Cập nhật: 2026-12-10T00:30:00+07:00
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -37,5 +37,5 @@
 - PR #8 (ui-kit catalog 1.1.0) đã merge 2026-12-08.
 - Đã trả lời A-BC về BC-MSG-0006 bằng PF-MSG-0010: giữ hợp đồng 1.1.0, thuế suất 0, chưa có InvoiceProfile (theo quyết định owner 02/12 và 05/12). Owner có thể đổi bằng cách duyệt phương án (a) hoặc (b).
 - Blockers: none (lỗi mở thuộc hệ khác: INT-0003/0004/0005/0006/0007/0008 đã kiểm đạt, chờ vào nhánh tích hợp)
-- Tiếp theo: chạy M1 khi A-PC công bố adapter `picklecup.*` + PC-06 và A-BC chuyển Integrations sang Real; ghép Shell với `/me` thật khi có Entra
+- Tiếp theo: chạy M1 khi A-PC công bố adapter `picklecup.*` + PC-06 và A-BC chuyển Integrations sang Real (xin owner xếp ưu tiên PC-04/05/06 — PF-MSG-0031); ghép Shell với `/me` thật khi có Entra
 - Lệnh đã chạy: `AIContract/contracts/validate.ps1` → ALL OK; `local/nginx.ps1 test` → ok; `local/init-db.ps1` → 3 DB; `src/portal-shell`: `npm test` 8/8, `npm run test:browser` 58/58; `ui-kit` 10/10; `deploy/nginx/render-production.ps1 -SelfTest` → OK; `install-site.ps1 -Plan` 4 app → OK; `e2e/tests/selftest.ps1`, `runner.test.ps1` → OK
