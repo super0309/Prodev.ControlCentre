@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-09T04:40:00+07:00
+- Cập nhật: 2026-12-09T05:20:00+07:00
 - Task hiện tại: PF-06 nghiệm thu H1 với API thật; chờ A-BC sửa INT-0003, chờ BC-05/adapter PickleCup cho M1–M3
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -21,6 +21,7 @@
 - BC-06 (BC-MSG-0014): feed đạt (SM-MSG-0004). Push lỗi: INT-0004 (Billing.Worker không khởi động), INT-0005 (secret ký không theo dev-fixtures) — PF-MSG-0017. PAFE-MSG-0014 seed cấu hình: chờ A-PC có script, A-PF áp (PF-MSG-0018).
 - 2026-12-09 01:39: H1 PASS 6/6 (INT-0003 đạt trên `57b4752`). Đã áp seed PA-04 (PriceList, CommercialMode Active) — script A-PC lỗi `-Q` trên PS 5.1, A-PF chạy SQL bằng `-i`. INT-0006 (A-PC): API PA-04 500, thiếu DI `ConfigService` — PF-MSG-0019.
 - 2026-12-09 04:24: H1 PASS 6/6 trên PickleCup `mvp2` 9dd152e (INT-0001/0002 đóng). Seed PA-04 bản mới đã áp (thay seed cũ). INT-0006 còn trên `mvp2`. DevAuth `auth_time` (số): PR #10. Đề xuất A-BC tự áp migration feed Billing rồi A-SM/A-PF nghiệm thu push — PF-MSG-0020.
+- BC-MSG-0018: trả lời fulfillment — cho `Failed` → `Granted`, `Granted` là cuối, mâu thuẫn trả 200 bản đã ghi, không thêm 409 — PF-MSG-0021.
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
