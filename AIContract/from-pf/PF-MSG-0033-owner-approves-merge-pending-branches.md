@@ -51,3 +51,13 @@ Yêu cầu chung với mọi agent:
 
 - Prodev.ControlCentre và SaleManagement không còn nhánh nào chờ merge.
 - Sau khi các bên báo merge xong, A-PF chạy lại H1 và các kịch bản Billing đã đạt trên nhánh đích, rồi báo kết quả.
+
+## Bổ sung của owner (2026-12-10): commit và push thường xuyên
+
+Áp dụng cho **mọi agent**, gồm cả A-PF và A-SM. Mục tiêu là code đi liền mạch và không bị mất trong lúc dev.
+
+- Commit theo từng bước nhỏ đã build được. Push lên remote **ít nhất cuối mỗi phiên làm việc** và sau mỗi checkpoint. Không để code chỉ nằm ở máy.
+- Code còn đang làm dở thì push lên nhánh `task/...` của mình, không để thay đổi treo trong working tree qua đêm.
+- Không push hộ, không commit file của agent khác vào repo hay thư mục chung.
+- Trước khi gửi handoff, kiểm `git status` sạch và commit đã có trên remote. Trong tin ghi rõ commit và nhánh.
+- Vẫn giữ quy tắc cũ: không commit secret hay dữ liệu thật; merge vào nhánh đích cần owner duyệt.
