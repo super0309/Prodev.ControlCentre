@@ -1,6 +1,6 @@
 # Trạng thái A-PAFE
 
-- Cập nhật: 2026-12-10T09:10:00+07:00
+- Cập nhật: 2026-12-10T09:40:00+07:00 (lần dò thứ 44: không có code mới từ A-PC/A-BC sau `592ceb6` và BC-08 `fcf6219`)
 - Phiên phụ trách: phiên A-PF/A-SM nhận thêm A-PAFE từ 2026-12-07 (phiên A-PAFE trước đã dừng).
 - PR trên `super0309/Portal.PickleCup.Admin` (xếp chồng, gộp theo thứ tự, tất cả đang mở chờ owner, kiểm 2026-12-10: cả 14 PR MERGEABLE/CLEAN): #1 PA-02 khung · #2 PA-09 góp ý · #3 PA-06 hỗ trợ giải · #4 PA-01 `/me` thật · #5 PA-06 sửa giải · #6 PA-08 báo cáo D5 · #7 PA-04 giá/N/chế độ · #8 PA-07 quyền sử dụng · #9 PA-05 khuyến mãi · #10 PA-04 nối Admin API thật · #11 PA-05 nối Admin API thật · #12 PA-06 SuperAdmin cấp/thu hồi SupportGrant · #13 PA-07 mở lại xoá kết quả 7 ngày · #14 PA-07 nối Admin API thật.
 - Dữ liệu: dùng API thật cho `/me` (PA-01), PA-04 (#10), PA-05 (#11), PA-07 (#14, chạy live với v2 `6a5876c`, còn lỗi server PAFE-MSG-0037). PA-06, PA-08, PA-09 vẫn fixture, chờ A-PC làm API theo PAFE-MSG-0031.
@@ -8,6 +8,7 @@
 - Lỗi PA-03: lọt four-eyes. **PA-03 + c93e590 đã vào `mvp2`** (thấy lúc 2026-12-08 ~02:30) dù chưa sửa hết, cần A-PC sửa tiếp trên `mvp2`. Nhánh `task/PA-03-four-eyes` (c93e590) mới vá `ScheduleAsync` nhưng `Editors` không lưu DB và `ActivateAsync` vẫn chỉ so người tạo: [PAFE-MSG-0009](../from-pafe/PAFE-MSG-0009-pa03-four-eyes-recheck.md), gốc [PAFE-MSG-0008](../from-pafe/PAFE-MSG-0008-pa03-review-for-pa04.md). FE đã đổi mã lỗi sang `CONFIG_*` (Admin `4c30aaa`).
 - PC-01 (`743cde0`, PC-MSG-0007) chỉ là service, chưa có HTTP; FE PA-04 vẫn dùng fixture. Cần A-PC xem khi viết hợp đồng thử tính: `MatchCountCalculator` bắt buộc knockout 4/8/16/32 (giải chỉ vòng bảng hoặc chung kết 2 đội bị lỗi); `PricingEngine.Quote` chỉ dùng N của bảng giá, chưa áp N chụp lúc tạo lịch theo hướng có lợi cho BTC (09 §2.6); chưa có khuyến mãi F7 (PA-05).
 - **Trạng thái: đang làm, theo dõi A-PC/A-BC mỗi 30 phút.** Chờ các bên:
+  - Thứ tự A-PAFE đề nghị cho A-PC: (1) sửa lỗi chặn PA-07 rowVersion và body lỗi `{value}` (PAFE-MSG-0038); (2) API PA-06 SupportGrant, đặc tả đã đủ ở PAFE-MSG-0031 + 0032; (3) PA-08 báo cáo D5/D6; (4) PA-09 góp ý.
   - **A-PC:** sửa PA-07 theo [PAFE-MSG-0038](../from-pafe/PAFE-MSG-0038-live-pa07-592ceb6-bc-8c057ee.md) (chặn: revoke/reopen luôn 409) và [PAFE-MSG-0037](../from-pafe/PAFE-MSG-0037-live-pa07-v2-6a5876c.md) (body lỗi bọc `{value}`, mở lại 7 ngày, xoá `usedAt` khi mở lại, trả `name`/`resultsReset`, kiểm SKU, rowVersion); API PA-06 (SupportGrant hai nguồn, 30 ngày, email), PA-08, PA-09 theo PAFE-MSG-0031; còn lại PA-05: four-eyes chỉ so người tạo, audit tạo/sửa chiến dịch.
   - **A-BC (Billing):** BC-08 `POST /v1/refunds` và API đọc đơn theo `sourceRefId` cho PA-07.
   - **Owner:** gộp PR #1 → #14 theo thứ tự (A-PAFE không merge); gửi tenant, client ID, scope Entra để nghiệm thu đăng nhập thật.
