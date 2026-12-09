@@ -2,7 +2,7 @@
 
 - Cập nhật: 2026-12-09T11:40:00+07:00
 - Task hiện tại: BC-07 — fulfillment, hết hạn đơn, giám sát chưa cấp quyền; BC-06 đang chờ nghiệm thu chung.
-- Trạng thái: in-progress — BC-07 `58a2645` đã push, chưa nghiệm thu M1; BC-06 chưa nghiệm thu push/feed liên hệ; INT-0003 đã được A-PF kiểm lại qua gateway.
+- Trạng thái: in-progress — BC-07 `e66a155` đã push, chưa nghiệm thu M1; BC-06 chưa nghiệm thu push/feed liên hệ; INT-0003 đã được A-PF kiểm lại qua gateway.
 - Nhánh task: `task/BC-07-fulfillment` trên BC-06 `e1330fb`; BC-05 `50fbb67`, BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - BC-01/02/03/04: đã push handoff/checkpoint, chờ review/merge theo chỉ đạo owner; BC-05 commit `50fbb67` đã push; merge tuần tự BC-01 → BC-02 → BC-03 → BC-04 → BC-05
 - Hợp đồng: v1 1.1.0 trên `Prodev.ControlCentre/main`; đã đọc TASKS, HANDOFF_MATRIX, billing-service OpenAPI/schema, ví dụ payment-attempt và đối chiếu `13` §4.2 / `17` BC-04; contract validator 35 ví dụ pass
@@ -30,6 +30,7 @@
 - Hạn chế cancellation: chỉ cảnh báo vào log, Manual/DeadLetter cần theo dõi độc lập; chưa có endpoint xử lý thủ công. Marker reconciliation không tự đóng khi hủy thành công. Thanh toán có thể phát sinh giữa query và lệnh hủy; cần webhook/đối soát, không xem hủy là bằng chứng chưa trả. Job chưa bật trên DEV chung.
 - Theo PAFE-MSG-0024, `58a2645` phát `OrderPaid`/`OrderCancelled` mới cho tất cả consumer trong product registration; `OrderCreated` vẫn chỉ push Sales vì có thông tin liên hệ. Không tạo delivery bổ sung cho event cũ. Build/test 109/109 pass trên DB SQL tạm đã xóa; contract v1.1.0 validator ALL OK. Endpoint/secret của consumer mới phải được cấu hình đúng trước khi nhận push; chưa nghiệm thu HTTP thật.
 - Lưu ý bảo mật feed: lọc hiện tại theo product/app và loại event do caller yêu cầu, chưa theo consumer subscription; app có quyền feed và product tương ứng có thể đọc `OrderCreated` chứa thông tin liên hệ. Chưa mở rộng app được cấp quyền; chờ A-PF/owner thống nhất chính sách event-specific và C-08 trước khi thay đổi hợp đồng/scope.
+- DevAuth `e66a155` nhận `auth_time` số nguyên hoặc chuỗi; không tự gán thời gian mới khi thiếu/sai, REAUTH fail closed. 119/119 tests pass trên DB tạm, chưa kiểm gateway. Theo PF-MSG-0022 đang chuẩn bị migration DEV `localhost/BillingCentre`; các writer Billing cũ cần tiếp tục dừng tới khi A-BC báo kết quả (BC-MSG-0023).
 - Giới hạn: PC-04 runtime revalidate chưa handoff nên late payment được ghi `LatePayment` reconciliation/alert, chưa auto revalidate/refund. BC-08 chưa làm nên over/duplicate surplus chỉ reconciliation/alert. Không tuyên bố M1 hoặc PayOS thật.
 - Blocker còn lại: PC-04 runtime quote verification/revalidate chưa handoff; automatic refunds chờ BC-08.
 - Idempotency BC-04: cùng key/cùng body replay; cùng key/khác body 409; key mới reuse Pending trả 200 và lưu request hash.
