@@ -1,10 +1,11 @@
 # Trạng thái A-BC
 
-- Cập nhật: 2026-12-10T02:20:00+07:00 — đã đọc thêm PC-MSG-0042/0043/0044, PF-MSG-0032, PAFE-MSG-0042 (PA-07/PC-04 thuộc A-PC; không yêu cầu BC đổi code, xem BC-MSG-0035). BC-08 vẫn ở `6377922`, chưa có API hoàn tiền; blocker: giao thức khóa/reservation chung (BC-MSG-0034)
-- Task hiện tại: BC-08 — chuẩn bị hợp đồng và quy tắc hoàn tiền; BC-07 vẫn chờ nghiệm thu M1.
-- Trạng thái: in-progress — checkpoint BC-08 `6377922` đã push, chưa có API/luồng hoàn tiền; scope DEV và INT-0007 được A-PF/A-SM kiểm đạt trên `1d245fc`, chờ nhánh tích hợp.
+- Cập nhật: 2026-12-10T03:20:00+07:00 — đã đọc PF-MSG-0035/0036, PC-MSG-0046, PAFE-MSG-0043. Theo yêu cầu owner, `origin/main` BillingCentre = `3acbf0d` (BC-07 `8c057ee` + cherry-pick `abe711c`); 175/175 và 192/192 test trên DB tạm; không migration mới (BC-MSG-0037). BC-08 không merge.
+- Task hiện tại: BC-08 — chuẩn bị hợp đồng và quy tắc hoàn tiền; BC-07 đã vào `main` như checkpoint có giới hạn, vẫn chờ nghiệm thu M1.
+- Trạng thái: in-progress — checkpoint BC-08 `6377922` đã push, chưa có API/luồng hoàn tiền; đề nghị A-PF chạy lại H1 + kịch bản Billing trên `main@3acbf0d`.
+- Luật PF-MSG-0035 (cấm DROP): A-BC chỉ dọn DB tạm tự tạo (`BillingVerify_<guid>`, test SQL `Billing*Test_<guid>` khi `created`), kiểm tên trước khi dọn; không `EnsureDeleted`, không đụng trigger guard.
 - Nhánh task: `task/BC-08-refunds` trên BC-07 `8c057ee`, BC-06 `e1330fb`; BC-05 `50fbb67`, BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
-- Theo PF-MSG-0033, `origin/main` đã tích hợp tuần tự BC-01→BC-06 đến `e1330fb` (BC-05 60/60 và BC-06 82/82 kiểm lại SQL tạm). **Không chạy/deploy main `e1330fb`**: chưa có scope feed `738b31d`, có nguy cơ lộ contact; DB DEV đã migrate lên schema mới hơn. BC-07 còn giới hạn M1, expiry tắt và cảnh báo chỉ log; đã hỏi A-PF/owner cho phép tích hợp checkpoint `8c057ee` hay tách bản an toàn. BC-08 chưa merge (BC-MSG-0036).
+- Theo PF-MSG-0033/0036 và yêu cầu owner, `origin/main` đã tích hợp BC-01→BC-07 (`8c057ee`) và bản sửa webhook `3acbf0d` (cherry-pick `abe711c`). Cảnh báo `e1330fb` hết hiệu lực. Giới hạn mốc: không phải artifact production, chưa M1, expiry/cancel tắt, alert chỉ log, chưa PayOS thật. BC-08 chưa merge (BC-MSG-0037).
 - BC-01/02/03/04: đã push handoff/checkpoint, chờ review/merge theo chỉ đạo owner; BC-05 commit `50fbb67` đã push; merge tuần tự BC-01 → BC-02 → BC-03 → BC-04 → BC-05
 - Hợp đồng: v1 1.1.0 trên `Prodev.ControlCentre/main`; đã đọc TASKS, HANDOFF_MATRIX, billing-service OpenAPI/schema, ví dụ payment-attempt và đối chiếu `13` §4.2 / `17` BC-04; contract validator 35 ví dụ pass
 - BC-03: API tạo/tra đơn đã build/test/runtime; `fae5ede` trên remote. PF-MSG-0010 đã chốt cho v1.1.0: `TaxRatePercent=0`, `CanIssueInvoice=false`, không có `invoiceProfile`; BC-MSG-0012 áp dụng, regression tests 8/8 pass. Bảng InvoiceProfile đã có trong migration BC-03 nhưng không được dùng; không drop migration đã apply local.
