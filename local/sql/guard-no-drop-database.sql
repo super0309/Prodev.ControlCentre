@@ -13,7 +13,12 @@ CREATE TRIGGER trg_DevNoDropSharedDatabase ON ALL SERVER FOR DROP_DATABASE
 AS
 BEGIN
     SET NOCOUNT ON;
-    DECLARE @db sysname = EVENTDATA().value('(/EVENT_INSTANCE/DatabaseName)[1]', 'sysname');
+    -- String parsing instead of EVENTDATA().value(): XML methods fail when the caller has
+    -- QUOTED_IDENTIFIER OFF (sqlcmd default), which would block every DROP DATABASE.
+    DECLARE @x nvarchar(max) = CONVERT(nvarchar(max), EVENTDATA());
+    DECLARE @s int = CHARINDEX(N'<DatabaseName>', @x) + LEN(N'<DatabaseName>');
+    DECLARE @e int = CHARINDEX(N'</DatabaseName>', @x);
+    DECLARE @db sysname = CASE WHEN @e > @s THEN SUBSTRING(@x, @s, @e - @s) ELSE N'' END;
     IF @db IN (N'PickleCup', N'BillingCentre', N'SalesManagement', N'Prodev.PickleCup',
                N'PickleCupSecretVault', N'SharedSecretVault', N'DropGuard_SelfTest')
     BEGIN
@@ -22,7 +27,5 @@ BEGIN
     END
 END;
 GO
--- Self-test (optional, after applying):
---   CREATE DATABASE DropGuard_SelfTest;  DROP DATABASE DropGuard_SelfTest;   -- must fail
---   then remove the test DB with the owner's OK: DISABLE TRIGGER trg_DevNoDropSharedDatabase ON ALL SERVER;
---   DROP DATABASE DropGuard_SelfTest; ENABLE TRIGGER trg_DevNoDropSharedDatabase ON ALL SERVER;
+-- Self-test (applied 2026-12-10): the empty database DropGuard_SelfTest is kept on purpose.
+--   DROP DATABASE DropGuard_SelfTest;   -- must fail with "DEV guard", with QUOTED_IDENTIFIER ON or OFF
