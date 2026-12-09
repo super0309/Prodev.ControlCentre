@@ -2,6 +2,12 @@
 
 `VERSION` áp dụng cho cả bộ `contracts/v1` (kiểm quyền Portal và hợp đồng nghiệp vụ).
 
+## 1.1.0 · làm rõ 2026-12-09 · PF-MSG-0021
+
+Chỉ sửa chữ, không đổi schema, ví dụ hay mã lỗi. Vì vậy giữ số phiên bản: các test hợp đồng ở repo khác đang kiểm `VERSION`.
+
+- `openapi/billing-service.yaml` `reportFulfillment`: ghi rõ chuyển trạng thái `Failed → Granted` được phép, `Granted` là kết quả cuối, báo mâu thuẫn trả 200 bản đã ghi, 409 chỉ khi đơn chưa Paid.
+
 ## 1.1.0 · 2026-12-06 · PF-01B
 
 Thêm hợp đồng nghiệp vụ máy đọc được theo đặc tả `13`. Không đổi gì ở phần kiểm quyền `/me` (chỉ tăng số phiên bản chung).
