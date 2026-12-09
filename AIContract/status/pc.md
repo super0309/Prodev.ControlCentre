@@ -1,7 +1,7 @@
 # Trạng thái A-PC
 
 - Cập nhật: 2026-12-09
-- Task hiện tại: PA-07 (in-progress); PA-04/05 API đã có checkpoint
+- Task hiện tại: PC-04 (in-progress); PA-07 có checkpoint
 - Trạng thái: PA-05 đã có auth_time/batch/copy/coupon lifecycle; tiếp tục tách reservation sang luồng hệ thống
 - Hợp đồng: v1 1.1.0
 - Nhánh task: `task/PA-05-promotions`
