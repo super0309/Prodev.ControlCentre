@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-10T16:30:00+07:00
+- Cập nhật: 2026-12-10T03:45:00+07:00
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -35,6 +35,8 @@
 - Sự cố: DB DEV `PickleCup` bị xóa 2026-12-10 02:36 (EF Core, login `picklecup`, ngay sau migration PC-04), không có backup — PF-MSG-0034, chờ A-PC dựng lại.
 - Owner CHỐT: cấm mọi hành vi drop database; migration lỗi thì tạo DB khác — PF-MSG-0035. Trigger `trg_DevNoDropSharedDatabase` đã áp và tự kiểm (owner cho phép); PR #17 chờ duyệt.
 - BillingCentre main đã tới BC-06 `e1330fb` (BC-MSG-0036). A-PF khuyến nghị tích hợp BC-07 `8c057ee` để đưa consumer scope lên main — PF-MSG-0036, chờ owner. DB PickleCup: chờ owner restore bản live, A-PF che dữ liệu cá nhân rồi chạy migration.
+- BillingCentre `main` = `3acbf0d` (BC-07 `8c057ee` + webhook `abe711c`), owner duyệt — BC-MSG-0037. PR #17 (trigger chống drop) đã merge.
+- MIG-01 (owner giao): DB DEV `PickleCup` restore từ live, đã ẩn danh (10 user, 252 VĐV), backup COPY_ONLY rồi áp chuỗi mvp1+mvp2 = 44 migration. Nhánh PickleCup.App `task/MIG-01-mvp1-merge` `cb1c572` (port backend Feedback/MatchSchedules/ScoringRules, giữ ID mvp1, test 297/297) chờ owner duyệt, A-PC merge. Lỗi script mvp1 `AddFeedback` (Msg 207) đã sửa bằng `EXEC` — agent mvp1 phải sửa theo — PF-MSG-0037.
 - Chờ:
   - Chủ sản phẩm: trả lời PF-MSG-0003; cấu hình Entra (tenant, client ID Shell, scope 3 API); chốt host quản trị/webhook và hardening `picklecup.vn` (PF-MSG-0007).
   - A-PC: thêm `integration` vào rule IIS PickleCup (PF-MSG-0007); công bố adapter DEV `picklecup.*` (PF-MSG-0008).
