@@ -3,7 +3,7 @@
 #   F1 picklecup-service: no OrderCreated, and only its 4 types
 #   F2 picklecup-service with types=OrderCreated: no items, the cursor still moves when there are events
 #   F3 sales-service: sees every OrderCreated in the outbox and all 5 types
-#   F4 picklecup-admin-service (billing-api role, no consumer): empty page
+#   F4 picklecup-admin-service (product client, no consumer): 403 with its roles, empty page with events.read
 #   F5 every eventId is unique within each read
 # Push (-Sql, read-only query on OutboxDelivery, events after -Since):
 #   P1 no OrderCreated delivery to consumer 'picklecup'
@@ -26,15 +26,16 @@ $fx = Get-Content -Raw -Encoding UTF8 -LiteralPath $Fixtures | ConvertFrom-Json
 $all = @('OrderCreated', 'OrderPaid', 'OrderExpired', 'OrderCancelled', 'RefundCompleted')
 $results = New-Object System.Collections.ArrayList
 
-function Get-ServiceAuth([string]$key) {
+function Get-ServiceAuth([string]$key, [string[]]$Roles) {
     $svc = $fx.services | Where-Object { $_.key -eq $key }
     if (-not $svc) { throw "Unknown service '$key'" }
-    $payload = [ordered]@{ app = $svc.appId; tid = $fx.tenant.tid; name = $svc.key; roles = @($svc.calls.'billing-api') }
+    if (-not $Roles) { $Roles = @($svc.calls.'billing-api') }
+    $payload = [ordered]@{ app = $svc.appId; tid = $fx.tenant.tid; name = $svc.key; roles = @($Roles) }
     return 'Dev ' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($payload | ConvertTo-Json -Compress)))
 }
 
-function Read-Feed([string]$service, [string]$types) {
-    $auth = Get-ServiceAuth $service
+function Read-Feed([string]$service, [string]$types, [string[]]$Roles) {
+    $auth = Get-ServiceAuth $service $Roles
     $after = $null; $items = New-Object System.Collections.ArrayList; $pages = 0; $cursors = @()
     do {
         $q = "limit=$Limit"
@@ -75,15 +76,20 @@ foreach ($t in @('OrderPaid', 'OrderExpired', 'OrderCancelled', 'RefundCompleted
     if ($saCounts[$t] -ne $pcCounts[$t]) { $f3 = $false; $f3detail += " MISMATCH:$t" }
 }
 if ($Sql) {
-    $outboxOc = [int](& sqlcmd -S $SqlServer -d $Database -E -C -h -1 -W -Q "SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.OutboxEvent WHERE EventType = 'OrderCreated'" | Select-Object -First 1)
+    $outboxOc = [int](& sqlcmd -S $SqlServer -d $Database -E -C -h -1 -W -Q "SET NOCOUNT ON; SELECT COUNT(*) FROM billing.OutboxEvent WHERE EventType = 'OrderCreated'" | Select-Object -First 1)
     if ($saCounts['OrderCreated'] -ne $outboxOc) { $f3 = $false }
     $f3detail += " outboxOrderCreated=$outboxOc"
 }
 elseif ($saCounts['OrderCreated'] -eq 0) { $f3 = $false; $f3detail += ' (no OrderCreated seen)' }
 Add-Result 'F3' $f3 $f3detail
 
-$ad = Read-Feed 'picklecup-admin-service' $null
-Add-Result 'F4' ($ad.Items.Count -eq 0) ("picklecup-admin-service items=$($ad.Items.Count)")
+# picklecup-admin-service is a product client without a consumer. Its real roles lack events.read (403);
+# the DevAuth token here adds events.read to reach the "no consumer -> empty page" rule.
+$code = 0
+try { [void](Invoke-WebRequest -UseBasicParsing -Uri "$BaseUrl/svc/billing/v1/events?limit=1" -Headers @{ Authorization = (Get-ServiceAuth 'picklecup-admin-service') }); $code = 200 }
+catch { $code = [int]$_.Exception.Response.StatusCode }
+$ad = Read-Feed 'picklecup-admin-service' $null @('events.read')
+Add-Result 'F4' (($ad.Items.Count -eq 0) -and ($code -eq 403)) ("picklecup-admin-service real roles -> $code; with events.read items=$($ad.Items.Count) lastCursor=$($ad.LastCursor)")
 
 $dup = 0
 foreach ($set in @($pc.Items, $sa.Items)) { $dup += @($set | Group-Object eventId | Where-Object { $_.Count -gt 1 }).Count }
@@ -92,12 +98,12 @@ Add-Result 'F5' ($dup -eq 0) "duplicate eventIds=$dup"
 if ($Sql) {
     if (-not $Since) { throw '-Sql needs -Since (time the policy version went live), e.g. 2026-12-09T20:00:00+07:00' }
     $s = ([DateTimeOffset]::Parse($Since)).ToString('o')
-    $q1 = "SET NOCOUNT ON; SELECT COUNT(*) FROM dbo.OutboxDelivery d JOIN dbo.OutboxEvent e ON e.EventId = d.EventId WHERE e.EventType = 'OrderCreated' AND d.Consumer = 'picklecup' AND e.OccurredAt >= '$s'"
+    $q1 = "SET NOCOUNT ON; SELECT COUNT(*) FROM billing.OutboxDelivery d JOIN billing.OutboxEvent e ON e.EventId = d.EventId WHERE e.EventType = 'OrderCreated' AND d.Consumer = 'picklecup' AND e.OccurredAt >= '$s'"
     $p1 = [int](& sqlcmd -S $SqlServer -d $Database -E -C -h -1 -W -Q $q1 | Select-Object -First 1)
     Add-Result 'P1' ($p1 -eq 0) "OrderCreated deliveries to picklecup since $Since = $p1"
-    $q2 = "SET NOCOUNT ON; SELECT COUNT(*), SUM(CASE WHEN EXISTS (SELECT 1 FROM dbo.OutboxDelivery d WHERE d.EventId = e.EventId AND d.Consumer = 'sales') THEN 1 ELSE 0 END) FROM dbo.OutboxEvent e WHERE e.OccurredAt >= '$s'"
+    $q2 = "SET NOCOUNT ON; SELECT COUNT(*), COUNT(d.EventId) FROM billing.OutboxEvent e LEFT JOIN billing.OutboxDelivery d ON d.EventId = e.EventId AND d.Consumer = 'sales' WHERE e.OccurredAt >= '$s'"
     $row = (& sqlcmd -S $SqlServer -d $Database -E -C -h -1 -W -s ',' -Q $q2 | Select-Object -First 1).Split(',')
-    $n = [int]$row[0]; $withSales = if ($row[1] -eq 'NULL') { 0 } else { [int]$row[1] }
+    $n = [int]$row[0]; $withSales = [int]$row[1]
     Add-Result 'P2' (($n -gt 0) -and ($withSales -eq $n)) "events since $Since = $n, with sales delivery = $withSales"
 }
 

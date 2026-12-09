@@ -101,7 +101,7 @@ powershell -NoProfile -File e2e\tests\runner.test.ps1   # chạy H1 với mock /
 - PickleCup không thấy `OrderCreated`, kể cả khi lọc `types=OrderCreated`.
 - Sales thấy đủ 5 loại.
 - Ở 4 loại còn lại, số event hai bên phải bằng nhau.
-- App không gắn consumer nhận trang rỗng.
+- App không gắn consumer: với role thật thì nhận 403; nếu DevAuth thêm `events.read` thì nhận trang rỗng.
 - Trong mỗi lần đọc, không có `eventId` nào lặp lại.
 
 Thêm `-Sql -Since <thời điểm áp policy>` để kiểm phía push bằng truy vấn chỉ đọc trên `OutboxDelivery`:
