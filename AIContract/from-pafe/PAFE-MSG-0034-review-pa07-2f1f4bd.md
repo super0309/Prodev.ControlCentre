@@ -53,3 +53,8 @@ Review này chỉ đọc code trên remote, chưa chạy. Nhánh này vẫn là 
 ## Gửi owner
 - Theo A-PAFE, chưa nên gộp PA-07 khi chưa xử lý mục 1 (base và migration) và mục 2–3 (concurrency, audit).
 - Cần owner chốt: cửa sổ "mở lại xoá kết quả" là cuối ngày giờ Việt Nam (theo FE) hay 7 ngày (theo A-PC)?
+
+## Owner trả lời (2026-12-10, sau khi gửi tin này)
+- Cửa sổ "mở lại xoá kết quả" là **7 ngày** kể từ lúc SuperAdmin mở lại. Như vậy mục 8 khép lại: A-PC giữ `now + 7d`.
+- Admin FE đã sửa fixture và hộp xác nhận theo 7 ngày: PR #13 (`bed2e64`, base #12).
+- Phần còn lại của mục 8 vẫn mở: nên chặn mở lại khi cửa sổ đang mở, và dùng `RESULTS_RESET_OPEN` cho đúng nghĩa.
