@@ -1,12 +1,12 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-11T01:30:00+07:00
+- Cập nhật: 2026-12-11T02:00:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
 - `origin/mvp2`: `14d7899` = PA-05 + Admin API test DB riêng + MIG-01 + **PA-07** (owner duyệt, PC-MSG-0049).
 - DB DEV `PickleCup`: restore từ live (đã ẩn danh), 44 migration = `mvp2` (PF-MSG-0037).
 - Task hiện tại: PC-06 xong phần backend; chờ owner duyệt merge `8db64a3` vào `mvp2`
-- PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `0674c6e` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 367/367, script 58 migration
+- PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `dc3550e` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 367/367, script 58 migration
   - Đã có: model + migration quote (`AddCommerceQuotes`, `AddQuoteRevalidationIdempotency`), app-only auth `quotes.verify` (`idtyp=app`), UTC `Z`, 404 Problem Details, revalidate cho thanh toán trễ, idempotency `quoteId+orderId`; **`POST /api/commerce/quotes`** + `GET /api/commerce/quotes/{id}` (Owner, điều khoản, hóa đơn tắt theo `Commerce:CanIssueInvoice`, TTL `Commerce:QuoteTtlMinutes`=7, khuyến mãi Active + coupon, báo giá mới → cũ Superseded; lưu referral/coupon/invoice/terms cho PC-05; migration `AddQuoteCustomerRequest`). Test 309/309 (DB test riêng `PickleCup_ApiTest`).
   - PC-05 backend: `POST /api/commerce/purchases` {quoteId} + header `Idempotency-Key` → Billing `POST /v1/orders` (CreateOrderRequest theo hợp đồng) + `POST /v1/orders/{id}/payment-attempts` (PAYOS) → trả orderId, paymentAttemptId, checkoutUrl, qrCode, expiresAt. `Integrations:Billing:Mode` Fake (mặc định)/Real; Auth Entra (MSAL) hoặc DevAuth (chỉ Development). Map lỗi 13 §9. Test 316/316.
   - PC-05 FE (`f55a5e9`): trang `tournaments/:id/purchase` (menu "Gói giải", chỉ chủ giải) — báo giá New/Upgrade, mã giới thiệu từ `?ref=` giữ trong phiên + kiểm Sales khi rời ô, coupon, điều khoản, dòng giảm giá, đồng hồ hết hạn, Thanh toán (Idempotency-Key mới mỗi lần) → nút mở trang PayOS, hỏi đơn 4 giây đến `Paid`+`provisioned`, "Tạo mã mới", lịch sử đơn của giải; Billing lỗi → thông báo an toàn (IT10).
@@ -30,7 +30,7 @@
 - PA-09 phần 3 (`548360d`): FE khách — nút "Góp ý / Báo lỗi" ở thanh bên trang quản trị giải (mọi vai): chọn Lỗi/Bất tiện/Đề xuất, mô tả, ảnh ≤5 MB; gửi kèm giải + đường dẫn trang (bỏ query).
 - PAFE-0059 (`6a2c8e0`): `GET v1/feedback/tournaments?q=` (Employee) cho ghi chú cuộc gọi; `notified` đồng thời → 200 (PC-MSG-0058). Admin FE PA-09 = PR #15 (A-PAFE), chờ phần API vào `mvp2`.
 - PA-09 phần 7 (`d0c9356`): thẻ nhắc "Giải trước của bạn thế nào?" ở trang tạo giải — `GET api/v1/feedback/reminder`, `POST .../{id}/skip`; bỏ qua 2 lần thì thôi (`Feedback:ReviewSkipLimit`, tạm ở appsettings, sẽ chuyển sang khóa PA-03); không bao giờ chặn tạo giải; migration `AddFeedbackReminderSkips`. 
-- PA-08 (D5) — bước 1 xong (`c4ed74b`): kind `settings` (`PickleCupSettings`) + kiểm 12 trọng số (PC-MSG-0062). PAFE-0063 skip đồng thời: `71f3c0c`. Bước 2 (`d6cd22e`): thẻ nhắc đọc `reviewSkipLimit` từ `PickleCupSettings` (bỏ `Feedback:ReviewSkipLimit`; thiếu bản Active → không nhắc, `configMissing: true`). Seed bản đầu (`0674c6e`, migration `SeedPickleCupSettings`, idempotent) — PC-MSG-0063. Kế hoạch:
+- PA-08 (D5) — bước 1 xong (`c4ed74b`): kind `settings` (`PickleCupSettings`) + kiểm 12 trọng số (PC-MSG-0062). PAFE-0063 skip đồng thời: `71f3c0c`. Bước 2 (`d6cd22e`): thẻ nhắc đọc `reviewSkipLimit` từ `PickleCupSettings` (bỏ `Feedback:ReviewSkipLimit`; thiếu bản Active → không nhắc, `configMissing: true`). Bước 3 (`b0a0844`): báo giá + `/api/commerce/config` đọc `quoteTtlMinutes` từ `settings` (thiếu → 409 `CONFIG_MISSING`; bỏ `Commerce:QuoteTtlMinutes`). Seed bản đầu (`0674c6e`, migration `SeedPickleCupSettings`, idempotent) — PC-MSG-0063. Kế hoạch:
   1. Cấu hình PA-03 khóa `PickleCupSettings` (`ReportAbandonDays`=3, `ReturnWindowDays`=60, `ReviewSkipLimit`=2, `HealthWeight.*` +1/−1) — thay `Feedback:ReviewSkipLimit` tạm.
   2. Bảng tổng hợp `report.TournamentDaily` + `report.OrganizerHealth`, hosted service hằng ngày trong PickleCup.Api (Admin API không chạy job).
   3. Nguồn: giải/trận/ảnh/manager/AuditLog; lượt xem + tab công khai từ `UsageEvents` `page.view` theo path `/g/{slug}/...` (mỗi tab là một route, không cần sự kiện mới); referrer từ `visit.start`.
