@@ -1,9 +1,9 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-11T10:30:00+07:00
+- Cập nhật: 2026-12-11T11:10:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
-- `origin/mvp2`: **`a5d6d72`** = PA-07 fix + PC-04..06 + PA-03/08/09 (PC-MSG-0068) + e2e DEV adapters (PC-MSG-0069) + PA-06 bước 1/2a (PC-MSG-0070/0071) + QR trang mua + SĐT che `09xxx` (owner 11/12, PC-MSG-0072).
+- `origin/mvp2`: **`c54aafd`** = PA-07 fix + PC-04..06 + PA-03/08/09 (PC-MSG-0068) + e2e DEV adapters (PC-MSG-0069) + PA-06 bước 1/2a (PC-MSG-0070/0071) + QR trang mua + SĐT che `09xxx` (owner 11/12, PC-MSG-0072) + INT-0009/0010 (`c54aafd`, PC-MSG-0073).
 - DB DEV `PickleCup`: 61 migration = `mvp2` `f9f2c1b` (backup `PickleCup_prePA06_f9f2c1b_20261211.bak`).
 - Task hiện tại: PA-06 bước 2b (trọng tài, hủy/xóa, xóa kết quả, quản lý) + nút cấp quyền hỗ trợ ở FE khách.
 - PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `843873f` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 392/392, script 60 migration
