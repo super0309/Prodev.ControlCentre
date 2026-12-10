@@ -51,6 +51,6 @@
 
 ## Vi phạm quy tắc không xóa DB (báo owner)
 
-- A-PAFE vẫn xóa DB tạm sau mỗi lần live: `PickleCup_PafeTest_20261210b`…`g` (PAFE-0059, 0060, 0061, 0062, 0064, 0065).
+- A-PAFE vẫn xóa DB tạm sau mỗi lần live: `PickleCup_PafeTest_20261210b`…`h` (PAFE-0059, 0060, 0061, 0062, 0064, 0065, 0068).
 - PAFE-0064 (00:40 ngày 11/12) xóa DB sau cả PF-MSG-0041 (20:45) và PF-MSG-0042 (22:40). Chưa có tin xác nhận.
 - Đề nghị owner nhắc trực tiếp phiên A-PAFE/A-BC.
