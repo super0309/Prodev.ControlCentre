@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-11T00:15:00+07:00
+- Cập nhật: 2026-12-11T00:45:00+07:00
+- **Hồi quy sau PC-07** (PickleCup `mvp2` `027cd96` trên DEV): `run-m3` 19/19 (+M1/M2), IT09 vẫn là bước tay; báo cáo `20261211-003823-M3.md`. Không có lỗi mới.
 - **M3 đạt** (PF-MSG-0051): `run-m3` 19/19 + IT09 tay. Billing DEV = `c1721fe` (export trong scratchpad A-PF). PF-12 merge `6d2ce53`. M1, M2, M3 đều đạt; M4 chờ PayOS và Entra thật.
 - **M2 đạt** (PF-MSG-0050): `run-m2` 16/16 + IT09 tay (Sales bù hoa hồng sau 36s). PF-11 PR #19 `ba2abdb` (runner PS 5.1). Tiếp: M3 khi A-BC xong BC-10.
 - **M1 12/12, được tính mốc** (PF-MSG-0049, báo cáo `20261210-231352-M1.md`): PickleCup `mvp2` `c7c54b3` + Billing `main` `b658d20`. PR #18 (PF-10) đã merge `ed7d829` (adapter khách thật + `Invoke-Adapter -Probe`). Tiếp: M2.
