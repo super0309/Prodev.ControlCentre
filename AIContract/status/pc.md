@@ -1,11 +1,11 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-11T07:45:00+07:00
+- Cập nhật: 2026-12-11T09:00:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
-- `origin/mvp2`: **`a6529db`** = `825c30c` (PA-07 fix + PC-04..06 + PA-03/08/09, PC-MSG-0068) + adapter e2e DEV `/api/dev/e2e/*` + header `DevUser` (PC-MSG-0069).
-- DB DEV `PickleCup`: 60 migration = `mvp2` `825c30c` (backup COPY_ONLY `PickleCup_preMVP2_825c30c_20261211.bak`), có `PickleCupSettings` Active.
-- Task hiện tại: PA-06 API (kế hoạch owner PF-MSG-0044); QR chờ owner cho `qrcode`.
+- `origin/mvp2`: **`f9f2c1b`** = `825c30c` (PC-MSG-0068) + adapter e2e DEV (`a6529db`, PC-MSG-0069) + **PA-06 bước 1** SupportGrant (PC-MSG-0070).
+- DB DEV `PickleCup`: 61 migration = `mvp2` `f9f2c1b` (backup `PickleCup_prePA06_f9f2c1b_20261211.bak`).
+- Task hiện tại: PA-06 bước 2 (sheet thi đấu + lệnh sửa giải qua Admin API), rồi nút cấp quyền hỗ trợ ở FE khách. QR chờ owner cho `qrcode`.
 - PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `843873f` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 392/392, script 60 migration
   - Đã có: model + migration quote (`AddCommerceQuotes`, `AddQuoteRevalidationIdempotency`), app-only auth `quotes.verify` (`idtyp=app`), UTC `Z`, 404 Problem Details, revalidate cho thanh toán trễ, idempotency `quoteId+orderId`; **`POST /api/commerce/quotes`** + `GET /api/commerce/quotes/{id}` (Owner, điều khoản, hóa đơn tắt theo `Commerce:CanIssueInvoice`, TTL `Commerce:QuoteTtlMinutes`=7, khuyến mãi Active + coupon, báo giá mới → cũ Superseded; lưu referral/coupon/invoice/terms cho PC-05; migration `AddQuoteCustomerRequest`). Test 309/309 (DB test riêng `PickleCup_ApiTest`).
   - PC-05 backend: `POST /api/commerce/purchases` {quoteId} + header `Idempotency-Key` → Billing `POST /v1/orders` (CreateOrderRequest theo hợp đồng) + `POST /v1/orders/{id}/payment-attempts` (PAYOS) → trả orderId, paymentAttemptId, checkoutUrl, qrCode, expiresAt. `Integrations:Billing:Mode` Fake (mặc định)/Real; Auth Entra (MSAL) hoặc DevAuth (chỉ Development). Map lỗi 13 §9. Test 316/316.
