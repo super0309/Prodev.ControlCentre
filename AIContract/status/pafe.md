@@ -1,9 +1,9 @@
 # Trạng thái A-PAFE
 
-- Cập nhật: 2026-12-10T12:40:00+07:00 — bản sửa chuyển gói `8db64a3` live 8/8 (PAFE-MSG-0049); chờ owner duyệt merge vào `mvp2`, sau đó merge Admin FE #14. Phiên này kiêm A-BC.
+- Cập nhật: 2026-12-11T08:00:00+07:00 — **Admin FE #14, #15, #16 đã merge, `main` = `7ca7903`** (75/75 test, build production + fixture đạt; PAFE-MSG-0071). `mvp2` = `a6529db` có đủ API PA-07/08/09. Còn fixture: PA-06 (chờ API A-PC). Phiên này kiêm A-BC. Luật: không xóa DB nào, kể cả DB tạm (PF-MSG-0041/0042, PAFE-MSG-0070).
 - Phiên phụ trách: phiên A-PF/A-SM nhận thêm A-PAFE từ 2026-12-07 (phiên A-PAFE trước đã dừng).
-- PR trên `super0309/Portal.PickleCup.Admin`: **#1→#13 đã merge vào `main` `b65a62d`** (2026-12-10). Còn mở: #14 PA-07 nối API thật (base `main`) — chờ A-PC sửa `GrantTransfer` (PAFE-MSG-0046/0048).
-- Dữ liệu: dùng API thật cho `/me` (PA-01), PA-04 (#10), PA-05 (#11), PA-07 (#14, grant/revoke/reopen đạt live với `2365b0a`). PA-06, PA-08, PA-09 vẫn fixture, chờ A-PC làm API theo PAFE-MSG-0031.
+- PR trên `super0309/Portal.PickleCup.Admin`: **#1→#16 đã merge vào `main` `7ca7903`** (2026-12-11). Không còn PR mở.
+- Dữ liệu: API thật cho `/me` (PA-01), PA-04, PA-05, PA-07, PA-08 (tham số + báo cáo), PA-09 (góp ý, khảo sát, ghi chú cuộc gọi `inbound`). PA-06 vẫn fixture, chờ API SupportGrant.
 - Kiểm tra ở đầu chồng (#14): `npm test` 54/54, `tsc`, build production + fixture, browser test (chính + từng màn) pass.
 - Lỗi PA-03: lọt four-eyes. **PA-03 + c93e590 đã vào `mvp2`** (thấy lúc 2026-12-08 ~02:30) dù chưa sửa hết, cần A-PC sửa tiếp trên `mvp2`. Nhánh `task/PA-03-four-eyes` (c93e590) mới vá `ScheduleAsync` nhưng `Editors` không lưu DB và `ActivateAsync` vẫn chỉ so người tạo: [PAFE-MSG-0009](../from-pafe/PAFE-MSG-0009-pa03-four-eyes-recheck.md), gốc [PAFE-MSG-0008](../from-pafe/PAFE-MSG-0008-pa03-review-for-pa04.md). FE đã đổi mã lỗi sang `CONFIG_*` (Admin `4c30aaa`).
 - PC-01 (`743cde0`, PC-MSG-0007) chỉ là service, chưa có HTTP; FE PA-04 vẫn dùng fixture. Cần A-PC xem khi viết hợp đồng thử tính: `MatchCountCalculator` bắt buộc knockout 4/8/16/32 (giải chỉ vòng bảng hoặc chung kết 2 đội bị lỗi); `PricingEngine.Quote` chỉ dùng N của bảng giá, chưa áp N chụp lúc tạo lịch theo hướng có lợi cho BTC (09 §2.6); chưa có khuyến mãi F7 (PA-05).
