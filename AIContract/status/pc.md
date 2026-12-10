@@ -6,7 +6,7 @@
 - `origin/mvp2`: `14d7899` = PA-05 + Admin API test DB riêng + MIG-01 + **PA-07** (owner duyệt, PC-MSG-0049).
 - DB DEV `PickleCup`: restore từ live (đã ẩn danh), 44 migration = `mvp2` (PF-MSG-0037).
 - Task hiện tại: PC-06 xong phần backend; chờ owner duyệt merge `8db64a3` vào `mvp2`
-- PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `643f448` (gồm sửa PAFE-0052) (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 341/341, script 53 migration
+- PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `b55250f` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 341/341, script 53 migration
   - Đã có: model + migration quote (`AddCommerceQuotes`, `AddQuoteRevalidationIdempotency`), app-only auth `quotes.verify` (`idtyp=app`), UTC `Z`, 404 Problem Details, revalidate cho thanh toán trễ, idempotency `quoteId+orderId`; **`POST /api/commerce/quotes`** + `GET /api/commerce/quotes/{id}` (Owner, điều khoản, hóa đơn tắt theo `Commerce:CanIssueInvoice`, TTL `Commerce:QuoteTtlMinutes`=7, khuyến mãi Active + coupon, báo giá mới → cũ Superseded; lưu referral/coupon/invoice/terms cho PC-05; migration `AddQuoteCustomerRequest`). Test 309/309 (DB test riêng `PickleCup_ApiTest`).
   - PC-05 backend: `POST /api/commerce/purchases` {quoteId} + header `Idempotency-Key` → Billing `POST /v1/orders` (CreateOrderRequest theo hợp đồng) + `POST /v1/orders/{id}/payment-attempts` (PAYOS) → trả orderId, paymentAttemptId, checkoutUrl, qrCode, expiresAt. `Integrations:Billing:Mode` Fake (mặc định)/Real; Auth Entra (MSAL) hoặc DevAuth (chỉ Development). Map lỗi 13 §9. Test 316/316.
   - PC-05 còn: kiểm mã giới thiệu với Sales (2 giây, không chặn), lịch sử đơn của Owner (F4), màn mua/màn chờ (FE khách).
@@ -17,6 +17,7 @@
 - PC-06 phần 2 (`9ea2a42`): `BillingInboxProcessor` + worker — OrderPaid New/Upgrade → cấp/nâng gói (idempotent theo orderId) rồi báo `POST /v1/orders/{id}/fulfillment`; RefundCompleted ConvertToManualGrant; event cũ hơn → Ignored; lỗi báo → thử lại lùi dần (`NextAttemptAt`).
 - PC-06 phần 3 (`ea0185f`): đọc bù `GET /v1/events` mỗi 15 phút (4 loại event của PickleCup), ghi vào cùng inbox, cursor ở `integration.BillingFeedCursors`.
 - Hướng dẫn Entra (`330ccec`): `docs/deploy/ENTRA_INTEGRATION_SETUP.md` — app role `quotes.verify`, optional claim `idtyp`, `picklecup-service`, secret HMAC, công tắc PC-06.
+- PC-05 mã giới thiệu (`b55250f`): `GET /api/commerce/referrals/{code}` → Sales `GET /v1/referrals/{code}` (2 giây, lỗi/quá giờ → `checked=false`, không chặn mua); báo giá chặn mã sai định dạng (422 `REFERRAL_CODE_INVALID`).
 - PC-04 Upgrade (`cd34f7c`): báo giá nâng cấp (gói Purchase Active, giá chênh lệch, `parentOrderId`); New khi đã có gói → 409 `ALREADY_ENTITLED`; revalidate kiểm gói Active (AlreadyEntitled / PriceOrTierChanged).
 - PC-06 phần 4 (`b6d028f`): email BTC (A-08) khi kích hoạt / hoàn tiền / đơn hết hạn — outbox `commerce.CommerceNotifications` (unique eventId:kind), gửi tới email đã xác thực của chủ giải, thử lại lùi dần.
 - Tiếp theo: áp migration lên DB DEV để chạy M1 (sau khi `8db64a3` vào `mvp2`), PC-05 phần FE → PC-05 phần còn → PC-04 phần còn + adapter `picklecup.*` (M1) → PA-09 trên bảng Feedback (PF-MSG-0038).
