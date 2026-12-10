@@ -1,12 +1,12 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-10T19:30:00+07:00
+- Cập nhật: 2026-12-10T20:00:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
 - `origin/mvp2`: `14d7899` = PA-05 + Admin API test DB riêng + MIG-01 + **PA-07** (owner duyệt, PC-MSG-0049).
 - DB DEV `PickleCup`: restore từ live (đã ẩn danh), 44 migration = `mvp2` (PF-MSG-0037).
 - Task hiện tại: PC-06 xong phần backend; chờ owner duyệt merge `8db64a3` vào `mvp2`
-- PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `7330206` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 358/358, script 55 migration
+- PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `548360d` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 358/358, script 55 migration
   - Đã có: model + migration quote (`AddCommerceQuotes`, `AddQuoteRevalidationIdempotency`), app-only auth `quotes.verify` (`idtyp=app`), UTC `Z`, 404 Problem Details, revalidate cho thanh toán trễ, idempotency `quoteId+orderId`; **`POST /api/commerce/quotes`** + `GET /api/commerce/quotes/{id}` (Owner, điều khoản, hóa đơn tắt theo `Commerce:CanIssueInvoice`, TTL `Commerce:QuoteTtlMinutes`=7, khuyến mãi Active + coupon, báo giá mới → cũ Superseded; lưu referral/coupon/invoice/terms cho PC-05; migration `AddQuoteCustomerRequest`). Test 309/309 (DB test riêng `PickleCup_ApiTest`).
   - PC-05 backend: `POST /api/commerce/purchases` {quoteId} + header `Idempotency-Key` → Billing `POST /v1/orders` (CreateOrderRequest theo hợp đồng) + `POST /v1/orders/{id}/payment-attempts` (PAYOS) → trả orderId, paymentAttemptId, checkoutUrl, qrCode, expiresAt. `Integrations:Billing:Mode` Fake (mặc định)/Real; Auth Entra (MSAL) hoặc DevAuth (chỉ Development). Map lỗi 13 §9. Test 316/316.
   - PC-05 FE (`f55a5e9`): trang `tournaments/:id/purchase` (menu "Gói giải", chỉ chủ giải) — báo giá New/Upgrade, mã giới thiệu từ `?ref=` giữ trong phiên + kiểm Sales khi rời ô, coupon, điều khoản, dòng giảm giá, đồng hồ hết hạn, Thanh toán (Idempotency-Key mới mỗi lần) → nút mở trang PayOS, hỏi đơn 4 giây đến `Paid`+`provisioned`, "Tạo mã mới", lịch sử đơn của giải; Billing lỗi → thông báo an toàn (IT10).
@@ -27,5 +27,6 @@
 - `0155082`: lưu khuyến mãi giữ change tracker đến khi commit (ghi chú PAFE-MSG-0056).
 - PA-09 phần 1 (`534056d`): `POST /api/v1/feedback/reports` (multipart: kind bug/inconvenience/suggestion, description ≤2000, tournamentId, pagePath, screenshot JPG/PNG/WEBP ≤5 MB) — tự gắn giải (chỉ khi người gửi xem được giải), trang, User-Agent, thời điểm; bảng `FeedbackReports` (phân loại fix/inconvenience/optimize/suggestion, trạng thái new→seen→backlog→resolved→notified), migration `AddFeedbackReports`. Hướng PF-MSG-0038: chọn (a) — API quản trị góp ý đặt ở `PickleCup.Admin.Api` (khớp PA-10), giữ nguyên bảng mvp1.
 - PA-09 phần 2 (`7330206`): Admin API `v1/feedback/reports` (Employee) — danh sách/lọc, chi tiết, ảnh, `POST calls` ghi chú cuộc gọi, `PATCH` phân loại/trạng thái/ghi chú; `notified` cần giải + câu báo lại → email BTC qua outbox (kind `FeedbackResolved`, gửi 1 lần), audit `feedback.*`; migration `AddFeedbackReportReview`. DTO: PC-MSG-0057.
+- PA-09 phần 3 (`548360d`): FE khách — nút "Góp ý / Báo lỗi" ở thanh bên trang quản trị giải (mọi vai): chọn Lỗi/Bất tiện/Đề xuất, mô tả, ảnh ≤5 MB; gửi kèm giải + đường dẫn trang (bỏ query).
 - Tiếp theo: áp migration lên DB DEV để chạy M1 (sau khi `8db64a3` vào `mvp2`), PC-05 phần còn → PC-04 phần còn + adapter `picklecup.*` (M1) → PA-09 trên bảng Feedback (PF-MSG-0038).
 - Blockers: Entra thật (owner) cho runtime service-to-service.
