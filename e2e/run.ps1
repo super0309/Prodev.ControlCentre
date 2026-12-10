@@ -109,7 +109,7 @@ $results = @()
 foreach ($s in $selected) {
     Write-Host ""
     Write-Host "[$($s.Id)] $($s.Title)" -ForegroundColor White
-    foreach ($k in @($ctx.Vars.Keys)) { if (@("ownerAuth", "ownerUserId") -notcontains $k) { $ctx.Vars.Remove($k) } }
+    foreach ($k in @($ctx.Vars.Keys)) { if (@("ownerAuth", "ownerUserId", "runId") -notcontains $k) { $ctx.Vars.Remove($k) } }
     $ctx.Vars["__scenario"] = $s.Id
     $before = $ctx.Steps.Count
     $status = $null; $note = ""; $blockOwner = ""

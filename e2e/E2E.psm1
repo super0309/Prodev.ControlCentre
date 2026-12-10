@@ -32,17 +32,29 @@ function Initialize-E2E {
     }
     $handler = New-Object System.Net.Http.HttpClientHandler
     $handler.AllowAutoRedirect = $false
+    $handler.UseCookies = $false   # staff/service calls never carry cookies
     $client = New-Object System.Net.Http.HttpClient($handler)
     $client.Timeout = [TimeSpan]::FromSeconds(30)
+    # Customer app (PickleCup.Api) signs in with a cookie + antiforgery header: separate client and cookie jar (PF-10).
+    $jar = New-Object System.Net.CookieContainer
+    $sh = New-Object System.Net.Http.HttpClientHandler
+    $sh.AllowAutoRedirect = $false
+    $sh.UseCookies = $true
+    $sh.CookieContainer = $jar
+    $sessionClient = New-Object System.Net.Http.HttpClient($sh)
+    $sessionClient.Timeout = [TimeSpan]::FromSeconds(30)
     $script:Ctx = [pscustomobject]@{
         BaseUrl  = $BaseUrl.TrimEnd("/")
         Fixtures = $fx
         Adapters = $ad
         Client   = $client
+        SessionClient = $sessionClient
+        CookieJar = $jar
         RunId    = (Get-Date).ToString("yyyyMMdd-HHmmss")
         Vars     = @{}
         Steps    = New-Object System.Collections.ArrayList
     }
+    $script:Ctx.Vars["runId"] = $script:Ctx.RunId   # adapters (e.g. picklecup.ownerAuth) use {{runId}}
     return $script:Ctx
 }
 
@@ -88,10 +100,12 @@ function Invoke-E2E {
         [string]$Auth,
         $Body,
         [hashtable]$Headers = @{},
-        [string]$IdempotencyKey
+        [string]$IdempotencyKey,
+        [switch]$Session
     )
     $ctx = Get-E2EContext
     $url = if ($Path -match '^https?://') { $Path } else { $ctx.BaseUrl + $Path }
+    $httpClient = if ($Session) { $ctx.SessionClient } else { $ctx.Client }
     $req = New-Object System.Net.Http.HttpRequestMessage([System.Net.Http.HttpMethod]::new($Method.ToUpper()), $url)
     $corr = New-CorrelationId
     [void]$req.Headers.TryAddWithoutValidation("X-Correlation-Id", $corr)
@@ -105,7 +119,7 @@ function Invoke-E2E {
     }
     $status = 0; $raw = ""; $hdr = @{}
     try {
-        $resp = $ctx.Client.SendAsync($req).GetAwaiter().GetResult()
+        $resp = $httpClient.SendAsync($req).GetAwaiter().GetResult()
         $status = [int]$resp.StatusCode
         $raw = $resp.Content.ReadAsStringAsync().GetAwaiter().GetResult()
         foreach ($h in $resp.Headers) { $hdr[$h.Key.ToLower()] = ($h.Value -join ", ") }
@@ -167,16 +181,45 @@ function Invoke-Adapter {
     $a = $ctx.Adapters.PSObject.Properties[$Name]
     if (-not $a) { throw "Adapter '$Name' is not declared in adapters.json" }
     $a = $a.Value
+    # 'steps': several calls in order (same fields as an adapter); values extracted by a step feed the next ones.
+    if ($a.PSObject.Properties["steps"] -and $a.steps) {
+        $last = $null; $values = @{}
+        $i = 0
+        foreach ($st in @($a.steps)) {
+            $i++
+            if (-not $st.PSObject.Properties["owner"]) { $st | Add-Member -NotePropertyName owner -NotePropertyValue $a.owner }
+            $last = Invoke-AdapterCall "$Name#$i" $st $Vars
+            foreach ($k in $last.Values.Keys) { $values[$k] = $last.Values[$k] }
+        }
+        return [pscustomobject]@{ Response = $last.Response; Values = $values }
+    }
     if (-not $a.path) { Stop-Blocked $a.owner "adapter '$Name' not published yet ($($a.task))" }
+    return Invoke-AdapterCall $Name $a $Vars
+}
+
+function Invoke-AdapterCall([string]$Name, $a, [hashtable]$Vars) {
+    $ctx = Get-E2EContext
     $all = @{}; foreach ($k in $ctx.Vars.Keys) { $all[$k] = $ctx.Vars[$k] }; foreach ($k in $Vars.Keys) { $all[$k] = $Vars[$k] }
-    $auth = $null
+    $auth = $null; $session = $false; $headers = @{}
     if ($a.PSObject.Properties["auth"] -and $a.auth) {
         if ($a.auth -match '^staff:(.+)$') { $auth = Get-DevAuth -Staff $Matches[1] }
         elseif ($a.auth -match '^service:([^@]+)@(.+)$') { $auth = Get-DevAuth -Service $Matches[1] -Audience $Matches[2] }
+        elseif ($a.auth -eq 'session') { $session = $true }
         else { $auth = Expand-Template $a.auth $all }
     }
+    # auth 'session': cookie jar of the customer app; unsafe methods first fetch the antiforgery token from 'csrf'.
+    if ($session -and $a.PSObject.Properties["csrf"] -and $a.csrf -and @('GET', 'HEAD', 'OPTIONS') -notcontains $a.method.ToUpper()) {
+        $t = Invoke-E2E GET $a.csrf -Session
+        $token = Get-JsonPath $t.Json '$.token'
+        if ($t.Status -ne 200 -or -not $token) {
+            Add-Step -Ok $false -Text "adapter ${Name}: antiforgery token from $($a.csrf) -> HTTP $($t.Status)" -Owner $a.owner -Response $t
+            throw "adapter $Name csrf failed"
+        }
+        $headers["X-XSRF-TOKEN"] = $token
+    }
+    if ($a.PSObject.Properties["idempotent"] -and $a.idempotent) { $headers["Idempotency-Key"] = [guid]::NewGuid().ToString() }
     $body = if ($a.PSObject.Properties["body"]) { Expand-Template $a.body $all } else { $null }
-    $r = Invoke-E2E -Method $a.method -Path (Expand-Template $a.path $all) -Auth $auth -Body $body
+    $r = Invoke-E2E -Method $a.method -Path (Expand-Template $a.path $all) -Auth $auth -Body $body -Headers $headers -Session:$session
     $expect = if ($a.PSObject.Properties["expectStatus"]) { @($a.expectStatus) } else { @(200, 201, 202, 204) }
     if ($expect -notcontains $r.Status) {
         Add-Step -Ok $false -Text "adapter $Name -> HTTP $($r.Status), expected $($expect -join '/')" -Owner $a.owner -Response $r
