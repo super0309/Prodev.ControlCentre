@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-10T12:35:00+07:00
+- Cập nhật: 2026-12-11T01:35:00+07:00
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -48,3 +48,9 @@
 - 2026-12-10 12:35: PF-MSG-0039 — BC-08 (`39a2d5b`) nghiệp vụ OK, nhưng **giữ merge** tới khi A-BC bỏ tự xóa DB tạm/test (luật cấm drop DB, PF-MSG-0035).
 - Tiếp theo: chạy M1 khi A-PC công bố adapter `picklecup.*` + PC-06 và A-BC chuyển Integrations sang Real (xin owner xếp ưu tiên PC-04/05/06 — PF-MSG-0031); ghép Shell với `/me` thật khi có Entra
 - Lệnh đã chạy: `AIContract/contracts/validate.ps1` → ALL OK; `local/nginx.ps1 test` → ok; `local/init-db.ps1` → 3 DB; `src/portal-shell`: `npm test` 8/8, `npm run test:browser` 58/58; `ui-kit` 10/10; `deploy/nginx/render-production.ps1 -SelfTest` → OK; `install-site.ps1 -Plan` 4 app → OK; `e2e/tests/selftest.ps1`, `runner.test.ps1` → OK
+
+## Vi phạm quy tắc không xóa DB (báo owner)
+
+- A-PAFE vẫn xóa DB tạm sau mỗi lần live: `PickleCup_PafeTest_20261210b`…`f` (PAFE-0059, 0060, 0061, 0062, 0064).
+- PAFE-0064 (00:40 ngày 11/12) xóa DB sau cả PF-MSG-0041 (20:45) và PF-MSG-0042 (22:40). Chưa có tin xác nhận.
+- Đề nghị owner nhắc trực tiếp phiên A-PAFE/A-BC.
