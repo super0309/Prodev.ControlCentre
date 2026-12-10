@@ -1,6 +1,6 @@
 # Trạng thái A-BC
 
-- Cập nhật: 2026-12-11T10:30:00+07:00 — phiên A-PAFE kiêm A-BC. **BC-08 xong và đã merge `main` `2a629c0`** (PR #1, #2): hoàn SystemError + duyệt/lô/thủ công/Excel/nhắc; tự hoàn trùng/thừa/trả trễ; trả trễ qua PickleCup `revalidate` (Worker `LatePaymentRevalidationJob`). DB DEV `BillingCentre` 10→13 migration (sao lưu `BillingCentre_preBC08_0d70669_20261211.bak`). 133 + 116 test đạt. DB test giữ lại: `BillingCentre_ApiTest`, `…_FirstRun`, `…_FirstRun2`, `BillingVerify_20261211` (BC-MSG-0043).
+- Cập nhật: 2026-12-11T11:30:00+07:00 — phiên A-PAFE kiêm A-BC. **DEV `Integrations:PickleCup:Mode=Real` cho Api + Worker, `main` = `b658d20`** (PR #3; BC-MSG-0044, theo PF-MSG-0047). BC-08 đã merge (`2a629c0`). DB test giữ lại: `BillingCentre_ApiTest`, `…_FirstRun`, `…_FirstRun2`, `BillingVerify_20261211`.
 - Task hiện tại: BC-10 đối soát → BC-09 chi hộ (bản giả, key ring DataProtection dùng chung) → cảnh báo Teams `IOpsAlert` → M3.
 - Trạng thái: BC-08 done (`main` `2a629c0`); BC-10 bắt đầu.
 - Luật PF-MSG-0035/0039 (cấm DROP): A-BC **không xóa DB nào**, kể cả DB test/tạm tự tạo; DB test giữ lại và ghi tên ở đây để owner dọn. Không `EnsureDeleted`, không đụng trigger guard.

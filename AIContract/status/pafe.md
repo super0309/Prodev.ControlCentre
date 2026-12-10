@@ -1,6 +1,6 @@
 # Trạng thái A-PAFE
 
-- Cập nhật: 2026-12-11T08:00:00+07:00 — **Admin FE #14, #15, #16 đã merge, `main` = `7ca7903`** (75/75 test, build production + fixture đạt; PAFE-MSG-0071). `mvp2` = `a6529db` có đủ API PA-07/08/09. Còn fixture: PA-06 (chờ API A-PC). Phiên này kiêm A-BC. Luật: không xóa DB nào, kể cả DB tạm (PF-MSG-0041/0042, PAFE-MSG-0070).
+- Cập nhật: 2026-12-11T11:30:00+07:00 — **PA-06 đã nối API thật, Admin FE `main` = `9daa296`** (PR #17; 79/79 test, build production + fixture đạt). Live check `mvp2` `c54aafd`: 24/25 (trận có rowVersion cũ trả 400 thay vì 409; PAFE-MSG-0072). Mọi màn PA-01…PA-09 đã dùng API thật. DB tạm giữ lại cho owner dọn: `PickleCup_PafeTest_20261211a`. Phiên này kiêm A-BC. Luật: không xóa DB nào (PF-MSG-0041/0042).
 - Phiên phụ trách: phiên A-PF/A-SM nhận thêm A-PAFE từ 2026-12-07 (phiên A-PAFE trước đã dừng).
 - PR trên `super0309/Portal.PickleCup.Admin`: **#1→#16 đã merge vào `main` `7ca7903`** (2026-12-11). Không còn PR mở.
 - Dữ liệu: API thật cho `/me` (PA-01), PA-04, PA-05, PA-07, PA-08 (tham số + báo cáo), PA-09 (góp ý, khảo sát, ghi chú cuộc gọi `inbound`). PA-06 vẫn fixture, chờ API SupportGrant.
