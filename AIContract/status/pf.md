@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-11T06:20:00+07:00
+- Cập nhật: 2026-12-11T07:45:00+07:00
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -52,4 +52,4 @@
 ## Vi phạm quy tắc không xóa DB — đã khép (PF-MSG-0043)
 
 - A-PAFE đã xóa DB tạm `PickleCup_PafeTest_20261210b`…`i` (PAFE-0059…0069). PAFE-0070 xác nhận: từ nay giữ DB tạm, ghi tên trong tin để owner dọn.
-- A-BC (BC-0041): fixture BC-08 còn bước xóa DB, sẽ sửa; `task/BC-08-refunds` vẫn giữ merge đến khi sửa xong (PF-MSG-0039).
+- A-BC (BC-0041): fixture BC-08 còn bước xóa DB, sẽ sửa; `task/BC-08-refunds` vẫn giữ merge đến khi sửa xong (PF-MSG-0039). **Đã sửa** (`4d9e610`, BC-0042), A-PF kiểm grep đạt → gỡ giữ merge (PF-MSG-0045). DB test giữ lại cho owner dọn: `BillingCentre_ApiTest`, `_FirstRun`, `_FirstRun2`.
