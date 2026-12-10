@@ -2,6 +2,7 @@
 
 - Cập nhật: 2026-12-11T01:20:00+07:00
 - **Hồi quy sau sửa báo giá Upgrade** (PickleCup `25de93c`): `run-m3` 19/19, báo cáo `20261211-011128-M3.md`.
+- **Hồi quy sau PC-MSG-0085** (PickleCup `mvp2` `280970d`): `run-m3` 19/19, IT09 tay; báo cáo `20261211-015958-M3.md`.
 - **Hồi quy sau PC-03 và bản sửa PAFE-0077** (PickleCup `mvp2` `d40cf08` rồi `1af106b` trên DEV, DB 63 migration): `run-m3` 19/19 cả hai lần, IT09 vẫn là bước tay; báo cáo `20261211-013730-M3.md`, `20261211-014834-M3.md`.
 - **Hồi quy sau PC-08** (PickleCup `mvp2` `c3b18fa` trên DEV): `run-m3` 19/19, IT09 vẫn là bước tay; báo cáo `20261211-005636-M3.md`.
 - BC-MSG-0046 (BC-12 Billing Admin FE `96033be`): ghi nhận. M3 đã đạt qua API nên không cần FE Billing; sẽ thêm bước `npm start` cổng 4320 vào stack DEV khi nghiệm thu màn nhân viên.
