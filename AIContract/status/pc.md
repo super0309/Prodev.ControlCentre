@@ -1,12 +1,12 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-10T23:10:00+07:00
+- Cập nhật: 2026-12-10T23:40:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
 - `origin/mvp2`: `14d7899` = PA-05 + Admin API test DB riêng + MIG-01 + **PA-07** (owner duyệt, PC-MSG-0049).
 - DB DEV `PickleCup`: restore từ live (đã ẩn danh), 44 migration = `mvp2` (PF-MSG-0037).
 - Task hiện tại: PC-06 xong phần backend; chờ owner duyệt merge `8db64a3` vào `mvp2`
-- PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `d0c9356` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 363/363, script 57 migration
+- PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `d912023` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 364/364, script 57 migration
   - Đã có: model + migration quote (`AddCommerceQuotes`, `AddQuoteRevalidationIdempotency`), app-only auth `quotes.verify` (`idtyp=app`), UTC `Z`, 404 Problem Details, revalidate cho thanh toán trễ, idempotency `quoteId+orderId`; **`POST /api/commerce/quotes`** + `GET /api/commerce/quotes/{id}` (Owner, điều khoản, hóa đơn tắt theo `Commerce:CanIssueInvoice`, TTL `Commerce:QuoteTtlMinutes`=7, khuyến mãi Active + coupon, báo giá mới → cũ Superseded; lưu referral/coupon/invoice/terms cho PC-05; migration `AddQuoteCustomerRequest`). Test 309/309 (DB test riêng `PickleCup_ApiTest`).
   - PC-05 backend: `POST /api/commerce/purchases` {quoteId} + header `Idempotency-Key` → Billing `POST /v1/orders` (CreateOrderRequest theo hợp đồng) + `POST /v1/orders/{id}/payment-attempts` (PAYOS) → trả orderId, paymentAttemptId, checkoutUrl, qrCode, expiresAt. `Integrations:Billing:Mode` Fake (mặc định)/Real; Auth Entra (MSAL) hoặc DevAuth (chỉ Development). Map lỗi 13 §9. Test 316/316.
   - PC-05 FE (`f55a5e9`): trang `tournaments/:id/purchase` (menu "Gói giải", chỉ chủ giải) — báo giá New/Upgrade, mã giới thiệu từ `?ref=` giữ trong phiên + kiểm Sales khi rời ô, coupon, điều khoản, dòng giảm giá, đồng hồ hết hạn, Thanh toán (Idempotency-Key mới mỗi lần) → nút mở trang PayOS, hỏi đơn 4 giây đến `Paid`+`provisioned`, "Tạo mã mới", lịch sử đơn của giải; Billing lỗi → thông báo an toàn (IT10).
@@ -29,7 +29,8 @@
 - PA-09 phần 2 (`7330206`): Admin API `v1/feedback/reports` (Employee) — danh sách/lọc, chi tiết, ảnh, `POST calls` ghi chú cuộc gọi, `PATCH` phân loại/trạng thái/ghi chú; `notified` cần giải + câu báo lại → email BTC qua outbox (kind `FeedbackResolved`, gửi 1 lần), audit `feedback.*`; migration `AddFeedbackReportReview`. DTO: PC-MSG-0057.
 - PA-09 phần 3 (`548360d`): FE khách — nút "Góp ý / Báo lỗi" ở thanh bên trang quản trị giải (mọi vai): chọn Lỗi/Bất tiện/Đề xuất, mô tả, ảnh ≤5 MB; gửi kèm giải + đường dẫn trang (bỏ query).
 - PAFE-0059 (`6a2c8e0`): `GET v1/feedback/tournaments?q=` (Employee) cho ghi chú cuộc gọi; `notified` đồng thời → 200 (PC-MSG-0058). Admin FE PA-09 = PR #15 (A-PAFE), chờ phần API vào `mvp2`.
-- PA-09 phần 7 (`d0c9356`): thẻ nhắc "Giải trước của bạn thế nào?" ở trang tạo giải — `GET api/v1/feedback/reminder`, `POST .../{id}/skip`; bỏ qua 2 lần thì thôi (`Feedback:ReviewSkipLimit`, tạm ở appsettings, sẽ chuyển sang khóa PA-03); không bao giờ chặn tạo giải; migration `AddFeedbackReminderSkips`. Còn PA-09: tổng kết giải, điểm sức khỏe cạnh góp ý.
+- PA-09 phần 7 (`d0c9356`): thẻ nhắc "Giải trước của bạn thế nào?" ở trang tạo giải — `GET api/v1/feedback/reminder`, `POST .../{id}/skip`; bỏ qua 2 lần thì thôi (`Feedback:ReviewSkipLimit`, tạm ở appsettings, sẽ chuyển sang khóa PA-03); không bao giờ chặn tạo giải; migration `AddFeedbackReminderSkips`. 
+- PA-09 phần 8 (`d912023`): `GET api/v1/tournaments/{id}/recap` (số trận đã đấu, đội, VĐV, vô địch; `views` null tới khi PA-08 đếm truy cập) hiện đầu thẻ khảo sát. PA-09 còn: lượt xem + điểm sức khỏe cạnh góp ý — phụ thuộc PA-08 (D5).
 - PAFE-0061: `2e99dee` thêm `v1/feedback/surveys` (Admin, list/lọc/chi tiết/PATCH trạng thái) và báo cáo đếm mỗi mục 1 lần/bài (PC-MSG-0061).
 - PA-09 phần 6 (`b053b8d`): FE khách — thẻ khảo sát v2 trên trang giải khi giải Hoàn thành, mỗi giải 1 lần (đã trả lời thì ẩn), "Bỏ qua" chỉ ẩn trong phiên, không chặn thao tác. Còn: tổng kết giải, thẻ nhắc khi tạo giải mới (ReviewSkipLimit), điểm sức khỏe cạnh góp ý.
 - PA-09 phần 5 (`d082bc4`): `GET v1/feedback/summary` — điểm TB theo tháng, top 5 phần bất tiện, lỗi đang mở (PC-MSG-0060).
