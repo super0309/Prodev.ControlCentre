@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-10T22:35:00+07:00
+- Cập nhật: 2026-12-10T23:15:00+07:00
+- **M1 12/12, được tính mốc** (PF-MSG-0049, báo cáo `20261210-231352-M1.md`): PickleCup `mvp2` `c7c54b3` + Billing `main` `b658d20`. PR #18 (PF-10) đã merge `ed7d829` (adapter khách thật + `Invoke-Adapter -Probe`). Tiếp: M2.
 - **Bàn giao (PF-MSG-0047):** từ 22:30 phiên A-PF cũ chỉ báo tiến độ; phiên đang chạy A-PC nhận A-PF. Mở: PR #18 (PF-10), chạy lại M1 sau INT-0009 (M1 hiện 7/12, PF-MSG-0046), rồi M2.
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
