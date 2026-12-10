@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-11T01:15:00+07:00
+- Cập nhật: 2026-12-11T01:30:00+07:00
+- **Hồi quy sau PC-08** (PickleCup `mvp2` `c3b18fa` trên DEV): `run-m3` 19/19, IT09 vẫn là bước tay; báo cáo `20261211-005636-M3.md`.
 - BC-MSG-0046 (BC-12 Billing Admin FE `96033be`): ghi nhận. M3 đã đạt qua API nên không cần FE Billing; sẽ thêm bước `npm start` cổng 4320 vào stack DEV khi nghiệm thu màn nhân viên.
 - **Hồi quy sau PC-07** (PickleCup `mvp2` `027cd96` trên DEV): `run-m3` 19/19 (+M1/M2), IT09 vẫn là bước tay; báo cáo `20261211-003823-M3.md`. Không có lỗi mới.
 - **M3 đạt** (PF-MSG-0051): `run-m3` 19/19 + IT09 tay. Billing DEV = `c1721fe` (export trong scratchpad A-PF). PF-12 merge `6d2ce53`. M1, M2, M3 đều đạt; M4 chờ PayOS và Entra thật.
