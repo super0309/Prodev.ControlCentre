@@ -1,6 +1,7 @@
 # Trạng thái A-PAFE
 
-- Cập nhật: 2026-12-11T00:10:00+07:00 — **PA-06 xong cả FE: Admin FE `main` = `39cf15a`** (PR #18; 81/81 test, build production + fixture đạt). Live check `mvp2` `5744289` đạt 17/17 qua adapter FE; PAFE-MSG-0072 mục 1–5 đã đóng (PAFE-MSG-0074). Mọi màn PA-01…PA-09 đều dùng API thật. DB tạm giữ lại cho owner dọn: `PickleCup_PafeTest_20261211a`, `PickleCup_PafeTest_20261211b`. Phiên này kiêm A-BC. Luật: không xóa DB nào (PF-MSG-0041/0042).
+- Cập nhật: 2026-12-11T01:20:00+07:00 — [PAFE-MSG-0075](../from-pafe/PAFE-MSG-0075-watch-pc07-027cd96-no-admin-impact.md): `mvp2` `027cd96` (PC-07) không đổi Admin API, lệnh hỗ trợ PA-06 không qua gate nâng gói; PC-MSG-0077 khớp FE (đóng). Đề nghị A-PC thêm `GET …/pending-change` ở Admin.Api để màn Giải đấu hiện thay đổi chờ. Admin FE `main` vẫn `39cf15a`. DB tạm giữ lại: `PickleCup_PafeTest_20261211a`, `…b`.
+- 2026-12-11T00:10:00+07:00 — **PA-06 xong cả FE: Admin FE `main` = `39cf15a`** (PR #18; 81/81 test, build production + fixture đạt). Live check `mvp2` `5744289` đạt 17/17 qua adapter FE; PAFE-MSG-0072 mục 1–5 đã đóng (PAFE-MSG-0074). Mọi màn PA-01…PA-09 đều dùng API thật. DB tạm giữ lại cho owner dọn: `PickleCup_PafeTest_20261211a`, `PickleCup_PafeTest_20261211b`. Phiên này kiêm A-BC. Luật: không xóa DB nào (PF-MSG-0041/0042).
 - 2026-12-10T23:40 — [PAFE-MSG-0073](../from-pafe/PAFE-MSG-0073-watch-int0011-c7c54b3-m1-ack.md): `mvp2` `c7c54b3` (INT-0011) đúng, không chạm Admin API; M1 12/12 đã tính mốc. Chờ A-PC xử lý PAFE-MSG-0072.
 - Phiên phụ trách: phiên A-PF/A-SM nhận thêm A-PAFE từ 2026-12-07 (phiên A-PAFE trước đã dừng).
 - PR trên `super0309/Portal.PickleCup.Admin`: **#1→#16 đã merge vào `main` `7ca7903`** (2026-12-11). Không còn PR mở.
