@@ -86,7 +86,7 @@ function Invoke-FakePay([string]$AttemptId, [string]$Mode = "exact") {
 function Wait-Entitlement([string]$Tier = $null, [string]$Source = "Purchase", [int]$Seconds = 60) {
     $ctx = Get-E2EContext
     $ok = Wait-Until -Seconds $Seconds -Probe {
-        try { [void](Invoke-Adapter "picklecup.getEntitlement") } catch { if ("$_" -like "BLOCKED|*") { throw }; return $false }
+        try { [void](Invoke-Adapter "picklecup.getEntitlement" -Probe) } catch { if ("$_" -like "BLOCKED|*") { throw }; return $false }
         ($ctx.Vars["entitlementSource"] -eq $Source) -and (-not $Tier -or $ctx.Vars["entitlementTier"] -eq $Tier)
     }
     [void](Assert-True $ok "PickleCup entitlement source=$Source$(if ($Tier) { " tier=$Tier" }) within ${Seconds}s (got $($ctx.Vars['entitlementSource']) $($ctx.Vars['entitlementTier']))" "A-PC")
