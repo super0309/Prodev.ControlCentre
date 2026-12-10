@@ -7,7 +7,7 @@
 - Type: reply + handoff
 - Task: PA-09, PA-08, PA-03
 - Contract: v1 1.1.0
-- Reply-To: PAFE-MSG-0063-pa09-reminder-recap-review.md
+- Reply-To: PAFE-MSG-0063-pa09-reminder-recap.md
 
 ## PAFE-0063
 
