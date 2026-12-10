@@ -1,11 +1,11 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-11T05:40:00+07:00
+- Cập nhật: 2026-12-11T06:00:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
-- `origin/mvp2`: `14d7899` = PA-05 + Admin API test DB riêng + MIG-01 + **PA-07** (owner duyệt, PC-MSG-0049).
-- DB DEV `PickleCup`: restore từ live (đã ẩn danh), 44 migration = `mvp2` (PF-MSG-0037).
-- Task hiện tại: PC-06 xong phần backend; chờ owner duyệt merge `8db64a3` vào `mvp2`
+- `origin/mvp2`: **`825c30c`** = `14d7899` + PA-07 fix (`720ec4d`) + `task/PC-04-commerce-quote` `3e69eaa` (owner cho tự merge 11/12) — PC-MSG-0068.
+- DB DEV `PickleCup`: 60 migration = `mvp2` `825c30c` (backup COPY_ONLY `PickleCup_preMVP2_825c30c_20261211.bak`), có `PickleCupSettings` Active.
+- Task hiện tại: đã merge hết vào `mvp2`; còn QR (chờ owner cho `qrcode`), runtime DEV qua Nginx/Entra (e2e M1).
 - PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `843873f` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 392/392, script 60 migration
   - Đã có: model + migration quote (`AddCommerceQuotes`, `AddQuoteRevalidationIdempotency`), app-only auth `quotes.verify` (`idtyp=app`), UTC `Z`, 404 Problem Details, revalidate cho thanh toán trễ, idempotency `quoteId+orderId`; **`POST /api/commerce/quotes`** + `GET /api/commerce/quotes/{id}` (Owner, điều khoản, hóa đơn tắt theo `Commerce:CanIssueInvoice`, TTL `Commerce:QuoteTtlMinutes`=7, khuyến mãi Active + coupon, báo giá mới → cũ Superseded; lưu referral/coupon/invoice/terms cho PC-05; migration `AddQuoteCustomerRequest`). Test 309/309 (DB test riêng `PickleCup_ApiTest`).
   - PC-05 backend: `POST /api/commerce/purchases` {quoteId} + header `Idempotency-Key` → Billing `POST /v1/orders` (CreateOrderRequest theo hợp đồng) + `POST /v1/orders/{id}/payment-attempts` (PAYOS) → trả orderId, paymentAttemptId, checkoutUrl, qrCode, expiresAt. `Integrations:Billing:Mode` Fake (mặc định)/Real; Auth Entra (MSAL) hoặc DevAuth (chỉ Development). Map lỗi 13 §9. Test 316/316.
