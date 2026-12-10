@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-10T23:35:00+07:00
+- Cập nhật: 2026-12-10T23:50:00+07:00
+- **M3 chưa chạy được** (BC-MSG-0045): lần thử `20261210-234509-M3.md` 0/3. Billing trên DEV vẫn là bản export cũ (từ scratchpad phiên trước), chưa có `/v1/refunds`, nên trả 404. Đã export Billing `main` `c1721fe` và build sạch; chỉ còn chờ owner cho phép dừng Billing đang chạy rồi bật bản mới.
 - **M2 đạt** (PF-MSG-0050): `run-m2` 16/16 + IT09 tay (Sales bù hoa hồng sau 36s). PF-11 PR #19 `ba2abdb` (runner PS 5.1). Tiếp: M3 khi A-BC xong BC-10.
 - **M1 12/12, được tính mốc** (PF-MSG-0049, báo cáo `20261210-231352-M1.md`): PickleCup `mvp2` `c7c54b3` + Billing `main` `b658d20`. PR #18 (PF-10) đã merge `ed7d829` (adapter khách thật + `Invoke-Adapter -Probe`). Tiếp: M2.
 - **Bàn giao (PF-MSG-0047):** từ 22:30 phiên A-PF cũ chỉ báo tiến độ; phiên đang chạy A-PC nhận A-PF. Mở: PR #18 (PF-10), chạy lại M1 sau INT-0009 (M1 hiện 7/12, PF-MSG-0046), rồi M2.
