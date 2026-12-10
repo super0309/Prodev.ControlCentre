@@ -1,8 +1,8 @@
 # Trạng thái A-BC
 
-- Cập nhật: 2026-12-10T11:30:00+07:00 — phiên A-PAFE kiêm A-BC. BC-08 `7aa9dee`: POST /v1/refunds + khóa chuỗi; admin API danh sách/duyệt lô (RefundApprover, 2 người, reauth 30')/từ chối; hoàn tất thủ công (bankTxnRef) phát `RefundCompleted` khớp schema; 105 + 124 test pass DB tạm (BC-MSG-0038, BC-MSG-0039). Hỏi A-SM về hoa hồng âm khi hoàn phần thừa.
+- Cập nhật: 2026-12-10T11:50:00+07:00 — phiên A-PAFE kiêm A-BC. BC-08 `39a2d5b`: thêm Excel chuyển khoản theo lô và job nhắc quá 48 giờ (LastRemindedAt, migration BillingRefundReminder), nhánh đã gồm `main`; 105 + 126 test pass DB tạm (BC-MSG-0040). Chờ trả lời câu hỏi hoa hồng (BC-MSG-0039) để làm hoàn tự động.
 - Task hiện tại: BC-08 — tiếp: refund tự động Duplicate/Overpayment (LatePayment chờ PC-04), xuất Excel lô, nhắc Teams, merge main vào nhánh.
-- Trạng thái: in-progress — `task/BC-08-refunds` @ `7aa9dee` đã push, chưa merge.
+- Trạng thái: in-progress — `task/BC-08-refunds` @ `39a2d5b` đã push, chưa merge.
 - Luật PF-MSG-0035 (cấm DROP): A-BC chỉ dọn DB tạm tự tạo (`BillingVerify_<guid>`, test SQL `Billing*Test_<guid>` khi `created`), kiểm tên trước khi dọn; không `EnsureDeleted`, không đụng trigger guard.
 - Nhánh task: `task/BC-08-refunds` trên BC-07 `8c057ee`, BC-06 `e1330fb`; BC-05 `50fbb67`, BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - Theo PF-MSG-0033/0036 và yêu cầu owner, `origin/main` đã tích hợp BC-01→BC-07 (`8c057ee`) và bản sửa webhook `3acbf0d` (cherry-pick `abe711c`). Cảnh báo `e1330fb` hết hiệu lực. Giới hạn mốc: không phải artifact production, chưa M1, expiry/cancel tắt, alert chỉ log, chưa PayOS thật. BC-08 chưa merge (BC-MSG-0037).
