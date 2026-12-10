@@ -3,7 +3,7 @@
 function Get-CommissionLines([string]$OrderId, [int]$Seconds = 60, [int]$AtLeast = 1) {
     $ctx = Get-E2EContext
     [void](Wait-Until -Seconds $Seconds -Probe {
-        try { [void](Invoke-Adapter "sales.commissionsByOrder" @{ orderId = $OrderId }) } catch { if ("$_" -like "BLOCKED|*") { throw }; return $false }
+        try { [void](Invoke-Adapter "sales.commissionsByOrder" @{ orderId = $OrderId } -Probe) } catch { if ("$_" -like "BLOCKED|*") { throw }; return $false }
         @($ctx.Vars["commissionLines"]).Count -ge $AtLeast
     })
     return @($ctx.Vars["commissionLines"])

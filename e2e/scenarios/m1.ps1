@@ -179,7 +179,7 @@
             [void](Assert-True ($o.Json.status -eq "PendingPayment") "under: order stays PendingPayment (got $($o.Json.status))" $s.Owner $o)
             [void](Assert-True (@(Get-OrderEvents $p.OrderId "OrderPaid").Count -eq 0) "under: no OrderPaid in feed" $s.Owner)
             $ent = $null
-            try { [void](Invoke-Adapter "picklecup.getEntitlement"); $ent = $ctx.Vars["entitlementSource"] } catch { if ("$_" -like "BLOCKED|*") { throw } }
+            try { [void](Invoke-Adapter "picklecup.getEntitlement" -Probe); $ent = $ctx.Vars["entitlementSource"] } catch { if ("$_" -like "BLOCKED|*") { throw } }
             [void](Assert-True ($ent -ne "Purchase") "under: no Purchase entitlement (got $ent)" "A-PC")
 
             $p2 = Start-Purchase

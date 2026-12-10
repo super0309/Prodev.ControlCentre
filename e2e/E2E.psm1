@@ -176,7 +176,9 @@ function Get-JsonPath($obj, [string]$path) {
 
 function Invoke-Adapter {
     <# Calls an adapter from adapters.json. Not filled in yet -> E2EBlocked naming its owner. Returns @{ Response; Values }. #>
-    param([Parameter(Mandatory = $true)][string]$Name, [hashtable]$Vars = @{})
+    # -Probe: used inside Wait-Until polls. A missing extract value then clears the variable and throws
+    # without recording a failed step (the value may simply not exist yet); HTTP errors still count.
+    param([Parameter(Mandatory = $true)][string]$Name, [hashtable]$Vars = @{}, [switch]$Probe)
     $ctx = Get-E2EContext
     $a = $ctx.Adapters.PSObject.Properties[$Name]
     if (-not $a) { throw "Adapter '$Name' is not declared in adapters.json" }
@@ -188,16 +190,16 @@ function Invoke-Adapter {
         foreach ($st in @($a.steps)) {
             $i++
             if (-not $st.PSObject.Properties["owner"]) { $st | Add-Member -NotePropertyName owner -NotePropertyValue $a.owner }
-            $last = Invoke-AdapterCall "$Name#$i" $st $Vars
+            $last = Invoke-AdapterCall "$Name#$i" $st $Vars -Probe:$Probe
             foreach ($k in $last.Values.Keys) { $values[$k] = $last.Values[$k] }
         }
         return [pscustomobject]@{ Response = $last.Response; Values = $values }
     }
     if (-not $a.path) { Stop-Blocked $a.owner "adapter '$Name' not published yet ($($a.task))" }
-    return Invoke-AdapterCall $Name $a $Vars
+    return Invoke-AdapterCall $Name $a $Vars -Probe:$Probe
 }
 
-function Invoke-AdapterCall([string]$Name, $a, [hashtable]$Vars) {
+function Invoke-AdapterCall([string]$Name, $a, [hashtable]$Vars, [switch]$Probe) {
     $ctx = Get-E2EContext
     $all = @{}; foreach ($k in $ctx.Vars.Keys) { $all[$k] = $ctx.Vars[$k] }; foreach ($k in $Vars.Keys) { $all[$k] = $Vars[$k] }
     $auth = $null; $session = $false; $headers = @{}
@@ -229,6 +231,7 @@ function Invoke-AdapterCall([string]$Name, $a, [hashtable]$Vars) {
     if ($a.PSObject.Properties["extract"]) {
         foreach ($p in $a.extract.PSObject.Properties) {
             $v = Get-JsonPath $r.Json $p.Value
+            if ($null -eq $v -and $Probe) { $ctx.Vars[$p.Name] = $null; throw "adapter $Name extract pending: $($p.Value)" }
             if ($null -eq $v) { Add-Step -Ok $false -Text "adapter ${Name}: response has no $($p.Value)" -Owner $a.owner -Response $r; throw "adapter $Name extract failed" }
             $values[$p.Name] = $v; $ctx.Vars[$p.Name] = $v
         }
