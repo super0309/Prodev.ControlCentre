@@ -324,13 +324,40 @@
   },
   "billing.approveRefund": {
     "owner": "A-BC",
-    "task": "BC-08: second person approves a SystemError refund (staff API)",
+    "task": "BC-08: second person approves a SystemError refund (staff API, main c1721fe)",
     "method": "POST",
-    "path": null,
-    "auth": "staff:billing-refund-approver",
+    "path": "/api/billing-admin/v1/refunds/{{refundId}}/approve",
+    "auth": "staff:billing-refund-approver@fresh"
+  },
+  "billing.listRefunds": {
+    "owner": "A-BC",
+    "task": "BC-08: staff list of refunds (rootOrderId, reason, status, mode)",
+    "method": "GET",
+    "path": "/api/billing-admin/v1/refunds?limit=200",
+    "auth": "staff:billing-accountant"
+  },
+  "billing.completeRefund": {
+    "owner": "A-BC",
+    "task": "BC-08: RefundMode=Manual - accountant records the bank transfer -> RefundCompleted",
+    "method": "POST",
+    "path": "/api/billing-admin/v1/refunds/{{refundId}}/complete",
+    "auth": "staff:billing-accountant",
     "body": {
-      "reason": "E2E duyet hai nguoi SO GIA - DEV"
+      "bankTxnRef": "E2E-{{runId}}-SO-GIA-DEV",
+      "evidenceUrl": null
     }
+  },
+  "sales.orderDetail": {
+    "owner": "A-SM",
+    "task": "SM-09: order as seen by Sales, incl. attribution rule (NewCode/InheritedCode/ReturningCustomer/Unassigned/ManualFix)",
+    "method": "GET",
+    "path": "/api/sales/v1/orders/{{orderId}}",
+    "auth": "staff:sales-admin",
+    "expectStatus": [
+      200,
+      404
+    ],
+    "_shape": "404 until Sales has read the order from the Billing feed; order.rule null until OrderPaid"
   },
   "sales.commissionsByOrder": {
     "owner": "A-SM",

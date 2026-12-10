@@ -92,6 +92,29 @@ function Wait-Entitlement([string]$Tier = $null, [string]$Source = "Purchase", [
     [void](Assert-True $ok "PickleCup entitlement source=$Source$(if ($Tier) { " tier=$Tier" }) within ${Seconds}s (got $($ctx.Vars['entitlementSource']) $($ctx.Vars['entitlementTier']))" "A-PC")
 }
 
+function Complete-ManualRefund {
+    <# RefundMode=Manual (DEV BillingSettings): Billing keeps the refund Approved until an accountant records the bank
+       transfer. Finds the refund of the order by reason, approves it if still Requested (second person), then completes it. #>
+    param([string]$OrderId, [string]$Reason, [int]$Seconds = 60, [string]$Owner = "A-BC")
+    $ctx = Get-E2EContext
+    $script:refund = $null
+    $found = Wait-Until -Seconds $Seconds -Probe {
+        $r = Invoke-Adapter "billing.listRefunds"
+        $script:refund = @($r.Response.Json | Where-Object { $_.rootOrderId -eq $OrderId -and $_.reason -eq $Reason })[0]
+        $null -ne $script:refund
+    }
+    if (-not (Assert-True $found "Billing created a $Reason refund for order $OrderId" $Owner)) { return $null }
+    $refund = $script:refund
+    Add-Step -Ok $true -Info -Text "refund $($refund.refundCode) $($refund.refundId) status $($refund.status) mode $($refund.mode)"
+    if ($refund.status -eq "Requested") {
+        [void](Invoke-Adapter "billing.approveRefund" @{ refundId = $refund.refundId })
+    }
+    if ($refund.mode -eq "Manual") {
+        [void](Invoke-Adapter "billing.completeRefund" @{ refundId = $refund.refundId })
+    }
+    return $refund
+}
+
 function Send-SignedEvent {
     <# Posts an event body to a receiver with a chosen signature header. Only used with INVALID signatures:
        e2e never injects accepted events (they would be real inbox rows). #>
