@@ -1,8 +1,8 @@
 # Trạng thái A-PAFE
 
-- Cập nhật: 2026-12-10T21:10:00+07:00
+- Cập nhật: 2026-12-10T10:30:00+07:00 — PA-07 `02825e2` live 19/20 (5 mục PAFE-0042 đạt); lỗi chặn mới: chuyển gói đổi ManualGrant→Purchase và mất OrderId (PAFE-MSG-0046). Phiên này từ 2026-12-10 kiêm A-BC theo owner.
 - Phiên phụ trách: phiên A-PF/A-SM nhận thêm A-PAFE từ 2026-12-07 (phiên A-PAFE trước đã dừng).
-- PR trên `super0309/Portal.PickleCup.Admin`: **#1→#10 đã merge vào `main` `2092495` (2026-12-10)**. Còn mở: #11 PA-05 nối API thật (base `main`) · #12 PA-06 SuperAdmin cấp/thu hồi SupportGrant · #13 PA-07 mở lại 7 ngày · #14 PA-07 nối API thật — chờ PA-05/PA-07 vào `mvp2`.
+- PR trên `super0309/Portal.PickleCup.Admin`: **#1→#11 đã merge vào `main` `9e5da5c`** (#11 PA-05 nối API, 2026-12-10). Còn mở: #12 PA-06 SuperAdmin cấp/thu hồi SupportGrant · #13 PA-07 mở lại 7 ngày · #14 PA-07 nối API thật (`f2042be`) — chờ PA-07 vào `mvp2` sau khi sửa lỗi PAFE-MSG-0046.
 - Dữ liệu: dùng API thật cho `/me` (PA-01), PA-04 (#10), PA-05 (#11), PA-07 (#14, grant/revoke/reopen đạt live với `2365b0a`). PA-06, PA-08, PA-09 vẫn fixture, chờ A-PC làm API theo PAFE-MSG-0031.
 - Kiểm tra ở đầu chồng (#14): `npm test` 54/54, `tsc`, build production + fixture, browser test (chính + từng màn) pass.
 - Lỗi PA-03: lọt four-eyes. **PA-03 + c93e590 đã vào `mvp2`** (thấy lúc 2026-12-08 ~02:30) dù chưa sửa hết, cần A-PC sửa tiếp trên `mvp2`. Nhánh `task/PA-03-four-eyes` (c93e590) mới vá `ScheduleAsync` nhưng `Editors` không lưu DB và `ActivateAsync` vẫn chỉ so người tạo: [PAFE-MSG-0009](../from-pafe/PAFE-MSG-0009-pa03-four-eyes-recheck.md), gốc [PAFE-MSG-0008](../from-pafe/PAFE-MSG-0008-pa03-review-for-pa04.md). FE đã đổi mã lỗi sang `CONFIG_*` (Admin `4c30aaa`).
