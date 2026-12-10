@@ -1,8 +1,8 @@
 # Trạng thái A-BC
 
-- Cập nhật: 2026-12-11T11:30:00+07:00 — phiên A-PAFE kiêm A-BC. **DEV `Integrations:PickleCup:Mode=Real` cho Api + Worker, `main` = `b658d20`** (PR #3; BC-MSG-0044, theo PF-MSG-0047). BC-08 đã merge (`2a629c0`). DB test giữ lại: `BillingCentre_ApiTest`, `…_FirstRun`, `…_FirstRun2`, `BillingVerify_20261211`.
-- Task hiện tại: BC-10 đối soát → BC-09 chi hộ (bản giả, key ring DataProtection dùng chung) → cảnh báo Teams `IOpsAlert` → M3.
-- Trạng thái: BC-08 done (`main` `2a629c0`); BC-10 bắt đầu.
+- Cập nhật: 2026-12-11T01:30:00+07:00 — phiên A-PAFE kiêm A-BC. **BC-10 đối soát xong, `main` = `c1721fe`** (PR #4; BC-MSG-0045): bắt webhook mất qua PayOS (đúng một lần), nhập sao kê CSV (IT22), hàng chờ + ghi cách xử lý, báo cáo cuối ngày, key ring DataProtection dùng chung Api/Worker. DB DEV `BillingCentre` 13→14 migration (sao lưu `BillingCentre_preBC10_b658d20_20261211.bak`). Test 132 + 138 đạt. DB test giữ lại: `BillingCentre_ApiTest`, `…_FirstRun`, `…_FirstRun2`, `BillingVerify_20261211`.
+- Task hiện tại: BC-12 Billing Admin FE → BC-11 hóa đơn thủ công → BC-09 chi hộ (PF-MSG-0048); song song cảnh báo Teams `IOpsAlert`. M3 (A-PF) chạy được từ `c1721fe`.
+- Trạng thái: BC-08, BC-10 done (`main` `c1721fe`); BC-12 bắt đầu.
 - Luật PF-MSG-0035/0039 (cấm DROP): A-BC **không xóa DB nào**, kể cả DB test/tạm tự tạo; DB test giữ lại và ghi tên ở đây để owner dọn. Không `EnsureDeleted`, không đụng trigger guard.
 - Nhánh task: `task/BC-08-refunds` trên BC-07 `8c057ee`, BC-06 `e1330fb`; BC-05 `50fbb67`, BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - Theo PF-MSG-0033/0036 và yêu cầu owner, `origin/main` đã tích hợp BC-01→BC-07 (`8c057ee`) và bản sửa webhook `3acbf0d` (cherry-pick `abe711c`). Cảnh báo `e1330fb` hết hiệu lực. Giới hạn mốc: không phải artifact production, chưa M1, expiry/cancel tắt, alert chỉ log, chưa PayOS thật. BC-08 chưa merge (BC-MSG-0037).
