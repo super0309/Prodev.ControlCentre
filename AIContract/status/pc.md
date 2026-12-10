@@ -1,11 +1,11 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-10T23:15:00+07:00
+- Cập nhật: 2026-12-10T23:35:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
-- `origin/mvp2`: **`c7c54b3`** = INT-0011 (quotedAt/expiresAt gửi Billing giữ mili giây, PF-MSG-0049) trên nền `c54aafd` = PA-07 fix + PC-04..06 + PA-03/08/09 (PC-MSG-0068) + e2e DEV adapters (PC-MSG-0069) + PA-06 bước 1/2a (PC-MSG-0070/0071) + QR trang mua + SĐT che `09xxx` (owner 11/12, PC-MSG-0072) + INT-0009/0010 (`c54aafd`, PC-MSG-0073).
+- `origin/mvp2`: **`0f3c1c1`** = PAFE-MSG-0072 mục 1–4 (PC-MSG-0074) + INT-0011 (quotedAt/expiresAt gửi Billing giữ mili giây, PF-MSG-0049) trên nền `c54aafd` = PA-07 fix + PC-04..06 + PA-03/08/09 (PC-MSG-0068) + e2e DEV adapters (PC-MSG-0069) + PA-06 bước 1/2a (PC-MSG-0070/0071) + QR trang mua + SĐT che `09xxx` (owner 11/12, PC-MSG-0072) + INT-0009/0010 (`c54aafd`, PC-MSG-0073).
 - DB DEV `PickleCup`: 61 migration = `mvp2` `f9f2c1b` (backup `PickleCup_prePA06_f9f2c1b_20261211.bak`).
-- Task hiện tại: các điểm PAFE-MSG-0072 (409 khi trận đổi version, `actor` có tên, `kind`/`target` trong audit, `UseUrls` cố định 5110, trận loại trực tiếp), rồi PA-06 bước 2b (trọng tài, hủy/xóa, xóa kết quả, quản lý) + nút cấp quyền hỗ trợ ở FE khách.
+- Task hiện tại: PA-06 bước 2b (setReferee, cancel/delete, clearResults + preview, quản lý, setResult trận loại trực tiếp — PAFE-MSG-0072 mục 5) (trọng tài, hủy/xóa, xóa kết quả, quản lý) + nút cấp quyền hỗ trợ ở FE khách.
 - PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `843873f` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 392/392, script 60 migration
   - Đã có: model + migration quote (`AddCommerceQuotes`, `AddQuoteRevalidationIdempotency`), app-only auth `quotes.verify` (`idtyp=app`), UTC `Z`, 404 Problem Details, revalidate cho thanh toán trễ, idempotency `quoteId+orderId`; **`POST /api/commerce/quotes`** + `GET /api/commerce/quotes/{id}` (Owner, điều khoản, hóa đơn tắt theo `Commerce:CanIssueInvoice`, TTL `Commerce:QuoteTtlMinutes`=7, khuyến mãi Active + coupon, báo giá mới → cũ Superseded; lưu referral/coupon/invoice/terms cho PC-05; migration `AddQuoteCustomerRequest`). Test 309/309 (DB test riêng `PickleCup_ApiTest`).
   - PC-05 backend: `POST /api/commerce/purchases` {quoteId} + header `Idempotency-Key` → Billing `POST /v1/orders` (CreateOrderRequest theo hợp đồng) + `POST /v1/orders/{id}/payment-attempts` (PAYOS) → trả orderId, paymentAttemptId, checkoutUrl, qrCode, expiresAt. `Integrations:Billing:Mode` Fake (mặc định)/Real; Auth Entra (MSAL) hoặc DevAuth (chỉ Development). Map lỗi 13 §9. Test 316/316.

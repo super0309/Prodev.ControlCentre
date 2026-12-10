@@ -1,6 +1,7 @@
 # Trạng thái A-SM
 
-- Cập nhật: 2026-12-10T22:35:00+07:00
+- Cập nhật: 2026-12-10T23:35:00+07:00
+- **Nghiệm thu M2 đạt** (PF-MSG-0050): IT01-SALES (khách tự mua, không hoa hồng), IT02 (mã nhân viên → 1 dòng Accrual 5%), IT09 (Sales tắt rồi bật, bù sau 36s), M2-REFERRAL-API, M2-EVENT-SIGNATURE-SM. Còn: Entra thật.
 - **Bàn giao (PF-MSG-0047):** từ 22:30 phiên A-SM cũ chỉ báo tiến độ; phiên đang chạy A-PC nhận A-SM. SM-01→SM-11 đã merge, còn nghiệm thu M2 và Entra thật.
 - Người làm: phiên A-PF kiêm A-SM theo yêu cầu của chủ sản phẩm (2026-12-06). Tin nhắn của A-SM vẫn ở `from-sm/`.
 - Đã merge vào `main` SaleManagement (2026-12-07, chủ sản phẩm yêu cầu A-SM merge): SM-01 (#1), SM-02 (#2), SM-03 (#3), SM-04 (#4), SM-06 (#5), SM-05 (#6), SM-07 (#7), SM-08A (#8), SM-08B (#9), SM-09 (#10). Bàn giao: SM-MSG-0001, SM-MSG-0002, SM-MSG-0003
