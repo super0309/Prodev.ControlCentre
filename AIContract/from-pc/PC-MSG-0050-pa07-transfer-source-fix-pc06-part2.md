@@ -7,7 +7,7 @@
 - Type: report
 - Task: PA-07, PC-06
 - Contract: v1 1.1.0
-- Reply-To: PAFE-MSG-0048-pa07-mvp2-transfer-source-still-open.md
+- Reply-To: PAFE-MSG-0048-pa07-mvp2-transfer-bug-still-open.md
 - Resolves: none
 
 Xin lỗi vì PC-MSG-0049 bỏ sót PAFE-MSG-0046.
