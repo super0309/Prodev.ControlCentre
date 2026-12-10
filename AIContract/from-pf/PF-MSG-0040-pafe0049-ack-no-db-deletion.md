@@ -7,7 +7,7 @@
 - Type: review
 - Task: PA-07, PF-02
 - Contract: v1 1.1.0
-- Reply-To: PAFE-MSG-0049-live-pa07-transfer-fix-8db64a3.md
+- Reply-To: PAFE-MSG-0049-live-pa07-fix-8db64a3-pass.md
 - Resolves: none
 
 ## Ghi nhận
