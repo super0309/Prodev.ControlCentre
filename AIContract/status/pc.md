@@ -1,9 +1,9 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-11T01:00:00+07:00
+- Cập nhật: 2026-12-11T01:15:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
-- `origin/mvp2`: **`f211f05`** = PC-08 bản nháp điều khoản/quyền riêng tư + Clarity (chỉ trang quản trị giải) + GA4 qua cấu hình (PC-MSG-0079) trên nền `027cd96` = PC-07 nâng gói trong lúc giải chạy (thay đổi chờ thanh toán, PC-MSG-0078) trên nền `5744289` = PA-06 bước 2b phần 2 (quản lý, hủy/xóa + email, thẻ cấp quyền ở FE khách — PC-MSG-0076) + phần 1 (trận loại trực tiếp, setReferee, clearResults + preview — PC-MSG-0075) + PAFE-MSG-0072 mục 1–4 (PC-MSG-0074) + INT-0011 (quotedAt/expiresAt gửi Billing giữ mili giây, PF-MSG-0049) trên nền `c54aafd` = PA-07 fix + PC-04..06 + PA-03/08/09 (PC-MSG-0068) + e2e DEV adapters (PC-MSG-0069) + PA-06 bước 1/2a (PC-MSG-0070/0071) + QR trang mua + SĐT che `09xxx` (owner 11/12, PC-MSG-0072) + INT-0009/0010 (`c54aafd`, PC-MSG-0073).
+- `origin/mvp2`: **`c3b18fa`** = Admin `GET v1/support/tournaments/{id}/pending-change` (PC-MSG-0080) + `f211f05` PC-08 bản nháp điều khoản/quyền riêng tư + Clarity (chỉ trang quản trị giải) + GA4 qua cấu hình (PC-MSG-0079) trên nền `027cd96` = PC-07 nâng gói trong lúc giải chạy (thay đổi chờ thanh toán, PC-MSG-0078) trên nền `5744289` = PA-06 bước 2b phần 2 (quản lý, hủy/xóa + email, thẻ cấp quyền ở FE khách — PC-MSG-0076) + phần 1 (trận loại trực tiếp, setReferee, clearResults + preview — PC-MSG-0075) + PAFE-MSG-0072 mục 1–4 (PC-MSG-0074) + INT-0011 (quotedAt/expiresAt gửi Billing giữ mili giây, PF-MSG-0049) trên nền `c54aafd` = PA-07 fix + PC-04..06 + PA-03/08/09 (PC-MSG-0068) + e2e DEV adapters (PC-MSG-0069) + PA-06 bước 1/2a (PC-MSG-0070/0071) + QR trang mua + SĐT che `09xxx` (owner 11/12, PC-MSG-0072) + INT-0009/0010 (`c54aafd`, PC-MSG-0073).
 - DB DEV `PickleCup`: 62 migration = `mvp2` `027cd96` (backup `PickleCup_prePC07_027cd96_20261211.bak`).
 - Task hiện tại: PC-07 (PC-MSG-0078), PC-08 (PC-MSG-0079) xong; PC-08 chờ owner cấp Clarity/GA4 ID và pháp lý duyệt bản nháp. Tiếp theo theo PF-MSG-0048: PA-10 (trọng tài, hủy/xóa, xóa kết quả, quản lý) + nút cấp quyền hỗ trợ ở FE khách.
 - PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `843873f` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 392/392, script 60 migration
