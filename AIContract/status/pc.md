@@ -1,16 +1,16 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-11T09:40:00+07:00
+- Cập nhật: 2026-12-11T10:30:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
-- `origin/mvp2`: **`f9f2c1b`** = `825c30c` (PC-MSG-0068) + adapter e2e DEV (`a6529db`, PC-MSG-0069) + **PA-06 bước 1** SupportGrant (PC-MSG-0070) + **bước 2a** sheet + setResult/editAthlete (`170f2e7`, PC-MSG-0071).
+- `origin/mvp2`: **`a5d6d72`** = PA-07 fix + PC-04..06 + PA-03/08/09 (PC-MSG-0068) + e2e DEV adapters (PC-MSG-0069) + PA-06 bước 1/2a (PC-MSG-0070/0071) + QR trang mua + SĐT che `09xxx` (owner 11/12, PC-MSG-0072).
 - DB DEV `PickleCup`: 61 migration = `mvp2` `f9f2c1b` (backup `PickleCup_prePA06_f9f2c1b_20261211.bak`).
-- Task hiện tại: PA-06 bước 2 (sheet thi đấu + lệnh sửa giải qua Admin API), rồi nút cấp quyền hỗ trợ ở FE khách. QR chờ owner cho `qrcode`.
+- Task hiện tại: PA-06 bước 2b (trọng tài, hủy/xóa, xóa kết quả, quản lý) + nút cấp quyền hỗ trợ ở FE khách.
 - PC-04 + PC-05 (backend) + PC-06 phần 1–4: nhánh `task/PC-04-commerce-quote` `843873f` (đã merge `mvp2` `14d7899` + bản sửa `8db64a3`), test 392/392, script 60 migration
   - Đã có: model + migration quote (`AddCommerceQuotes`, `AddQuoteRevalidationIdempotency`), app-only auth `quotes.verify` (`idtyp=app`), UTC `Z`, 404 Problem Details, revalidate cho thanh toán trễ, idempotency `quoteId+orderId`; **`POST /api/commerce/quotes`** + `GET /api/commerce/quotes/{id}` (Owner, điều khoản, hóa đơn tắt theo `Commerce:CanIssueInvoice`, TTL `Commerce:QuoteTtlMinutes`=7, khuyến mãi Active + coupon, báo giá mới → cũ Superseded; lưu referral/coupon/invoice/terms cho PC-05; migration `AddQuoteCustomerRequest`). Test 309/309 (DB test riêng `PickleCup_ApiTest`).
   - PC-05 backend: `POST /api/commerce/purchases` {quoteId} + header `Idempotency-Key` → Billing `POST /v1/orders` (CreateOrderRequest theo hợp đồng) + `POST /v1/orders/{id}/payment-attempts` (PAYOS) → trả orderId, paymentAttemptId, checkoutUrl, qrCode, expiresAt. `Integrations:Billing:Mode` Fake (mặc định)/Real; Auth Entra (MSAL) hoặc DevAuth (chỉ Development). Map lỗi 13 §9. Test 316/316.
   - PC-05 FE (`f55a5e9`): trang `tournaments/:id/purchase` (menu "Gói giải", chỉ chủ giải) — báo giá New/Upgrade, mã giới thiệu từ `?ref=` giữ trong phiên + kiểm Sales khi rời ô, coupon, điều khoản, dòng giảm giá, đồng hồ hết hạn, Thanh toán (Idempotency-Key mới mỗi lần) → nút mở trang PayOS, hỏi đơn 4 giây đến `Paid`+`provisioned`, "Tạo mã mới", lịch sử đơn của giải; Billing lỗi → thông báo an toàn (IT10).
-  - PC-05 còn: vẽ QR ngay trên trang (chưa có thư viện QR; tạm mở `checkoutUrl` của PayOS).
+  - PC-05: QR vẽ ngay trên trang (`qrcode`, owner cho 11/12), giữ nút mở `checkoutUrl` làm dự phòng — PC-MSG-0072.
   - Ô hóa đơn (`517b480`): `GET /api/commerce/config` → `{canIssueInvoice, quoteTtlMinutes}` (cùng khóa cấu hình với báo giá); trang mua hiện ô "cần hóa đơn" khi bật.
   - Chưa: áp migration lên DEV, runtime qua Nginx/Entra.
 - PA-07: đã vào `mvp2` (`14d7899`). Bản sửa PAFE-0046/0048 (chuyển gói giữ Source/OrderId) ở nhánh `task/PA-07-fix-transfer-source` `8db64a3`, **chờ owner duyệt merge `mvp2`** (PC-MSG-0050).
