@@ -204,7 +204,9 @@ function Invoke-AdapterCall([string]$Name, $a, [hashtable]$Vars, [switch]$Probe)
     $all = @{}; foreach ($k in $ctx.Vars.Keys) { $all[$k] = $ctx.Vars[$k] }; foreach ($k in $Vars.Keys) { $all[$k] = $Vars[$k] }
     $auth = $null; $session = $false; $headers = @{}
     if ($a.PSObject.Properties["auth"] -and $a.auth) {
-        if ($a.auth -match '^staff:(.+)$') { $auth = Get-DevAuth -Staff $Matches[1] }
+        # 'staff:<key>@fresh': token with auth_time = now (endpoints that require a recent sign-in, REAUTH).
+        if ($a.auth -match '^staff:([^@]+)@fresh$') { $auth = Get-DevAuth -Staff $Matches[1] -Fresh }
+        elseif ($a.auth -match '^staff:(.+)$') { $auth = Get-DevAuth -Staff $Matches[1] }
         elseif ($a.auth -match '^service:([^@]+)@(.+)$') { $auth = Get-DevAuth -Service $Matches[1] -Audience $Matches[2] }
         elseif ($a.auth -eq 'session') { $session = $true }
         else { $auth = Expand-Template $a.auth $all }

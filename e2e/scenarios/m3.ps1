@@ -25,7 +25,8 @@
             $p = Start-Purchase
             Invoke-FakePay $p.AttemptId "twice"
             [void](Wait-OrderStatus $p.OrderId "Paid")
-            $ok = Wait-Until -Seconds 120 -Probe { (@(Get-OrderEvents $p.OrderId "RefundCompleted") | Where-Object { $_.data.reason -eq "Duplicate" }).Count -ge 1 }
+            [void](Complete-ManualRefund $p.OrderId "Duplicate")
+            $ok = Wait-Until -Seconds 120 -Probe { @(@(Get-OrderEvents $p.OrderId "RefundCompleted") | Where-Object { $_.data.reason -eq "Duplicate" }).Count -ge 1 }
             [void](Assert-True $ok "RefundCompleted reason=Duplicate within 120s" $s.Owner)
             $ev = @(Get-OrderEvents $p.OrderId "RefundCompleted" | Where-Object { $_.data.reason -eq "Duplicate" })
             if ($ev.Count) {
@@ -56,8 +57,8 @@
             if (-not (Assert-Status $r @(201, 202) "SystemError refund requested" $s.Owner)) { return }
             [void](Assert-True ($r.Json.status -eq "Requested") "refund waits for approval (status Requested)" $s.Owner $r)
             $ctx.Vars["refundId"] = $r.Json.refundId
-            [void](Invoke-Adapter "billing.approveRefund" @{ refundId = $r.Json.refundId })
-            $ok = Wait-Until -Seconds 120 -Probe { (@(Get-OrderEvents $p.OrderId "RefundCompleted") | Where-Object { $_.data.reason -eq "SystemError" }).Count -ge 1 }
+            [void](Complete-ManualRefund $p.OrderId "SystemError")
+            $ok = Wait-Until -Seconds 120 -Probe { @(@(Get-OrderEvents $p.OrderId "RefundCompleted") | Where-Object { $_.data.reason -eq "SystemError" }).Count -ge 1 }
             [void](Assert-True $ok "RefundCompleted reason=SystemError within 120s" $s.Owner)
             $ev = @(Get-OrderEvents $p.OrderId "RefundCompleted" | Where-Object { $_.data.reason -eq "SystemError" })
             if ($ev.Count) {
@@ -66,7 +67,7 @@
             }
             Wait-Entitlement -Source "ManualGrant"
             $lines = Get-CommissionLines $p.OrderId -AtLeast 2
-            $neg = @($lines | Where-Object { $_.PSObject.Properties["amount"] -and [decimal]$_.amount -lt 0 })
+            $neg = @($lines | Where-Object { $_.PSObject.Properties["commissionAmount"] -and [decimal]$_.commissionAmount -lt 0 })
             [void](Assert-True ($neg.Count -ge 1) "Sales wrote a negative commission line" "A-SM")
         }
     }

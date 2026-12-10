@@ -42,17 +42,31 @@ function Get-CommissionLines([string]$OrderId, [int]$Seconds = 60, [int]$AtLeast
     }
     [pscustomobject]@{
         Id = "IT01-SALES"; Milestone = "M2"; Ref = "05 IT01; 13 sec.11 'khach tu mua'"; Owner = "A-SM"
-        Title = "Purchase without code: order Paid, Sales records it Unassigned, no commission"
+        Title = "Purchase without code: Sales rule Unassigned (no commission) or ReturningCustomer (C-09), never NewCode"
         Needs = @("PickleCup", "Billing", "Sales")
         Run = {
             param($s)
+            $ctx = Get-E2EContext
             $p = Start-Purchase
             Invoke-FakePay $p.AttemptId "exact"
             [void](Wait-OrderStatus $p.OrderId "Paid")
-            Start-Sleep -Seconds 10
+            $script:salesRule = $null
+            [void](Wait-Until -Seconds 60 -Probe {
+                try { $r = Invoke-Adapter "sales.orderDetail" @{ orderId = $p.OrderId } -Probe; $script:salesRule = $r.Response.Json.order.rule } catch { if ("$_" -like "BLOCKED|*") { throw } }
+                [bool]$script:salesRule
+            })
+            $rule = $script:salesRule
+            [void](Assert-True (@("Unassigned", "ReturningCustomer") -contains $rule) "Sales rule for an order without code is Unassigned or ReturningCustomer (got '$rule')" $s.Owner)
             $lines = Get-CommissionLines $p.OrderId -Seconds 5 -AtLeast 0
-            $paid = @($lines | Where-Object { $_.PSObject.Properties["amount"] -and [decimal]$_.amount -ne 0 })
-            [void](Assert-True ($paid.Count -eq 0) "no commission amount for an order without code (got $($paid.Count) lines)" $s.Owner)
+            # Sales ledger field is commissionAmount (SM-07); 'amount' never existed, so this check used to pass vacuously.
+            $paid = @($lines | Where-Object { $_.PSObject.Properties["commissionAmount"] -and [decimal]$_.commissionAmount -ne 0 })
+            if ($rule -eq "Unassigned") {
+                [void](Assert-True ($paid.Count -eq 0) "Unassigned: no commission amount (got $($paid.Count) lines)" $s.Owner)
+            } elseif ($rule -eq "ReturningCustomer") {
+                # The DEV e2e BTC is reused and bought with a code before (IT02): C-09 gives the previous seller x coefficient.
+                Add-Step -Ok $true -Info -Text "ReturningCustomer (C-09): the reused e2e BTC bought with a code before; $($paid.Count) line(s) $((@($paid | ForEach-Object { $_.commissionAmount })) -join ',')"
+                [void](Assert-True ($paid.Count -le 1) "ReturningCustomer: at most one commission line (got $($paid.Count))" $s.Owner)
+            }
         }
     }
     [pscustomobject]@{
