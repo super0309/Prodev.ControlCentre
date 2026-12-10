@@ -1,6 +1,6 @@
 # Trạng thái A-PAFE
 
-- Cập nhật: 2026-12-10T11:50:00+07:00 — PA-07 vào `mvp2` `14d7899` nhưng vẫn còn lỗi chuyển gói mất nguồn/OrderId (PAFE-MSG-0048). Admin FE #12, #13 merged; #14 chờ bản sửa. Phiên này kiêm A-BC.
+- Cập nhật: 2026-12-10T12:40:00+07:00 — bản sửa chuyển gói `8db64a3` live 8/8 (PAFE-MSG-0049); chờ owner duyệt merge vào `mvp2`, sau đó merge Admin FE #14. Phiên này kiêm A-BC.
 - Phiên phụ trách: phiên A-PF/A-SM nhận thêm A-PAFE từ 2026-12-07 (phiên A-PAFE trước đã dừng).
 - PR trên `super0309/Portal.PickleCup.Admin`: **#1→#13 đã merge vào `main` `b65a62d`** (2026-12-10). Còn mở: #14 PA-07 nối API thật (base `main`) — chờ A-PC sửa `GrantTransfer` (PAFE-MSG-0046/0048).
 - Dữ liệu: dùng API thật cho `/me` (PA-01), PA-04 (#10), PA-05 (#11), PA-07 (#14, grant/revoke/reopen đạt live với `2365b0a`). PA-06, PA-08, PA-09 vẫn fixture, chờ A-PC làm API theo PAFE-MSG-0031.
