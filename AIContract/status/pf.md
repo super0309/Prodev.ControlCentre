@@ -2,6 +2,7 @@
 
 - Cập nhật: 2026-12-11T01:20:00+07:00
 - **Hồi quy sau sửa báo giá Upgrade** (PickleCup `25de93c`): `run-m3` 19/19, báo cáo `20261211-011128-M3.md`.
+- **Hồi quy sau BC-MSG-0048** (Billing DEV `a201984` = BC-11 + BC-09, chi hộ tắt; PickleCup `ce4b08c`): `run-m3` 19/19, IT09 tay; báo cáo `20261211-041710-M3.md`. Backup `BillingCentre_preBC0911_c1721fe_20261211.bak` (PF-MSG-0052).
 - **Hồi quy sau PC-02** (PickleCup `mvp2` `ce4b08c`, DB 64 migration, chế độ Pilot): `run-m3` 19/19, IT09 tay; báo cáo `20261211-041139-M3.md`.
 - **Hồi quy sau PC-MSG-0085** (PickleCup `mvp2` `280970d`): `run-m3` 19/19, IT09 tay; báo cáo `20261211-015958-M3.md`.
 - **Hồi quy sau PC-03 và bản sửa PAFE-0077** (PickleCup `mvp2` `d40cf08` rồi `1af106b` trên DEV, DB 63 migration): `run-m3` 19/19 cả hai lần, IT09 vẫn là bước tay; báo cáo `20261211-013730-M3.md`, `20261211-014834-M3.md`.
