@@ -4,9 +4,10 @@ function Get-CommissionLines([string]$OrderId, [int]$Seconds = 60, [int]$AtLeast
     $ctx = Get-E2EContext
     [void](Wait-Until -Seconds $Seconds -Probe {
         try { [void](Invoke-Adapter "sales.commissionsByOrder" @{ orderId = $OrderId } -Probe) } catch { if ("$_" -like "BLOCKED|*") { throw }; return $false }
-        @($ctx.Vars["commissionLines"]).Count -ge $AtLeast
+        @($ctx.Vars["commissionLines"] | Where-Object { $null -ne $_ }).Count -ge $AtLeast
     })
-    return @($ctx.Vars["commissionLines"])
+    # PS 5.1: a one-item list unrolls to a PSCustomObject without .Count, an empty one to $null -> always return an array.
+    return ,@($ctx.Vars["commissionLines"] | Where-Object { $null -ne $_ })
 }
 
 @(
