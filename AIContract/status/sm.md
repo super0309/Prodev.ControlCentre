@@ -1,6 +1,7 @@
 # Trạng thái A-SM
 
-- Cập nhật: 2026-12-11T07:45:00+07:00
+- Cập nhật: 2026-12-10T22:35:00+07:00
+- **Bàn giao (PF-MSG-0047):** từ 22:30 phiên A-SM cũ chỉ báo tiến độ; phiên đang chạy A-PC nhận A-SM. SM-01→SM-11 đã merge, còn nghiệm thu M2 và Entra thật.
 - Người làm: phiên A-PF kiêm A-SM theo yêu cầu của chủ sản phẩm (2026-12-06). Tin nhắn của A-SM vẫn ở `from-sm/`.
 - Đã merge vào `main` SaleManagement (2026-12-07, chủ sản phẩm yêu cầu A-SM merge): SM-01 (#1), SM-02 (#2), SM-03 (#3), SM-04 (#4), SM-06 (#5), SM-05 (#6), SM-07 (#7), SM-08A (#8), SM-08B (#9), SM-09 (#10). Bàn giao: SM-MSG-0001, SM-MSG-0002, SM-MSG-0003
 - Nghiệm thu chung với BC-06 (2026-12-09, SM-MSG-0004): 217 đơn khớp trạng thái Billing–Sales trên feed lúc đó; A-BC đính chính feed chưa an toàn (BC-MSG-0015), chưa tính IT09. Push chờ A-BC sửa INT-0004/0005. SM-05/07 có mã giới thiệu trên luồng chung: chờ M2 (adapter A-PC). Không có chính sách hoa hồng hiệu lực tại PaidAt thì OrderPaid chờ thử lại, không đoán

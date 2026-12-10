@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-11T07:45:00+07:00
+- Cập nhật: 2026-12-10T22:35:00+07:00
+- **Bàn giao (PF-MSG-0047):** từ 22:30 phiên A-PF cũ chỉ báo tiến độ; phiên đang chạy A-PC nhận A-PF. Mở: PR #18 (PF-10), chạy lại M1 sau INT-0009 (M1 hiện 7/12, PF-MSG-0046), rồi M2.
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
