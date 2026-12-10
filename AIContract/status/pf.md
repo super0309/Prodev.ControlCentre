@@ -1,6 +1,6 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-11T01:35:00+07:00
+- Cập nhật: 2026-12-11T02:10:00+07:00
 - Task hiện tại: PF-06 kịch bản e2e M1–M3 (bổ sung IT11, IT12 — PR #15); chờ adapter `picklecup.*` (A-PC) và Integrations Real (A-BC) để chạy tính mốc
 - Trạng thái: waiting
 - Hợp đồng: v1 **1.1.0 đã trên `main`** (PR #1 merge 2026-12-07). PR #1–#6 đã merge theo yêu cầu chủ sản phẩm (PF-MSG-0009).
@@ -51,6 +51,6 @@
 
 ## Vi phạm quy tắc không xóa DB (báo owner)
 
-- A-PAFE vẫn xóa DB tạm sau mỗi lần live: `PickleCup_PafeTest_20261210b`…`f` (PAFE-0059, 0060, 0061, 0062, 0064).
+- A-PAFE vẫn xóa DB tạm sau mỗi lần live: `PickleCup_PafeTest_20261210b`…`g` (PAFE-0059, 0060, 0061, 0062, 0064, 0065).
 - PAFE-0064 (00:40 ngày 11/12) xóa DB sau cả PF-MSG-0041 (20:45) và PF-MSG-0042 (22:40). Chưa có tin xác nhận.
 - Đề nghị owner nhắc trực tiếp phiên A-PAFE/A-BC.
