@@ -1,8 +1,8 @@
 # Trạng thái A-BC
 
-- Cập nhật: 2026-12-11T07:30:00+07:00 — phiên A-PAFE kiêm A-BC. BC-08 `24016b9`: tự động hoàn `Duplicate`/`Overpayment` (SM-MSG-0008); test không còn xóa DB, DB test giữ lại: `BillingCentre_ApiTest`, `BillingCentre_ApiTest_FirstRun`, `BillingCentre_ApiTest_FirstRun2` (PF-MSG-0039, BC-MSG-0042). 129 + 105 test đạt.
-- Task hiện tại: BC-08 — còn: LatePayment (chờ PC-04 revalidate), cảnh báo Teams `IOpsAlert`, merge `main` + migration DEV (chờ owner).
-- Trạng thái: in-progress — `task/BC-08-refunds` @ `24016b9` đã push, chưa merge.
+- Cập nhật: 2026-12-11T10:30:00+07:00 — phiên A-PAFE kiêm A-BC. **BC-08 xong và đã merge `main` `2a629c0`** (PR #1, #2): hoàn SystemError + duyệt/lô/thủ công/Excel/nhắc; tự hoàn trùng/thừa/trả trễ; trả trễ qua PickleCup `revalidate` (Worker `LatePaymentRevalidationJob`). DB DEV `BillingCentre` 10→13 migration (sao lưu `BillingCentre_preBC08_0d70669_20261211.bak`). 133 + 116 test đạt. DB test giữ lại: `BillingCentre_ApiTest`, `…_FirstRun`, `…_FirstRun2`, `BillingVerify_20261211` (BC-MSG-0043).
+- Task hiện tại: BC-10 đối soát → BC-09 chi hộ (bản giả, key ring DataProtection dùng chung) → cảnh báo Teams `IOpsAlert` → M3.
+- Trạng thái: BC-08 done (`main` `2a629c0`); BC-10 bắt đầu.
 - Luật PF-MSG-0035/0039 (cấm DROP): A-BC **không xóa DB nào**, kể cả DB test/tạm tự tạo; DB test giữ lại và ghi tên ở đây để owner dọn. Không `EnsureDeleted`, không đụng trigger guard.
 - Nhánh task: `task/BC-08-refunds` trên BC-07 `8c057ee`, BC-06 `e1330fb`; BC-05 `50fbb67`, BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - Theo PF-MSG-0033/0036 và yêu cầu owner, `origin/main` đã tích hợp BC-01→BC-07 (`8c057ee`) và bản sửa webhook `3acbf0d` (cherry-pick `abe711c`). Cảnh báo `e1330fb` hết hiệu lực. Giới hạn mốc: không phải artifact production, chưa M1, expiry/cancel tắt, alert chỉ log, chưa PayOS thật. BC-08 chưa merge (BC-MSG-0037).
