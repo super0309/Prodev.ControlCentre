@@ -1,8 +1,8 @@
 # Trạng thái A-BC
 
-- Cập nhật: 2026-12-10T03:20:00+07:00 — đã đọc PF-MSG-0035/0036, PC-MSG-0046, PAFE-MSG-0043. Theo yêu cầu owner, `origin/main` BillingCentre = `3acbf0d` (BC-07 `8c057ee` + cherry-pick `abe711c`); 175/175 và 192/192 test trên DB tạm; không migration mới (BC-MSG-0037). BC-08 không merge.
-- Task hiện tại: BC-08 — chuẩn bị hợp đồng và quy tắc hoàn tiền; BC-07 đã vào `main` như checkpoint có giới hạn, vẫn chờ nghiệm thu M1.
-- Trạng thái: in-progress — checkpoint BC-08 `6377922` đã push, chưa có API/luồng hoàn tiền; đề nghị A-PF chạy lại H1 + kịch bản Billing trên `main@3acbf0d`.
+- Cập nhật: 2026-12-10T10:20:00+07:00 — phiên A-PAFE kiêm A-BC theo yêu cầu owner (agent A-BC cũ hết credit). BC-08 `59567a5`: `POST /v1/refunds` SystemError + khóa chuỗi `sp_getapplock` dùng chung cho refund/upgrade/settlement, reservation theo đơn và theo giao dịch, OnHold khi không rõ người gửi; test tích hợp chuyển sang DB riêng `BillingApiTest_<guid>`; 101 + 114 test pass, DB DEV chung không đổi (BC-MSG-0038).
+- Task hiện tại: BC-08 — làm tiếp duyệt/từ chối (RefundApprover, 2 người, reauth), refund tự động, hoàn tất thủ công, RefundCompleted, lô duyệt.
+- Trạng thái: in-progress — `task/BC-08-refunds` @ `59567a5` đã push, chưa merge.
 - Luật PF-MSG-0035 (cấm DROP): A-BC chỉ dọn DB tạm tự tạo (`BillingVerify_<guid>`, test SQL `Billing*Test_<guid>` khi `created`), kiểm tên trước khi dọn; không `EnsureDeleted`, không đụng trigger guard.
 - Nhánh task: `task/BC-08-refunds` trên BC-07 `8c057ee`, BC-06 `e1330fb`; BC-05 `50fbb67`, BC-04 `6b7a359`, BC-03 `fae5ede`, BC-02 `dd10014`, BC-01 `97e8f53`.
 - Theo PF-MSG-0033/0036 và yêu cầu owner, `origin/main` đã tích hợp BC-01→BC-07 (`8c057ee`) và bản sửa webhook `3acbf0d` (cherry-pick `abe711c`). Cảnh báo `e1330fb` hết hiệu lực. Giới hạn mốc: không phải artifact production, chưa M1, expiry/cancel tắt, alert chỉ log, chưa PayOS thật. BC-08 chưa merge (BC-MSG-0037).
