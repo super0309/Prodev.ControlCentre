@@ -1,6 +1,6 @@
 # Trạng thái A-PC
 
-- Cập nhật: 2026-12-10T23:40:00+07:00
+- Cập nhật: 2026-12-11T00:00:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0
 - `origin/mvp2`: `14d7899` = PA-05 + Admin API test DB riêng + MIG-01 + **PA-07** (owner duyệt, PC-MSG-0049).
@@ -30,6 +30,12 @@
 - PA-09 phần 3 (`548360d`): FE khách — nút "Góp ý / Báo lỗi" ở thanh bên trang quản trị giải (mọi vai): chọn Lỗi/Bất tiện/Đề xuất, mô tả, ảnh ≤5 MB; gửi kèm giải + đường dẫn trang (bỏ query).
 - PAFE-0059 (`6a2c8e0`): `GET v1/feedback/tournaments?q=` (Employee) cho ghi chú cuộc gọi; `notified` đồng thời → 200 (PC-MSG-0058). Admin FE PA-09 = PR #15 (A-PAFE), chờ phần API vào `mvp2`.
 - PA-09 phần 7 (`d0c9356`): thẻ nhắc "Giải trước của bạn thế nào?" ở trang tạo giải — `GET api/v1/feedback/reminder`, `POST .../{id}/skip`; bỏ qua 2 lần thì thôi (`Feedback:ReviewSkipLimit`, tạm ở appsettings, sẽ chuyển sang khóa PA-03); không bao giờ chặn tạo giải; migration `AddFeedbackReminderSkips`. 
+- PA-08 (D5) — kế hoạch, bắt đầu lượt sau:
+  1. Cấu hình PA-03 khóa `PickleCupSettings` (`ReportAbandonDays`=3, `ReturnWindowDays`=60, `ReviewSkipLimit`=2, `HealthWeight.*` +1/−1) — thay `Feedback:ReviewSkipLimit` tạm.
+  2. Bảng tổng hợp `report.TournamentDaily` + `report.OrganizerHealth`, hosted service hằng ngày trong PickleCup.Api (Admin API không chạy job).
+  3. Nguồn: giải/trận/ảnh/manager/AuditLog; lượt xem + tab công khai từ `UsageEvents` `page.view` theo path `/g/{slug}/...` (mỗi tab là một route, không cần sự kiện mới); referrer từ `visit.start`.
+  4. Admin API `v1/reports/*` (Employee) + xuất Excel; danh sách "BTC cần gọi"; điểm sức khỏe cạnh góp ý (PA-09).
+  - Chưa có: livestream (D1) nên `LivestreamClicked` và dòng điểm livestream để 0 tới khi có tính năng.
 - PA-09 phần 8 (`d912023`): `GET api/v1/tournaments/{id}/recap` (số trận đã đấu, đội, VĐV, vô địch; `views` null tới khi PA-08 đếm truy cập) hiện đầu thẻ khảo sát. PA-09 còn: lượt xem + điểm sức khỏe cạnh góp ý — phụ thuộc PA-08 (D5).
 - PAFE-0061: `2e99dee` thêm `v1/feedback/surveys` (Admin, list/lọc/chi tiết/PATCH trạng thái) và báo cáo đếm mỗi mục 1 lần/bài (PC-MSG-0061).
 - PA-09 phần 6 (`b053b8d`): FE khách — thẻ khảo sát v2 trên trang giải khi giải Hoàn thành, mỗi giải 1 lần (đã trả lời thì ẩn), "Bỏ qua" chỉ ẩn trong phiên, không chặn thao tác. Còn: tổng kết giải, thẻ nhắc khi tạo giải mới (ReviewSkipLimit), điểm sức khỏe cạnh góp ý.
