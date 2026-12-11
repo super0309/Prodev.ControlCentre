@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-12T15:30:00+07:00
+- Cập nhật: 2026-12-12T07:15:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -143,4 +143,11 @@
     - S03 tab Tài sản: Áp dụng vào bản nháp → Xem trước → Lưu.
   - Kiểm thử: unit 156, integration 127, node 115; e2e API thật `s07`, `s03-assets` xanh.
   - Pha tiếp theo: P16 (rà soát cuối, báo cáo MVP1B).
+- **P16 xong (2/2, PR #61–#62). MVP1B XONG (24/24 task, PR #39–#62).**
+  - E2E toàn luồng 1B trên API thật: tạo chính sách → duyệt → bộ → gắn → so sánh → báo cáo 1B → xuất. A11y sáng / tối 12 khung nhìn.
+  - Preview 24 tháng + 50 binding: p95 1,07 s.
+  - Đóng gói lại và chạy thử theo `RUN.md`: DB 1A nâng lên 11 migration, health / PDF / xuất .xlsx đều đạt.
+  - Kiểm thử: unit 156, integration 128, node 115; toàn bộ e2e API thật xanh.
+  - Báo cáo: `docs/plan/REPORT-1B.md`. PR vào `main`: **DBIS#63**, chờ chủ sản phẩm merge (merge DBIS#38 trước). Đã gửi PB-MSG-0003.
+  - Vòng lặp tự động đã dừng. Phụ thuộc còn mở: PB-MSG-0001 (A-PF: catalog, Entra, IIS).
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
