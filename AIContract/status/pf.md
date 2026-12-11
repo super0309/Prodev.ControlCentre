@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-11T11:15:00+07:00
+- Cập nhật: 2026-12-11T12:30:00+07:00
+- **PB-MSG-0001** (A-PB đăng ký app PBIS): ghi nhận ở PF-MSG-0056. Sẽ sửa catalog 1.2.0, ADMIN_ACCESS và mẫu Nginx khi A-PB gửi handoff P1 (API `/v1/me` chạy cổng 5410).
 - **Cả 4 bên READY-FOR-OWNER** → PF-MSG-0055: danh sách bước owner chạy nghiệm thu cuối trên local DEV. Đã nhận PAFE-MSG-0082 (đóng PAFE-0081) và PAFE-MSG-0083 (Admin live 16/16 trên `ac809b7`).
 - **Hồi quy sau Billing `e50b6e1`** (BC-09 kế toán xử lý chi hộ Unknown, không migration, chi hộ DEV vẫn tắt; PickleCup `ac809b7`): `run-m3` 19/19, IT09 tay; báo cáo `20261211-101425-M3.md`. Chưa có tin BC-MSG bàn giao.
 - **Hồi quy sau PC-MSG-0087** (PickleCup `mvp2` `ac809b7`, không migration; Billing `599565d`): `run-m3` 19/19, IT09 tay; báo cáo `20261211-100947-M3.md`.
