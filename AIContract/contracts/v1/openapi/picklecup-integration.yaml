@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: PickleCup — integration API v1 (cho Billing)
-  version: 1.1.0
+  version: 1.2.0
   description: |
     Endpoint PickleCup mở cho Billing (đặc tả `13` §2, §3.2, §4.1 lớp 3, §10). Nằm trong `PickleCup.Api`, route `/integration/*`, không dành cho trình duyệt.
 

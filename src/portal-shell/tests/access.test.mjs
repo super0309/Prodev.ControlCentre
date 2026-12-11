@@ -35,8 +35,8 @@ test("generated fixtures and ui-kit copy are up to date", () => {
   execFileSync(process.execPath, ["scripts/sync-contracts.mjs", "--check"], { cwd: shell, stdio: "pipe" });
 });
 
-test("all 8 shellScenarios of admin-access.json give the expected tiles", () => {
-  assert.equal(access.shellScenarios.length, 8);
+test("all 10 shellScenarios of admin-access.json give the expected tiles", () => {
+  assert.equal(access.shellScenarios.length, 10);
   for (const sc of access.shellScenarios) {
     const r = run(sc.statusByApp);
     assert.deepEqual(r.enabled.sort(), [...sc.enabled].sort(), sc.name + " enabled");

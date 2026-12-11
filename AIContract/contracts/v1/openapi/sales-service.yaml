@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Sales Management — service API v1
-  version: 1.1.0
+  version: 1.2.0
   description: |
     Endpoint Sales mở cho PickleCup và Billing (đặc tả `13` §2, §3.2, §6). Sales **không** nằm trên đường thanh toán: Sales lỗi thì mua và cấp quyền vẫn chạy.
 

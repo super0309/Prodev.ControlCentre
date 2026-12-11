@@ -2,7 +2,7 @@
 import type { AppCatalog } from "./access-rules";
 
 export const APP_CATALOG: AppCatalog = {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "apps": [
     {
       "code": "PICKLECUP_ADMIN",
@@ -49,6 +49,21 @@ export const APP_CATALOG: AppCatalog = {
         "Sales.Manager",
         "Sales.Admin",
         "Company.Director"
+      ]
+    },
+    {
+      "code": "PBIS",
+      "name": "PBIS — Mô phỏng doanh nghiệp",
+      "icon": "chart",
+      "order": 4,
+      "path": "/pbis/",
+      "meUrl": "/api/pbis/v1/me",
+      "upstreamMePath": "/v1/me",
+      "resource": "pbis-api",
+      "roles": [
+        "PBIS.Viewer",
+        "PBIS.Editor",
+        "PBIS.Owner"
       ]
     }
   ]

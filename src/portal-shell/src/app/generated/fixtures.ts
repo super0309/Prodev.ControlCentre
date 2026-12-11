@@ -3,14 +3,15 @@
 import type { FixtureData } from "@prodev/ui-kit";
 
 export const FIXTURES: FixtureData = {
-  "contractVersion": "1.0.0",
+  "contractVersion": "1.2.0",
   "scenarios": [
     {
       "name": "billing-only",
       "statusByApp": {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 200,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [
         "BILLING_ADMIN"
@@ -22,7 +23,8 @@ export const FIXTURES: FixtureData = {
       "statusByApp": {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 403,
-        "SALES": 200
+        "SALES": 200,
+        "PBIS": 403
       },
       "enabled": [
         "SALES"
@@ -34,7 +36,8 @@ export const FIXTURES: FixtureData = {
       "statusByApp": {
         "PICKLECUP_ADMIN": 200,
         "BILLING_ADMIN": 403,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [
         "PICKLECUP_ADMIN"
@@ -46,7 +49,8 @@ export const FIXTURES: FixtureData = {
       "statusByApp": {
         "PICKLECUP_ADMIN": 200,
         "BILLING_ADMIN": 200,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [
         "PICKLECUP_ADMIN",
@@ -59,7 +63,8 @@ export const FIXTURES: FixtureData = {
       "statusByApp": {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 403,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [],
       "unavailable": []
@@ -69,7 +74,8 @@ export const FIXTURES: FixtureData = {
       "statusByApp": {
         "PICKLECUP_ADMIN": 401,
         "BILLING_ADMIN": 200,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [
         "BILLING_ADMIN"
@@ -81,7 +87,8 @@ export const FIXTURES: FixtureData = {
       "statusByApp": {
         "PICKLECUP_ADMIN": 200,
         "BILLING_ADMIN": 503,
-        "SALES": 200
+        "SALES": 200,
+        "PBIS": 403
       },
       "enabled": [
         "PICKLECUP_ADMIN",
@@ -96,7 +103,8 @@ export const FIXTURES: FixtureData = {
       "statusByApp": {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 200,
-        "SALES": 0
+        "SALES": 0,
+        "PBIS": 403
       },
       "enabled": [
         "BILLING_ADMIN"
@@ -104,6 +112,30 @@ export const FIXTURES: FixtureData = {
       "unavailable": [
         "SALES"
       ]
+    },
+    {
+      "name": "pbis-only",
+      "statusByApp": {
+        "PICKLECUP_ADMIN": 403,
+        "BILLING_ADMIN": 403,
+        "SALES": 403,
+        "PBIS": 200
+      },
+      "enabled": [
+        "PBIS"
+      ],
+      "unavailable": []
+    },
+    {
+      "name": "pbis-payroll-viewer-only",
+      "statusByApp": {
+        "PICKLECUP_ADMIN": 403,
+        "BILLING_ADMIN": 403,
+        "SALES": 403,
+        "PBIS": 403
+      },
+      "enabled": [],
+      "unavailable": []
     }
   ],
   "meBodies": {
@@ -129,6 +161,14 @@ export const FIXTURES: FixtureData = {
       "displayName": "DEV Sale Management",
       "roles": [
         "Sales.Rep"
+      ]
+    },
+    "PBIS": {
+      "oid": "00000000-0000-4000-8000-000000000004",
+      "tid": "00000000-0000-4000-8000-000000000099",
+      "displayName": "DEV PBIS Founder",
+      "roles": [
+        "PBIS.Owner"
       ]
     }
   },

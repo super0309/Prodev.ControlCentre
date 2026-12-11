@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "apiResponses": [
     {
       "appCode": "PICKLECUP_ADMIN",
@@ -36,6 +36,18 @@
           "Sales.Rep"
         ]
       }
+    },
+    {
+      "appCode": "PBIS",
+      "status": 200,
+      "body": {
+        "oid": "00000000-0000-4000-8000-000000000004",
+        "tid": "00000000-0000-4000-8000-000000000099",
+        "displayName": "DEV PBIS Founder",
+        "roles": [
+          "PBIS.Owner"
+        ]
+      }
     }
   ],
   "shellScenarios": [
@@ -44,7 +56,8 @@
       "statusByApp": {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 200,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [
         "BILLING_ADMIN"
@@ -56,7 +69,8 @@
       "statusByApp": {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 403,
-        "SALES": 200
+        "SALES": 200,
+        "PBIS": 403
       },
       "enabled": [
         "SALES"
@@ -68,7 +82,8 @@
       "statusByApp": {
         "PICKLECUP_ADMIN": 200,
         "BILLING_ADMIN": 403,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [
         "PICKLECUP_ADMIN"
@@ -80,7 +95,8 @@
       "statusByApp": {
         "PICKLECUP_ADMIN": 200,
         "BILLING_ADMIN": 200,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [
         "PICKLECUP_ADMIN",
@@ -93,7 +109,8 @@
       "statusByApp": {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 403,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [],
       "unavailable": []
@@ -103,7 +120,8 @@
       "statusByApp": {
         "PICKLECUP_ADMIN": 401,
         "BILLING_ADMIN": 200,
-        "SALES": 403
+        "SALES": 403,
+        "PBIS": 403
       },
       "enabled": [
         "BILLING_ADMIN"
@@ -115,7 +133,8 @@
       "statusByApp": {
         "PICKLECUP_ADMIN": 200,
         "BILLING_ADMIN": 503,
-        "SALES": 200
+        "SALES": 200,
+        "PBIS": 403
       },
       "enabled": [
         "PICKLECUP_ADMIN",
@@ -130,7 +149,8 @@
       "statusByApp": {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 200,
-        "SALES": 0
+        "SALES": 0,
+        "PBIS": 403
       },
       "enabled": [
         "BILLING_ADMIN"
@@ -138,6 +158,30 @@
       "unavailable": [
         "SALES"
       ]
+    },
+    {
+      "name": "pbis-only",
+      "statusByApp": {
+        "PICKLECUP_ADMIN": 403,
+        "BILLING_ADMIN": 403,
+        "SALES": 403,
+        "PBIS": 200
+      },
+      "enabled": [
+        "PBIS"
+      ],
+      "unavailable": []
+    },
+    {
+      "name": "pbis-payroll-viewer-only",
+      "statusByApp": {
+        "PICKLECUP_ADMIN": 403,
+        "BILLING_ADMIN": 403,
+        "SALES": 403,
+        "PBIS": 403
+      },
+      "enabled": [],
+      "unavailable": []
     }
   ]
 }

@@ -2,6 +2,16 @@
 
 `VERSION` áp dụng cho cả bộ `contracts/v1` (kiểm quyền Portal và hợp đồng nghiệp vụ).
 
+## 1.2.0 · 2026-12-12 · PB-MSG-0001/0002, PF-MSG-0057
+
+Thêm app thứ tư vào phần kiểm quyền Portal. Hợp đồng nghiệp vụ không đổi (schema, event, ví dụ, mã lỗi giữ nguyên).
+
+- `app-catalog.json`: thêm `PBIS` — `/pbis/`, `GET /api/pbis/v1/me` → `GET /v1/me`, resource `pbis-api`, role mở ô `PBIS.Viewer`, `PBIS.Editor`, `PBIS.Owner`, icon `chart`, order 4.
+- `PBIS.PayrollViewer` là role cộng thêm: `/me` có thể trả role này, nhưng chỉ có nó thì API trả 403 và Portal không hiện ô.
+- `openapi/admin-access.openapi.json`: thêm `getPbisMe`.
+- `examples/admin-access.json`: thêm fixture PBIS; mọi kịch bản Shell có thêm `PBIS`; thêm hai kịch bản `pbis-only` và `pbis-payroll-viewer-only`.
+- Consumer: chép lại `ui-kit/src/ui-kit` (có `catalog.generated.ts` mới và icon `chart`) để bộ chuyển app hiện PBIS. Không chép lại thì app vẫn chạy, chỉ thiếu ô PBIS.
+
 ## 1.1.0 · làm rõ 2026-12-09 · PF-MSG-0023
 
 Chỉ sửa chữ, giữ phiên bản.

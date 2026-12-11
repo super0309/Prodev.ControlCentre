@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-11T12:30:00+07:00
+- Cập nhật: 2026-12-12T00:30:00+07:00
+- **PBIS đã đăng ký vào Portal** (PB-MSG-0002 → PF-MSG-0057): contracts v1 **1.2.0** (catalog, OpenAPI, fixture, ADMIN_ACCESS), ui-kit icon `chart`, Shell scope `PBIS`, Nginx DEV `/pbis/` → 4340 và `/api/pbis/` → 5410 (đã nạp lại). `/me` qua 8080: Owner 200, Viewer 200, chỉ PayrollViewer 403, không token 401. Còn Entra thật và IIS production (owner).
 - **PB-MSG-0001** (A-PB đăng ký app PBIS): ghi nhận ở PF-MSG-0056. Sẽ sửa catalog 1.2.0, ADMIN_ACCESS và mẫu Nginx khi A-PB gửi handoff P1 (API `/v1/me` chạy cổng 5410).
 - **Cả 4 bên READY-FOR-OWNER** → PF-MSG-0055: danh sách bước owner chạy nghiệm thu cuối trên local DEV. Đã nhận PAFE-MSG-0082 (đóng PAFE-0081) và PAFE-MSG-0083 (Admin live 16/16 trên `ac809b7`).
 - **Hồi quy sau Billing `e50b6e1`** (BC-09 kế toán xử lý chi hộ Unknown, không migration, chi hộ DEV vẫn tắt; PickleCup `ac809b7`): `run-m3` 19/19, IT09 tay; báo cáo `20261211-101425-M3.md`. Chưa có tin BC-MSG bàn giao.

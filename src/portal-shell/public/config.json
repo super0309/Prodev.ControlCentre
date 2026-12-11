@@ -4,7 +4,8 @@
   "scopes": {
     "PICKLECUP_ADMIN": "",
     "BILLING_ADMIN": "",
-    "SALES": ""
+    "SALES": "",
+    "PBIS": ""
   },
   "idleMinutes": 30
 }
