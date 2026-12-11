@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-12T11:00:00+07:00
+- Cập nhật: 2026-12-12T11:30:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -119,4 +119,19 @@
   - S03 tab Tài sản sửa được (bản nháp → xem trước → lưu), có bảng thực tế / dự báo và số liệu kế toán ngoài (D-044).
   - Kiểm thử: unit 137, integration 122, node 97; e2e API thật `s03-assets` xanh.
   - Pha tiếp theo: P14.
+- **P14 xong (3/3, PR #55–#57)**: chính sách dùng được trên giao diện.
+  - S06 `/pbis/policies` đầy đủ trên một route (D-045):
+    - Bộ soạn có kiểu cho 8 nhóm công thức: nhập % thì lưu decimal; không có ô JSON hay biểu thức.
+    - Có chạy thử kèm trace, không ghi gì.
+    - Duyệt / Ngừng dùng chỉ Owner + REAUTH; bản đã duyệt chỉ đọc.
+    - So sánh 2 phiên bản; tab Bộ chính sách (chỉ phiên bản đã duyệt, chặn chồng hiệu lực).
+  - S03 tab Tổ chức có mục "Chính sách áp dụng" (D-046):
+    - Ghim bộ chính sách, gắn binding.
+    - "Xem tác động" cho chỉ số trước / sau (e2e: bảo hiểm Sales +8.600.000 khớp API), rồi lưu thành phiên bản mới.
+    - Có nhãn "Lương từng người đã ẩn" (header `X-PBIS-Payroll-Masked`).
+  - AI gợi ý bản nháp chính sách, chỉ là gợi ý (D-047):
+    - Schema chặn tỷ lệ ngoài 0..1 và VerifiedRule không có nguồn.
+    - Người dùng mở gợi ý trong S06 và tự bấm Tạo bản nháp; AI không tạo, duyệt hay áp chính sách.
+  - Kiểm thử: unit 137, integration 123, node 110; e2e API thật `s06`, `s03-policy`, `s03-ai` xanh.
+  - Pha tiếp theo: P15.
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
