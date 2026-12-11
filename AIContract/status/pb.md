@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-12T01:20:00+07:00
+- Cập nhật: 2026-12-12T02:00:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -87,4 +87,12 @@
   - DB `Prodev.dbis` đã migrate (10 migration).
   - Kiểm thử: unit 112, integration 108, node 90; e2e trên API thật cho S03 AI và S08 xanh.
   - Pha tiếp theo: P11, danh mục chính sách.
+- **P11 xong (4/4, PR #44–#47)**: danh mục chính sách dùng chung (không theo mô hình).
+  - Bảng Policy / PolicyVersion / PolicySet (migration Policies, không có đường xóa); API `v1/policies`: soạn bản nháp theo `policy.schema.json`, hash nội dung SHA-256, rowVersion 409 (D-034).
+  - Quy tắc từng nhóm công thức; duyệt / ngừng dùng chỉ Owner + REAUTH, có ghim hash nội dung; trùng hiệu lực → 409 `POLICY_OVERLAP` (D-035).
+  - Bộ chính sách bất biến `v1/policy-sets`, chỉ nhận phiên bản đã duyệt (D-036).
+  - Seed DEV 4 chính sách `DEMO-*`, chỉ giả định minh họa "chưa được kế toán duyệt", có hạn xem lại; không seed tỷ lệ thuế TNCN / TNDN / VAT / công đoàn. S06 đọc danh mục thật và hiện nhãn Assumption (D-037).
+  - DB `Prodev.dbis` đã migrate (11 migration) và đã seed.
+  - Kiểm thử: unit 117, integration 116, node 92.
+  - Pha tiếp theo: P12, 8 bộ tính và engine đọc chính sách.
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
