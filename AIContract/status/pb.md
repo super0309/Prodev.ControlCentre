@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-11T19:20:00+07:00
+- Cập nhật: 2026-12-11T20:15:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -14,5 +14,12 @@
   - Màn S02 nối API; E2E trên API thật xác nhận fork không đổi snapshot nguồn.
 - Lưu ý môi trường: ổ C: máy DEV đã đầy (0 GB). DB tạm mới đặt file ở `E:\SqlData\PBIS` (`new-db.ps1 -DataDir`). Không xóa gì.
 - **P3 xong (5/5, PR #12–#16)**: engine dòng tiền tất định, golden 07 cho kết quả 33/34/27; hòa vốn, hoàn vốn và tiêu chí (Fail chỉ khi dữ liệu thiếu không đảo được kết luận); bảng `pbis.Run` (cache); API calculate, preview, timeline, break-even, gates/preview, totals theo đối tượng, compare. Hiệu năng: preview p95 0,83 s, timeline p95 0,43 s (fixture 24 tháng / 1.000 dòng tiền). DB `Prodev.dbis` cần chạy `new-db.ps1 -Main -Migrate` để có bảng Run.
-- Tiếp theo: P4 Workspace S03 (PB-401…).
+- **P4 xong (5/5, PR #17–#21)**: Workspace S03 `/pbis/workspace`.
+  - Khung cố định: ngữ cảnh trên URL, 8 tab, splitter lưu vị trí, phóng to tab; dưới 1280 px chỉ xem.
+  - Tab Dòng tiền và Master Timeline: kéo con trỏ không gọi API, số khớp run.
+  - Sơ đồ mô hình, cây đối tượng, Inspector, báo cáo đối tượng 6 phần (tiền lấy từ API totals).
+  - Sửa trực tiếp: hoàn tác / làm lại, xem trước qua `calculate/preview`, lưu thành snapshot mới (Idempotency-Key, hỏi trước khi bỏ thay đổi).
+  - Các tab Tổ chức, Sản phẩm, Kết quả kinh doanh, Đầu tư & hòa vốn, Quyết định & rủi ro, Tài sản (1B chỉ xem).
+  - E2E trên API thật đều qua.
+- Tiếp theo: P5 Tổng quan S01 và So sánh S04 (PB-501…).
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
