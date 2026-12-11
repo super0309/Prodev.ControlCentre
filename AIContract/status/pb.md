@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-12T02:00:00+07:00
+- Cập nhật: 2026-12-12T09:00:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -95,4 +95,17 @@
   - DB `Prodev.dbis` đã migrate (11 migration) và đã seed.
   - Kiểm thử: unit 117, integration 116, node 92.
   - Pha tiếp theo: P12, 8 bộ tính và engine đọc chính sách.
+- **P12 xong (4/4, PR #48–#51)**: engine tính theo chính sách.
+  - 8 bộ tính thuần (lương, bảo hiểm, công đoàn, TNCN, TNDN, VAT, hoa hồng, khấu hao) có trace và cảnh báo. Thiếu input chính → Unknown, không bao giờ 0 (D-038).
+  - Preview một phiên bản chính sách `POST /policies/{id}/versions/{v}/preview`, không ghi DB (D-039).
+  - Engine `pbis-engine/1.1.0` đọc binding:
+    - Dòng dẫn xuất có id ổn định; phân giải bộ đã ghim theo ngày hiệu lực, không bao giờ lấy "mới nhất".
+    - inputRefs chạy theo DAG (vòng → 422); nguồn nhập tay trùng nghĩa vụ → 422.
+    - Lương: thực nhận trả vào ngày trả lương, khoản khấu trừ nộp đúng hạn.
+    - Contract snapshot thêm `inputRefs` / `policyFamily` (chỉ thêm) (D-040).
+  - Preview chính sách trên mô hình `POST /models/{m}/policy-preview`:
+    - Trả candidate, delta, dòng dẫn xuất, trace, nghĩa vụ trùng; không ghi gì.
+    - Commitment Committed / Paid bị dời → 409 `COMMITMENT_CONFLICT` cho đến khi đối chiếu. openapi thêm `delta` (D-041).
+  - Kiểm thử: unit 130, integration 120, node 92; `check.ps1` xanh.
+  - Pha tiếp theo: P13.
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
