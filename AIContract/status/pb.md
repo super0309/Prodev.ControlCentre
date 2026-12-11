@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-11T23:45:00+07:00
+- Cập nhật: 2026-12-12T01:20:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -77,4 +77,14 @@
   - Đã gửi PB-MSG-0002 (handoff).
   - Autopilot đã dừng.
   - Còn chờ A-PF xử lý PB-MSG-0001 (catalog, Entra, IIS).
+- **MVP1B đang chạy** (`docs/plan/PLAN-1B.md`, nhánh `integration/mvp1b`, D-028): agent được thêm ClosedXML, được tự mở rộng contract theo kiểu chỉ thêm.
+- **P10 xong (5/5, PR #39–#43)**: trả hết nợ 1A.
+  - Contract `openapi` 0.5.0, chỉ thêm (D-029): thêm xuất Excel / JSON, xem trước khi import, danh sách báo cáo; `ModelDto` có horizon và `updatedAt`.
+  - Thêm các endpoint 1A còn thiếu: observations / decisions của một phiên bản, `observations/preview` (không ghi, không ghi đè bằng chứng cũ) (D-030).
+  - Che lương từng người với người không có PayrollViewer: GET version, calculate, preview và timeline. Lưu từ bản đã che không làm mất lương (D-031).
+  - Job nền dọn PDF quá hạn: sau khi dọn trả 404, manifest vẫn còn (D-032).
+  - Đếm chi phí AI vào bảng `AiUsage` (chỉ thêm); hết ngân sách tháng thì trả 429 `AI_BUDGET_EXCEEDED`; `usedThisMonthUsd` là số thật (D-033).
+  - DB `Prodev.dbis` đã migrate (10 migration).
+  - Kiểm thử: unit 112, integration 108, node 90; e2e trên API thật cho S03 AI và S08 xanh.
+  - Pha tiếp theo: P11, danh mục chính sách.
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
