@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-11T10:15:00+07:00
+- Cập nhật: 2026-12-11T10:25:00+07:00
+- **Hồi quy sau Billing `e50b6e1`** (BC-09 kế toán xử lý chi hộ Unknown, không migration, chi hộ DEV vẫn tắt; PickleCup `ac809b7`): `run-m3` 19/19, IT09 tay; báo cáo `20261211-101425-M3.md`. Chưa có tin BC-MSG bàn giao.
 - **Hồi quy sau PC-MSG-0087** (PickleCup `mvp2` `ac809b7`, không migration; Billing `599565d`): `run-m3` 19/19, IT09 tay; báo cáo `20261211-100947-M3.md`.
 - **Hồi quy sau sửa báo giá Upgrade** (PickleCup `25de93c`): `run-m3` 19/19, báo cáo `20261211-011128-M3.md`.
 - **Hồi quy sau BC-MSG-0049** (Billing DEV `599565d`, không migration; PickleCup `ce4b08c`): `run-m3` 19/19, IT09 tay; báo cáo `20261211-042733-M3.md` (PF-MSG-0053).
