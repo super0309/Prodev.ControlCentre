@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-11T22:10:00+07:00
+- Cập nhật: 2026-12-11T23:20:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -51,5 +51,22 @@
   - Khoảng trống ghi lại:
     - GET version vẫn trả lương từng người cho mọi Viewer (D-018);
     - chưa đếm chi phí AI theo tháng (D-020).
-- Tiếp theo: P8 Báo cáo / Cài đặt / Chính sách chỉ xem (PB-801…).
+- **P8 xong (5/5, PR #30–#34)**: báo cáo, cài đặt, chính sách chỉ xem.
+  - **Ghi chú và kết luận Founder:** chỉ thêm, không sửa; ghim đúng phiên bản, run và hash; bản cũ chỉ được thay thế một lần.
+  - **Báo cáo PDF:**
+    - Mẫu HTML 13 mục, ra PDF A4 bằng Chromium headless (Microsoft.Playwright; JS tắt; chặn mạng; font nhúng).
+    - Manifest giữ mãi; tệp PDF hết hạn sau 24 h hoặc 7 ngày (theo cài đặt), quá hạn trả 410.
+    - Xem trước, tải về và in dùng cùng một bản PDF, kiểm bằng SHA-256.
+    - Cài Chromium một lần bằng `scripts/install-chromium.ps1`.
+  - **S07 `/pbis/reports`:** nguồn là phiên bản hoặc đề xuất AI; đổi lựa chọn thì đánh dấu bản cũ, không tự render lại.
+  - **S08 `/pbis/settings` + `/diagnostics`:**
+    - cài đặt chung lưu theo rowVersion (409 khi xung đột);
+    - bảng quyền chỉ đọc;
+    - AI có khóa chỉ ghi;
+    - thông tin báo cáo;
+    - chẩn đoán chỉ Owner, không lộ secret.
+  - **S06 `/pbis/policies`:** chỉ xem 8 nhóm công thức, có banner MVP1B; mọi nút ghi đều tắt, vì 1A không có bộ máy chính sách.
+  - DB `Prodev.dbis` đã migrate tới `AppSettings` (9 migration).
+  - Kiểm thử: unit 109, integration 100, node 90; E2E API thật S01–S05, S07, S08 xanh.
+- Tiếp theo: P9 hoàn thiện (E2E toàn luồng, khả năng truy cập, chế độ tối, đóng gói), rồi PB-903 bàn giao (PR vào `main`, PB-MSG-0002).
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
