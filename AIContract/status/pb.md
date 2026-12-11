@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-11T21:20:00+07:00
+- Cập nhật: 2026-12-11T22:10:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -30,5 +30,26 @@
   - S05 Thư viện mẫu `/pbis/templates` + wizard dùng chung với S01: checklist Bao gồm / Không áp dụng / Để sau, preview qua backend, tạo mô hình từ SOLO/OFFICE hoặc nhập mẫu vào bản nháp có sẵn. E2E thật khớp fixture 12,9 tr / 0,9 tr.
   - DB `Prodev.dbis` đã nâng lên migration `Templates`.
   - Khoảng trống ghi lại (D-016): contract chỉ trả mã khoản (FE giữ nhãn, có test đối chiếu); phát hiện trùng theo nghĩa vụ/kỳ khi nhập mẫu để sau.
-- Tiếp theo: P7 AI Advisor (PB-701…, chỉ `FakeAiProvider` khi chưa có key).
+- **P7 xong (4/4, PR #26–#29)**: AI Advisor. Chưa gọi AI thật: DEV dùng `FakeAiProvider`; chưa có khóa thì 503.
+  - **Cổng AI theo hợp đồng 1.3:**
+    - kiểm schema và kiểm nội dung (id / hash ghim, id đích có thật);
+    - trả sai thì cho AI sửa 1 lần, vẫn sai thì 502;
+    - AI không được tự đặt xác suất rủi ro.
+  - Adapter Anthropic dùng SDK chính thức (`claude-opus-5-5`, có fallback khi bị từ chối). Không log câu hỏi hay câu trả lời.
+  - **Hội thoại, lượt hỏi, đề xuất** (bảng `Conversation` / `Turn` / `Proposal`):
+    - xem trước chỉ tính lại, không lưu;
+    - chấp nhận chỉ tạo tình huống mới hoặc snapshot mới của tình huống; bản nháp và baseline không bị AI sửa;
+    - phiên bản đã đổi thì 409 `STALE_CONTEXT`;
+    - không có quyền PayrollViewer thì AI không nhận lương từng người;
+    - snapshot kiểm thêm tham chiếu (xóa nút còn bị dùng → từ chối).
+  - **Khung AI ở S03:** chat giữ khi đổi tab / ngày, thẻ đề xuất, xem trước nét đứt chỉ đọc, lưu / từ chối. E2E thật "Dời tuyển Sales" → xem trước → lưu đã qua.
+  - **Cài đặt › AI:**
+    - khóa API chỉ ghi, mã hóa DPAPI ở DEV, cần Owner + đăng nhập lại;
+    - DB chỉ giữ gợi ý 4 ký tự;
+    - có test kết nối.
+  - DB `Prodev.dbis` đã migrate tới `AiSettings`.
+  - Khoảng trống ghi lại:
+    - GET version vẫn trả lương từng người cho mọi Viewer (D-018);
+    - chưa đếm chi phí AI theo tháng (D-020).
+- Tiếp theo: P8 Báo cáo / Cài đặt / Chính sách chỉ xem (PB-801…).
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
