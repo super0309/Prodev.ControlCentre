@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-12T11:30:00+07:00
+- Cập nhật: 2026-12-12T15:30:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -134,4 +134,13 @@
     - Người dùng mở gợi ý trong S06 và tự bấm Tạo bản nháp; AI không tạo, duyệt hay áp chính sách.
   - Kiểm thử: unit 137, integration 123, node 110; e2e API thật `s06`, `s03-policy`, `s03-ai` xanh.
   - Pha tiếp theo: P15.
+- **P15 xong (3/3, PR #58–#60)**, API `0.5.0`:
+  - Mẫu báo cáo PDF `scenario-decision-1B/1.0`, 17 mục theo 06 §8 (D-048). Có thêm sơ đồ doanh nghiệp và tổ chức theo mốc ngày, kế hoạch chi phí đối chiếu với engine, tài sản và kế toán ngoài, chính sách kèm vết tính, quyết định theo giai đoạn. Trang in xám. Không có PayrollViewer thì lương theo người bị gộp.
+  - Xuất Excel (ClosedXML, 7 sheet) và JSON `pbis-export/1.0` cho một phiên bản (D-049). Số khớp dashboard / PDF. Chống formula injection. Có nút xuất trong S07.
+  - Import số thực tế / dự báo từ .xlsx / .csv (D-050):
+    - Kiểm từng dòng, trả trạng thái Thêm / Trùng / Bị từ chối.
+    - Nhập lại cùng file thì mọi dòng là Trùng. Không ghi đè số kế hoạch.
+    - S03 tab Tài sản: Áp dụng vào bản nháp → Xem trước → Lưu.
+  - Kiểm thử: unit 156, integration 127, node 115; e2e API thật `s07`, `s03-assets` xanh.
+  - Pha tiếp theo: P16 (rà soát cuối, báo cáo MVP1B).
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
