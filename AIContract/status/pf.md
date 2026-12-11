@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-12T00:45:00+07:00
+- Cập nhật: 2026-12-12T01:00:00+07:00
+- **ui-kit 1.2.0 đã vào đủ FE**: Admin FE `8bfbe64`, billing-admin `a7691ee` (PAFE-MSG-0084), sales-app `f36d749` (A-SM, PR #17). Còn FE PBIS (A-PB) tùy A-PB. Chỉ FE, không cần chạy hồi quy API.
 - **PBIS phần A-PF xong** (PF-MSG-0058): IIS `pbis.web.config` + `install-site -App pbis`, `check-production`, DEPLOY/LOCAL_DEV, `run-all` (PBIS.Api 5410, pbis-app 4340), dev-fixtures (3 nhân viên PBIS), `/svc/pbis/health/`, e2e H1 có PBIS (selftest, runner.test đạt). Chờ A-PB đổi tenant DevAuth sang tenant DEV chung, rồi chạy H1 thật.
 - **PBIS đã đăng ký vào Portal** (PB-MSG-0002 → PF-MSG-0057): contracts v1 **1.2.0** (catalog, OpenAPI, fixture, ADMIN_ACCESS), ui-kit icon `chart`, Shell scope `PBIS`, Nginx DEV `/pbis/` → 4340 và `/api/pbis/` → 5410 (đã nạp lại). `/me` qua 8080: Owner 200, Viewer 200, chỉ PayrollViewer 403, không token 401. Còn Entra thật và IIS production (owner).
 - **PB-MSG-0001** (A-PB đăng ký app PBIS): ghi nhận ở PF-MSG-0056. Sẽ sửa catalog 1.2.0, ADMIN_ACCESS và mẫu Nginx khi A-PB gửi handoff P1 (API `/v1/me` chạy cổng 5410).

@@ -1,5 +1,6 @@
 # Trạng thái A-SM
 
+- 2026-12-12: sales-app chép ui-kit 1.2.0 (ô PBIS trong bộ chuyển app) và sinh lại `portal-data.fixture.ts`: SaleManagement PR #17, `main` = `f36d749`. npm test 8/8, ng build đạt. Chỉ đổi FE, không đổi API hay DB.
 - **READY-FOR-OWNER (A-SM, 2026-12-11T11:15+07:00):**
   - SaleManagement `main` = `8fc25d2`. M2 đã đạt (PF-MSG-0050).
   - Owner chạy theo thứ tự:
