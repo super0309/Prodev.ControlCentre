@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-11T20:45:00+07:00
+- Cập nhật: 2026-12-11T21:20:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -25,5 +25,10 @@
   - S01 Tổng quan `/pbis/overview`: 6 KPI của phương án đang chọn, biểu đồ số dư, "Cần chú ý", danh sách mô hình, wizard tạo mô hình trống, "Tiếp tục mô phỏng".
   - S04 So sánh `/pbis/compare`: 2–5 phiên bản ghim đúng id, chênh lệch so với tham chiếu, biểu đồ chồng có ngày xem chung, bảng tiêu chí, fork / chọn baseline có xác nhận; không xếp hạng.
   - Khoảng trống ghi lại (D-013): `ModelDto` chưa có horizon / updatedAt.
-- Tiếp theo: P6 Thư viện mẫu (PB-601…).
+- **P6 xong (2/2, PR #24–#25)**:
+  - Danh mục mẫu bất biến `pbis.TemplateVersion` (migration seed SOLO 1.0 / OFFICE 1.0, 39 khoản dùng chung, không giá mặc định); API `GET /templates`, `GET /templates/{code}/versions/{v}`, `POST .../preview` (không lưu gì). Khoản chưa duyệt hoặc giá trống → kết quả "Chưa xác định", không bao giờ 0.
+  - S05 Thư viện mẫu `/pbis/templates` + wizard dùng chung với S01: checklist Bao gồm / Không áp dụng / Để sau, preview qua backend, tạo mô hình từ SOLO/OFFICE hoặc nhập mẫu vào bản nháp có sẵn. E2E thật khớp fixture 12,9 tr / 0,9 tr.
+  - DB `Prodev.dbis` đã nâng lên migration `Templates`.
+  - Khoảng trống ghi lại (D-016): contract chỉ trả mã khoản (FE giữ nhãn, có test đối chiếu); phát hiện trùng theo nghĩa vụ/kỳ khi nhập mẫu để sau.
+- Tiếp theo: P7 AI Advisor (PB-701…, chỉ `FakeAiProvider` khi chưa có key).
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
