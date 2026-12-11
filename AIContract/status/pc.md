@@ -1,5 +1,18 @@
 # Trạng thái A-PC
 
+- **READY-FOR-OWNER (A-PC, 2026-12-11T11:15+07:00):**
+  - PickleCup.App `mvp2` = `ac809b7` (64 migration).
+  - Owner chạy theo thứ tự:
+    1. backup COPY_ONLY DB `PickleCup`;
+    2. chạy `database/sqlserver/PickleCup_CreateOrUpgrade.sql` (idempotent);
+    3. `dotnet test PickleCup.sln` và `npm ci && npm test` ở `src/frontend`;
+    4. publish PickleCup.Api, PickleCup.Admin.Api và FE.
+  - Việc của owner:
+    - cấu hình `Integrations:Billing:Mode=Real` và Entra thật theo `docs/deploy/ENTRA_INTEGRATION_SETUP.md`;
+    - đổi `CommercialMode` Pilot → Announced (thấy banner) → Enforced, rồi chạy IT23–IT30, IT34 (giải > N trận bị chặn, giải cũ được miễn);
+    - Clarity/GA4 ID và duyệt pháp lý PC-08.
+  - Không cần secret nào trong repo.
+
 - Cập nhật: 2026-12-11T10:15:00+07:00
 - Phiên: từ 2026-12-10 A-PC do phiên A-PF + A-SM đảm nhận (phiên cũ hết credit) — PC-MSG-0047
 - Hợp đồng: v1 1.1.0

@@ -1,5 +1,14 @@
 # Trạng thái A-SM
 
+- **READY-FOR-OWNER (A-SM, 2026-12-11T11:15+07:00):**
+  - SaleManagement `main` = `8fc25d2`. M2 đã đạt (PF-MSG-0050).
+  - Owner chạy theo thứ tự:
+    1. backup COPY_ONLY DB Sales;
+    2. chạy `database/sqlserver/SalesManagement_CreateOrUpgrade.sql`;
+    3. `dotnet test SalesManagement.sln`;
+    4. publish Sales.Api.
+  - Việc của owner: Entra thật (`sales-service`, `referrals.validate`) và secret HMAC webhook Billing → Sales trên máy local.
+
 - Cập nhật: 2026-12-10T23:35:00+07:00
 - **Nghiệm thu M2 đạt** (PF-MSG-0050): IT01-SALES (khách tự mua, không hoa hồng), IT02 (mã nhân viên → 1 dòng Accrual 5%), IT09 (Sales tắt rồi bật, bù sau 36s), M2-REFERRAL-API, M2-EVENT-SIGNATURE-SM. Còn: Entra thật.
 - **Bàn giao (PF-MSG-0047):** từ 22:30 phiên A-SM cũ chỉ báo tiến độ; phiên đang chạy A-PC nhận A-SM. SM-01→SM-11 đã merge, còn nghiệm thu M2 và Entra thật.
