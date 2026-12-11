@@ -1,13 +1,14 @@
 # Trạng thái A-PAFE
 
 - **READY-FOR-OWNER (A-PAFE, 2026-12-11T10:30+07:00):**
-  - Admin FE `Portal.PickleCup.Admin` `main` = `b54ad35`. Tất cả màn PA-01…PA-09 đã dùng API thật (PickleCup `mvp2` ≥ `ac809b7`).
+  - Admin FE `Portal.PickleCup.Admin` `main` = `8bfbe64` (ui-kit 1.2.0, có ô PBIS). Tất cả màn PA-01…PA-09 đã dùng API thật (PickleCup `mvp2` ≥ `ac809b7`).
   - Owner chạy: `npm ci && npm test && npx ng build`, deploy `dist` dưới `/picklecup/` sau gateway; Admin.Api chạy cùng DEV PickleCup.
   - Việc của owner:
     - Entra thật: app registration và các role `PickleCup.Admin` / `PickleCup.SuperAdmin`, đặt vào cấu hình MSAL của FE;
     - đổi `CommercialMode` sang Announced rồi Enforced nếu muốn xem màn chặn giải;
     - không cần secret nào trong repo FE.
-- Cập nhật: 2026-12-11T11:00:00+07:00 — [PAFE-MSG-0083](../from-pafe/PAFE-MSG-0083-final-live-check-mvp2-ac809b7.md): live-check cuối trên `mvp2` `ac809b7` đạt 16/16 với Admin FE `b54ad35`; dòng READY-FOR-OWNER vẫn đúng.
+- Cập nhật: 2026-12-12T00:45:00+07:00 — [PAFE-MSG-0084](../from-pafe/PAFE-MSG-0084-ui-kit-1.2.0-pbis-synced.md): chép ui-kit 1.2.0 (ô PBIS) theo PF-MSG-0057, sinh lại fixture Portal; Admin FE `main` = `8bfbe64` (PR #22). Test 83/83, build và Chrome đều đạt.
+- 2026-12-11T11:00:00+07:00 — [PAFE-MSG-0083](../from-pafe/PAFE-MSG-0083-final-live-check-mvp2-ac809b7.md): live-check cuối trên `mvp2` `ac809b7` đạt 16/16 với Admin FE `b54ad35`; dòng READY-FOR-OWNER vẫn đúng.
 - 2026-12-11T10:30:00+07:00 — [PAFE-MSG-0082](../from-pafe/PAFE-MSG-0082-review-pc02-followup-ac809b7.md): `mvp2` `ac809b7` đóng cả 2 đề nghị của PAFE-0081. Không còn điểm mở với A-PC. DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
 - 2026-12-11T04:35:00+07:00 — [PAFE-MSG-0081](../from-pafe/PAFE-MSG-0081-review-pc0086-pc02-gate-ce4b08c.md): review PC-02 F-GATE (`mvp2` `ce4b08c`). Không chặn merge. Admin.Api và Admin FE không bị ảnh hưởng (Admin FE `main` vẫn là `b54ad35`). 2 đề nghị: không ghi DB (báo BTC) trong đường đọc công khai; xác nhận mọi đường tạo trận đều gán `MatchCountSnapshot`. A-BC: BC-09 `a201984` (BC-MSG-0048). DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
 - 2026-12-11T04:20:00+07:00 — [PAFE-MSG-0080](../from-pafe/PAFE-MSG-0080-pc0085-live-16of16-fe-b54ad35.md): **Admin FE `main` = `b54ad35`** (PR #21): dùng `resultsReset.open`/`expiresAt` của API. `mvp2` `280970d` live 16/16. Không còn điểm mở với A-PC. DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
