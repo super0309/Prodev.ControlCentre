@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-12T09:00:00+07:00
+- Cập nhật: 2026-12-12T11:00:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -108,4 +108,15 @@
     - Commitment Committed / Paid bị dời → 409 `COMMITMENT_CONFLICT` cho đến khi đối chiếu. openapi thêm `delta` (D-041).
   - Kiểm thử: unit 130, integration 120, node 92; `check.ps1` xanh.
   - Pha tiếp theo: P13.
+- **P13 xong (3/3, PR #52–#54)**: tài sản, kế toán ngoài, actual / forecast.
+  - Engine `pbis-engine/1.2.0` tính khấu hao tài sản:
+    - Đường thẳng theo lũy kế làm tròn: 40 tr / 48 tháng → tháng 12 lũy kế 10 tr, NBV 30 tr.
+    - Khấu hao là chi phí không dùng tiền, dòng tiền không đổi. Kết quả có `assetView` (nguyên giá, lũy kế, NBV).
+    - Mỗi tài sản một nguồn khấu hao (bản ghi hoặc binding Depreciation) (D-042).
+  - Ngày chốt số thực `actualCutoff`:
+    - Tiền đầu kỳ + thu chi tới ngày chốt phải khớp số dư thực tế, không thì tiền dự báo sau ngày chốt là Chưa xác định.
+    - Số thực tế thay sự kiện dự báo, không cộng hai lần. Số liệu kế toán ngoài không đổi tiền (D-043).
+  - S03 tab Tài sản sửa được (bản nháp → xem trước → lưu), có bảng thực tế / dự báo và số liệu kế toán ngoài (D-044).
+  - Kiểm thử: unit 137, integration 122, node 97; e2e API thật `s03-assets` xanh.
+  - Pha tiếp theo: P14.
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
