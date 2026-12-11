@@ -4,14 +4,14 @@
 
 $catalogPath = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "AIContract\contracts\v1\app-catalog.json"
 $catalog = Get-Content -Raw -Encoding UTF8 -LiteralPath $catalogPath | ConvertFrom-Json
-$owners = @{ PICKLECUP_ADMIN = "A-PC"; BILLING_ADMIN = "A-BC"; SALES = "A-SM" }
-$systems = @{ PICKLECUP_ADMIN = "PickleCupAdmin"; BILLING_ADMIN = "Billing"; SALES = "Sales" }
+$owners = @{ PICKLECUP_ADMIN = "A-PC"; BILLING_ADMIN = "A-BC"; SALES = "A-SM"; PBIS = "A-PB" }
+$systems = @{ PICKLECUP_ADMIN = "PickleCupAdmin"; BILLING_ADMIN = "Billing"; SALES = "Sales"; PBIS = "Pbis" }
 
 $h1Scenarios = @()
 foreach ($app in $catalog.apps) {
     $h1Scenarios += [pscustomobject]@{
         Id = "H1-ME-$($app.code)"; Milestone = "H1"; Ref = "14 sec.10, ADMIN_ACCESS.md"
-        Title = "$($app.code) /me: 14 DEV staff get 200 with their roles or 403"
+        Title = "$($app.code) /me: every DEV staff gets 200 with their roles or 403"
         Needs = @($systems[$app.code]); Owner = $owners[$app.code]
         Data = $app
         Run = {
@@ -25,8 +25,12 @@ foreach ($app in $catalog.apps) {
                         $j = $r.Json
                         [void](Assert-True ($j -and $j.oid -eq $st.oid -and $j.tid -eq $st.tid) "$($st.key) /me returns own oid/tid" $s.Owner $r)
                         $got = if ($j -and $j.PSObject.Properties["roles"]) { @($j.roles) } else { @() }
-                        $same = ((@($mine | Sort-Object) -join ",") -eq (@($got | Sort-Object) -join ","))
-                        [void](Assert-True $same "$($st.key) roles = $($mine -join ',') (got $($got -join ','))" $s.Owner $r)
+                        # 1.2.0: /me may also list additive roles of the same API (PBIS.PayrollViewer). The app roles in
+                        # the answer must match exactly, and every role returned must belong to the caller.
+                        $gotApp = @($got | Where-Object { $app.roles -contains $_ })
+                        $same = ((@($mine | Sort-Object) -join ",") -eq (@($gotApp | Sort-Object) -join ","))
+                        $own = @($got | Where-Object { $st.roles -notcontains $_ }).Count -eq 0
+                        [void](Assert-True ($same -and $own) "$($st.key) roles = $($mine -join ',') (got $($got -join ','))" $s.Owner $r)
                     }
                 }
                 else {

@@ -30,11 +30,14 @@ $apps = @(
     @{ Name = 'Billing.Worker';      Kind = 'worker';              Dir = 'BillingCentre\src\backend\Billing.Worker' }
     @{ Name = 'Sales.Api';           Kind = 'api';    Port = 5310; Dir = 'SaleManagement\src\backend\Sales.Api' }
     @{ Name = 'Sales.Worker';        Kind = 'worker';              Dir = 'SaleManagement\src\backend\Sales.Worker' }
+    # PBIS: DevAuth must accept the shared DEV tenant of dev-fixtures.json (PF-MSG-0058) until DBIS sets it itself.
+    @{ Name = 'PBIS.Api';            Kind = 'api';    Port = 5410; Dir = 'DBIS\src\backend\PBIS.Api'; Env = @{ 'Auth__DevAuth__TenantId' = 'TENANT' } }
     @{ Name = 'picklecup-web';       Kind = 'web';    Port = 4200; Dir = 'PickleCup.App\src\frontend';                Path = '/' }
     @{ Name = 'portal-shell';        Kind = 'web';    Port = 4300; Dir = (Join-Path (Split-Path -Leaf $repo) 'src\portal-shell'); Path = '/'; Cmd = $shellCmd }
     @{ Name = 'picklecup-admin';     Kind = 'web';    Port = 4310; Dir = 'Portal.PickleCup.Admin';                    Path = '/picklecup/' }
     @{ Name = 'billing-admin';       Kind = 'web';    Port = 4320; Dir = 'BillingCentre\src\frontend\billing-admin';  Path = '/billing/' }
     @{ Name = 'sales-app';           Kind = 'web';    Port = 4330; Dir = 'SaleManagement\src\frontend\sales-app';     Path = '/sales/' }
+    @{ Name = 'pbis-app';            Kind = 'web';    Port = 4340; Dir = 'DBIS\src\frontend\pbis-app';               Path = '/pbis/' }
 )
 
 function Test-App($a) {
@@ -80,12 +83,18 @@ foreach ($a in $selected) {
         }
     }
     $title = "`$Host.UI.RawUI.WindowTitle = 'DEV $($a.Name)'"
-    $script = "$title; $envBlock; Set-Location -LiteralPath '$dir'; $cmd"
+    $appEnv = ''
+    if ($a.Env) {
+        $tenant = (Get-Content -Raw -Encoding UTF8 -LiteralPath $fixtures | ConvertFrom-Json).tenant.tid
+        $appEnv = ($a.Env.GetEnumerator() | ForEach-Object { "`$env:$($_.Key) = '$($_.Value.Replace('TENANT', $tenant))'" }) -join '; '
+        $appEnv = "; $appEnv"
+    }
+    $script = "$title; $envBlock$appEnv; Set-Location -LiteralPath '$dir'; $cmd"
     Start-Process powershell -ArgumentList @('-NoExit', '-NoProfile', '-Command', $script) | Out-Null
     Write-Output "start  $($a.Name) $(if ($a.Port) { "-> 127.0.0.1:$($a.Port)" })"
 }
 
 Write-Output ''
-Write-Output 'Admin host : http://localhost:8080/   (Shell, /picklecup/, /billing/, /sales/, /api/*, /svc/*)'
+Write-Output 'Admin host : http://localhost:8080/   (Shell, /picklecup/, /billing/, /sales/, /pbis/, /api/*, /svc/*)'
 Write-Output 'Public host: http://localhost:8081/   (PickleCup web, /api, /hubs, /integration)'
 Write-Output 'Stop nginx : powershell -NoProfile -File local/nginx.ps1 stop'

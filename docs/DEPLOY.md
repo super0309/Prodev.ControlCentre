@@ -17,21 +17,22 @@ PayOS ─────────────────https─> Nginx :443 {B
                          ├─ PickleCupAdminWeb :5101 ─ /picklecup/ (tĩnh) + /api/picklecup-admin/ → 127.0.0.1:5110
                          ├─ BillingWeb :5201 ──────── /billing/ (tĩnh) + /api/billing-admin/ → 127.0.0.1:5210/admin/
                          │                            + /v1/, /health/ → 127.0.0.1:5210
-                         └─ SalesWeb :5301 ────────── /sales/ (tĩnh) + /api/sales/ → 127.0.0.1:5310
-                                                      + /v1/referrals/, /integration/billing/, /health/ → 127.0.0.1:5310
-             Windows Service: PickleCupAdminApi :5110, BillingApi :5210, BillingWorker, SalesApi :5310, SalesWorker
+                         ├─ SalesWeb :5301 ────────── /sales/ (tĩnh) + /api/sales/ → 127.0.0.1:5310
+                         │                            + /v1/referrals/, /integration/billing/, /health/ → 127.0.0.1:5310
+                         └─ PbisWeb :5401 ─────────── /pbis/ (tĩnh) + /api/pbis/ → 127.0.0.1:5410, + /health/
+             Windows Service: PickleCupAdminApi :5110, BillingApi :5210, BillingWorker, SalesApi :5310, SalesWorker, PbisApi :5410
                                    │ SQL, Encrypt=True
                                    ▼
-             Máy DB: PickleCup, BillingCentre, SalesManagement (+ SharedSecretVault), mỗi hệ một login SQL
+             Máy DB: PickleCup, BillingCentre, SalesManagement, Prodev.dbis (+ SharedSecretVault), mỗi hệ một login SQL
 ```
 
 | Thành phần | Cổng | Nghe ở | Mở cho |
 |---|---|---|---|
 | Nginx | 80, 443 | mọi IP | Internet (duy nhất) |
 | IIS PickleCup (đang chạy) | 5000 | như MVP1 | Nginx |
-| IIS ProdevPortal / PickleCupAdminWeb / BillingWeb / SalesWeb | 5100 / 5101 / 5201 / 5301 | `127.0.0.1` khi Nginx cùng máy; IP LAN khi tách máy | Nginx; máy gọi service-to-service (`-AllowIp`) |
+| IIS ProdevPortal / PickleCupAdminWeb / BillingWeb / SalesWeb / PbisWeb | 5100 / 5101 / 5201 / 5301 / 5401 | `127.0.0.1` khi Nginx cùng máy; IP LAN khi tách máy | Nginx; máy gọi service-to-service (`-AllowIp`) |
 | PickleCup.Api (đang chạy) | 5098 | `127.0.0.1` | IIS cùng máy |
-| PickleCup.Admin.Api / Billing.Api / Sales.Api | 5110 / 5210 / 5310 | `127.0.0.1` | IIS cùng máy |
+| PickleCup.Admin.Api / Billing.Api / Sales.Api / PBIS.Api | 5110 / 5210 / 5310 / 5410 | `127.0.0.1` | IIS cùng máy |
 | SQL Server (máy DB) | 1433 | IP LAN máy DB | IP máy app |
 
 Cổng API giữ đúng cổng DEV (`15` §9) để cấu hình hai môi trường giống nhau.
@@ -147,6 +148,7 @@ Mỗi hệ tự build gói service (`dotnet publish -c Release -r win-x64 --self
 | `BillingWorker` | `C:\services\BillingWorker\Billing.Worker.exe` | **tài khoản riêng** `NT SERVICE\BillingWorker` | `15` §8 #6: worker không dùng chung tài khoản với API |
 | `SalesApi` | `C:\services\SalesApi\Sales.Api.exe` | `NT SERVICE\SalesApi` | |
 | `SalesWorker` | `C:\services\SalesWorker\Sales.Worker.exe` | `NT SERVICE\SalesWorker` | |
+| `PbisApi` | `C:\services\PbisApi\PBIS.Api.exe` | `NT SERVICE\PbisApi` | gói từ `DBIS/scripts/package.ps1`, cần Chromium cho PDF (`install-chromium.ps1`, `RUN.md`); không gọi service-to-service |
 
 Ví dụ với Billing.Api (PowerShell Admin):
 

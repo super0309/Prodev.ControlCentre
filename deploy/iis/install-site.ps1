@@ -5,17 +5,17 @@
   PickleCup.App/scripts/deploy/iis/install-frontend-iis.ps1, but non-interactive and with -Plan.
 
 .PARAMETER App
-  portal | picklecup-admin | billing | sales
+  portal | picklecup-admin | billing | sales | pbis
 
 .PARAMETER SourceDir
   Angular build output (folder with index.html), e.g. dist\billing-admin\browser. Copied to the site root
-  (portal) or to <root>\<prefix>\ (picklecup, billing, sales). Omit to only (re)configure IIS.
+  (portal) or to <root>\<prefix>\ (picklecup, billing, sales, pbis). Omit to only (re)configure IIS.
 
 .PARAMETER PhysicalPath
   Site root. Default C:\inetpub\prodev\<App>.
 
 .PARAMETER Port / ApiPort
-  Default: portal 5100; picklecup-admin 5101 -> 5110; billing 5201 -> 5210; sales 5301 -> 5310.
+  Default: portal 5100; picklecup-admin 5101 -> 5110; billing 5201 -> 5210; sales 5301 -> 5310; pbis 5401 -> 5410.
 
 .PARAMETER NginxIp
   Leave empty when Nginx runs on this machine: the site binds 127.0.0.1 only and no firewall rule is made.
@@ -35,7 +35,7 @@
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)][ValidateSet("portal", "picklecup-admin", "billing", "sales")][string]$App,
+    [Parameter(Mandatory = $true)][ValidateSet("portal", "picklecup-admin", "billing", "sales", "pbis")][string]$App,
     [string]$SourceDir,
     [string]$PhysicalPath,
     [int]$Port,
@@ -52,6 +52,7 @@ $apps = @{
     "picklecup-admin" = @{ Site = "PickleCupAdminWeb"; Port = 5101; ApiPort = 5110; Prefix = "picklecup" }
     "billing"         = @{ Site = "BillingWeb";        Port = 5201; ApiPort = 5210; Prefix = "billing" }
     "sales"           = @{ Site = "SalesWeb";          Port = 5301; ApiPort = 5310; Prefix = "sales" }
+    "pbis"            = @{ Site = "PbisWeb";           Port = 5401; ApiPort = 5410; Prefix = "pbis" }
 }
 $cfg = $apps[$App]
 $site = $cfg.Site

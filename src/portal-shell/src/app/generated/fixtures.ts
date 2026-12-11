@@ -297,6 +297,34 @@ export const FIXTURES: FixtureData = {
       ]
     },
     {
+      "key": "pbis-founder",
+      "oid": "00000000-0000-4000-8000-000000000015",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV PBIS Founder",
+      "roles": [
+        "PBIS.Owner",
+        "PBIS.PayrollViewer"
+      ]
+    },
+    {
+      "key": "pbis-viewer",
+      "oid": "00000000-0000-4000-8000-000000000016",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV PBIS Viewer",
+      "roles": [
+        "PBIS.Viewer"
+      ]
+    },
+    {
+      "key": "pbis-payroll-only",
+      "oid": "00000000-0000-4000-8000-000000000017",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV PBIS chỉ xem lương (không mở được app)",
+      "roles": [
+        "PBIS.PayrollViewer"
+      ]
+    },
+    {
       "key": "no-role",
       "oid": "00000000-0000-4000-8000-000000000014",
       "tid": "00000000-dead-4bee-8000-000000000001",
