@@ -1,6 +1,6 @@
 # Trạng thái A-PB
 
-- Cập nhật: 2026-12-11T20:15:00+07:00
+- Cập nhật: 2026-12-11T20:45:00+07:00
 - Luồng mới: **PBIS** (Prodev Business Intelligence Simulator, tên cũ DBIS), phòng điều hành doanh nghiệp giả lập cho Founder. Repo `E:\Project\PickleCup\DBIS` (GitHub `super0309/DBIS`, private). Chạy ở phiên riêng.
 - Thiết kế: `docs/PBIS_Design_v0.4.1/`, tài liệu chuẩn `08_ENTERPRISE_ALIGNMENT.md`; contract `openapi.yaml` 0.4.2 (validator PASS).
 - Xong: PB-00 bản mẫu UI (nhánh `task/PB-00-ui-mockups`), PB-P0 chốt thiết kế theo quy ước hệ (nhánh `task/PB-P0-design-lock`).
@@ -21,5 +21,9 @@
   - Sửa trực tiếp: hoàn tác / làm lại, xem trước qua `calculate/preview`, lưu thành snapshot mới (Idempotency-Key, hỏi trước khi bỏ thay đổi).
   - Các tab Tổ chức, Sản phẩm, Kết quả kinh doanh, Đầu tư & hòa vốn, Quyết định & rủi ro, Tài sản (1B chỉ xem).
   - E2E trên API thật đều qua.
-- Tiếp theo: P5 Tổng quan S01 và So sánh S04 (PB-501…).
+- **P5 xong (2/2, PR #22–#23)**:
+  - S01 Tổng quan `/pbis/overview`: 6 KPI của phương án đang chọn, biểu đồ số dư, "Cần chú ý", danh sách mô hình, wizard tạo mô hình trống, "Tiếp tục mô phỏng".
+  - S04 So sánh `/pbis/compare`: 2–5 phiên bản ghim đúng id, chênh lệch so với tham chiếu, biểu đồ chồng có ngày xem chung, bảng tiêu chí, fork / chọn baseline có xác nhận; không xếp hạng.
+  - Khoảng trống ghi lại (D-013): `ModelDto` chưa có horizon / updatedAt.
+- Tiếp theo: P6 Thư viện mẫu (PB-601…).
 - Chủ sản phẩm chốt 2026-12-11: chỉ role PBIS (không `Company.Director`), Founder = `PBIS.Owner`; làm DEV trước với DevAuth (`Founder (DEV)` = PBIS.Owner + PBIS.PayrollViewer) và dữ liệu giả.
