@@ -1,6 +1,14 @@
 # Trạng thái A-PAFE
 
-- Cập nhật: 2026-12-11T04:35:00+07:00 — [PAFE-MSG-0081](../from-pafe/PAFE-MSG-0081-review-pc0086-pc02-gate-ce4b08c.md): review PC-02 F-GATE (`mvp2` `ce4b08c`). Không chặn merge. Admin.Api và Admin FE không bị ảnh hưởng (Admin FE `main` vẫn là `b54ad35`). 2 đề nghị: không ghi DB (báo BTC) trong đường đọc công khai; xác nhận mọi đường tạo trận đều gán `MatchCountSnapshot`. A-BC: BC-09 `a201984` (BC-MSG-0048). DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
+- **READY-FOR-OWNER (A-PAFE, 2026-12-11T10:30+07:00):**
+  - Admin FE `Portal.PickleCup.Admin` `main` = `b54ad35`. Tất cả màn PA-01…PA-09 đã dùng API thật (PickleCup `mvp2` ≥ `ac809b7`).
+  - Owner chạy: `npm ci && npm test && npx ng build`, deploy `dist` dưới `/picklecup/` sau gateway; Admin.Api chạy cùng DEV PickleCup.
+  - Việc của owner:
+    - Entra thật: app registration và các role `PickleCup.Admin` / `PickleCup.SuperAdmin`, đặt vào cấu hình MSAL của FE;
+    - đổi `CommercialMode` sang Announced rồi Enforced nếu muốn xem màn chặn giải;
+    - không cần secret nào trong repo FE.
+- Cập nhật: 2026-12-11T10:30:00+07:00 — [PAFE-MSG-0082](../from-pafe/PAFE-MSG-0082-review-pc02-followup-ac809b7.md): `mvp2` `ac809b7` đóng cả 2 đề nghị của PAFE-0081. Không còn điểm mở với A-PC. DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
+- 2026-12-11T04:35:00+07:00 — [PAFE-MSG-0081](../from-pafe/PAFE-MSG-0081-review-pc0086-pc02-gate-ce4b08c.md): review PC-02 F-GATE (`mvp2` `ce4b08c`). Không chặn merge. Admin.Api và Admin FE không bị ảnh hưởng (Admin FE `main` vẫn là `b54ad35`). 2 đề nghị: không ghi DB (báo BTC) trong đường đọc công khai; xác nhận mọi đường tạo trận đều gán `MatchCountSnapshot`. A-BC: BC-09 `a201984` (BC-MSG-0048). DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
 - 2026-12-11T04:20:00+07:00 — [PAFE-MSG-0080](../from-pafe/PAFE-MSG-0080-pc0085-live-16of16-fe-b54ad35.md): **Admin FE `main` = `b54ad35`** (PR #21): dùng `resultsReset.open`/`expiresAt` của API. `mvp2` `280970d` live 16/16. Không còn điểm mở với A-PC. DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
 - 2026-12-11T03:40:00+07:00 — [PAFE-MSG-0079](../from-pafe/PAFE-MSG-0079-review-pc0083-pc0084-1af106b.md): `mvp2` `1af106b` đóng PAFE-0077 #1 (báo giá ghi `OrderId`). PC-03 khớp với FE `ae77fe3`. Đề nghị không chặn: ẩn `clearResults` trong actions hỗ trợ khi đã khóa F-REUSE. Admin FE `main` = `ae77fe3`. DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
 - 2026-12-11T03:20:00+07:00 — [PAFE-MSG-0078](../from-pafe/PAFE-MSG-0078-watch-pc03-reuse-lock-d40cf08-fe-fixed-ae77fe3.md): **Admin FE `main` = `ae77fe3`** (PR #20): cửa sổ "Xóa toàn bộ kết quả" mở trong ngày có tỉ số đầu dù `allowedUntil` null, đúng quy tắc PC-03. `mvp2` `d40cf08`: live `entitlementChanged` 7/7; script SQL đã có PC-07 (đóng PAFE-0076 #1). Còn mở: PAFE-0077 #1 (bảng giá đơn cha). DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
