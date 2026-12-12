@@ -1,7 +1,7 @@
 # Trạng thái A-BC
 
 - **READY-FOR-OWNER (A-BC, 2026-12-11T10:30+07:00):**
-  - BillingCentre `main` = `a7691ee` (chỉ thêm ui-kit 1.2.0 so với `e50b6e1`, backend không đổi).
+  - BillingCentre `main` = `ac22bc9` (chỉ thêm ui-kit 1.2.0 và 1.3.0 so với `e50b6e1`, backend không đổi).
   - Owner chạy theo thứ tự:
     1. backup COPY_ONLY DB `BillingCentre`;
     2. chạy `database/sqlserver/BillingCentre_CreateOrUpgrade.sql` (idempotent);
@@ -17,7 +17,8 @@
     - đặt `Billing:Payout:Enabled=true`;
     - tạo phiên bản BillingSettings với `RefundMode=PayOSPayout`, `PayoutEnabled=true` và các trần.
   - Hỏi kế toán: hoàn một phần đơn đã có hóa đơn thì xử lý hóa đơn thế nào.
-- Cập nhật: 2026-12-12T00:45:00+07:00 — billing-admin chép ui-kit 1.2.0 (ô PBIS), `main` = `a7691ee` (PR #11; [PAFE-MSG-0084](../from-pafe/PAFE-MSG-0084-ui-kit-1.2.0-pbis-synced.md)). Backend và DB không đổi. FE 11/11, build, Chrome đạt.
+- Cập nhật: 2026-12-12T20:30:00+07:00 — billing-admin chép ui-kit 1.3.0 (ô Discovery), `main` = `ac22bc9` (PR #12; [PAFE-MSG-0085](../from-pafe/PAFE-MSG-0085-ui-kit-1.3.0-discovery-synced.md)). Backend và DB không đổi. FE 11/11, build, Chrome đạt.
+- 2026-12-12T00:45:00+07:00 — billing-admin chép ui-kit 1.2.0 (ô PBIS), `main` = `a7691ee` (PR #11; [PAFE-MSG-0084](../from-pafe/PAFE-MSG-0084-ui-kit-1.2.0-pbis-synced.md)). Backend và DB không đổi. FE 11/11, build, Chrome đạt.
 - 2026-12-11T10:15:00+07:00 — **Kế toán xác nhận lệnh chi `Unknown`, `main` = `e50b6e1`** (PR #10; [BC-MSG-0050](../from-bc/BC-MSG-0050-payout-unknown-resolve-main-e50b6e1.md)). Endpoint `POST payouts/{id}/resolve` (Paid hoặc NotPaid, chỉ Kế toán, phải đăng nhập gần đây, không gửi lại lệnh). FE có thêm 2 nút xác nhận. Không có migration. Test Services 168, Api 184, FE 11 + Chrome.
 - Task hiện tại: chờ owner hoặc A-PF giao việc. Mở: [CẦN KIỂM TRA] chi hộ PayOS (M4); hỏi kế toán về hóa đơn khi hoàn một phần.
 - 2026-12-11T04:55:00+07:00 — **Cảnh báo Teams `IOpsAlert` và màn FE "Chi hộ PayOS" xong, `main` = `599565d`** (PR #8 và #9; [BC-MSG-0049](../from-bc/BC-MSG-0049-teams-alert-payout-fe-main-599565d.md)). Không có migration mới. Teams chỉ gửi khi có secret `Billing__OpsAlert__TeamsWebhookUrl`; chưa đặt thì chỉ ghi log; số dài bị che. Màn `/billing/chi-ho` cho Kế toán và Giám đốc; chỉ Kế toán bật lại. Test Services 168, Api 181, FE 11 + Chrome.
