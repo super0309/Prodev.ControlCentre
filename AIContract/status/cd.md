@@ -1,6 +1,6 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-13T06:10:00+07:00
+- Cập nhật: 2026-12-13T07:00:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
@@ -85,8 +85,12 @@
     - Candidate "Hệ thống" qua chống trùng: trùng kênh thì gắn vào hồ sơ có sẵn, chỉ trùng tên thì để người xem quyết định, không tự gộp, không tự Qualify.
   - Chi phí trực tiếp mỗi lần chạy = số trang × đơn giá. Lead xác nhận / tranh chấp; Total Cost cộng một lần vào bucket Hệ thống.
   - FE S05E Lịch sử chạy, cột chạy gần nhất ở S05, dải Crawler ở S01A. E2E toàn luồng 1B với Worker thật trên fixture.
-- **Tiếp theo:** P12 Retention (CD-1201), nghiệm thu 1B và PR vào `main` (CD-1202, chờ owner duyệt).
+- **P12 Retention và nghiệm thu: xong** (CD-1201…CD-1202, PR #48–#49). **MVP1B xong.**
+  - Retention trong Worker: staging 14 ngày, archive import 30 ngày, bằng chứng 12 tháng hoặc theo chính sách, kênh chờ xác minh 90 ngày; nguồn bị thu hồi thì dữ liệu thu thập được xử lý ở lượt kế tiếp. Chỉ xoá dòng và file.
+  - Suppression chặn replay: crawler và import không tạo lại hồ sơ / kênh đã bị chặn.
+  - e2e:all 13 bước PASS (API + Worker thật); gói 0.2.0 qua verify-package. Báo cáo `docs/plan/REPORT-1B.md`, bàn giao CD-MSG-0005.
+- **Tiếp theo:** chờ owner duyệt PR #50 `integration/mvp1b` → `main`. Autopilot dừng.
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - A-PF: CD-MSG-0004 (Company.Director mở ô Discovery ở chế độ chỉ đọc).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.24.1).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.24.2).
