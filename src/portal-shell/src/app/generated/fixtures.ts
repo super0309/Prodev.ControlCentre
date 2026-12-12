@@ -3,7 +3,7 @@
 import type { FixtureData } from "@prodev/ui-kit";
 
 export const FIXTURES: FixtureData = {
-  "contractVersion": "1.2.0",
+  "contractVersion": "1.3.0",
   "scenarios": [
     {
       "name": "billing-only",
@@ -11,7 +11,8 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 200,
         "SALES": 403,
-        "PBIS": 403
+        "PBIS": 403,
+        "DISCOVERY": 403
       },
       "enabled": [
         "BILLING_ADMIN"
@@ -24,7 +25,8 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 403,
         "SALES": 200,
-        "PBIS": 403
+        "PBIS": 403,
+        "DISCOVERY": 403
       },
       "enabled": [
         "SALES"
@@ -37,7 +39,8 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 200,
         "BILLING_ADMIN": 403,
         "SALES": 403,
-        "PBIS": 403
+        "PBIS": 403,
+        "DISCOVERY": 403
       },
       "enabled": [
         "PICKLECUP_ADMIN"
@@ -50,7 +53,8 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 200,
         "BILLING_ADMIN": 200,
         "SALES": 403,
-        "PBIS": 403
+        "PBIS": 403,
+        "DISCOVERY": 403
       },
       "enabled": [
         "PICKLECUP_ADMIN",
@@ -64,7 +68,8 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 403,
         "SALES": 403,
-        "PBIS": 403
+        "PBIS": 403,
+        "DISCOVERY": 403
       },
       "enabled": [],
       "unavailable": []
@@ -75,7 +80,8 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 401,
         "BILLING_ADMIN": 200,
         "SALES": 403,
-        "PBIS": 403
+        "PBIS": 403,
+        "DISCOVERY": 403
       },
       "enabled": [
         "BILLING_ADMIN"
@@ -88,7 +94,8 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 200,
         "BILLING_ADMIN": 503,
         "SALES": 200,
-        "PBIS": 403
+        "PBIS": 403,
+        "DISCOVERY": 403
       },
       "enabled": [
         "PICKLECUP_ADMIN",
@@ -104,7 +111,8 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 200,
         "SALES": 0,
-        "PBIS": 403
+        "PBIS": 403,
+        "DISCOVERY": 403
       },
       "enabled": [
         "BILLING_ADMIN"
@@ -119,7 +127,8 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 403,
         "SALES": 403,
-        "PBIS": 200
+        "PBIS": 200,
+        "DISCOVERY": 403
       },
       "enabled": [
         "PBIS"
@@ -132,9 +141,39 @@ export const FIXTURES: FixtureData = {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 403,
         "SALES": 403,
-        "PBIS": 403
+        "PBIS": 403,
+        "DISCOVERY": 403
       },
       "enabled": [],
+      "unavailable": []
+    },
+    {
+      "name": "discovery-only",
+      "statusByApp": {
+        "PICKLECUP_ADMIN": 403,
+        "BILLING_ADMIN": 403,
+        "SALES": 403,
+        "PBIS": 403,
+        "DISCOVERY": 200
+      },
+      "enabled": [
+        "DISCOVERY"
+      ],
+      "unavailable": []
+    },
+    {
+      "name": "director-not-discovery",
+      "statusByApp": {
+        "PICKLECUP_ADMIN": 403,
+        "BILLING_ADMIN": 200,
+        "SALES": 200,
+        "PBIS": 403,
+        "DISCOVERY": 403
+      },
+      "enabled": [
+        "BILLING_ADMIN",
+        "SALES"
+      ],
       "unavailable": []
     }
   ],
@@ -169,6 +208,14 @@ export const FIXTURES: FixtureData = {
       "displayName": "DEV PBIS Founder",
       "roles": [
         "PBIS.Owner"
+      ]
+    },
+    "DISCOVERY": {
+      "oid": "00000000-0000-4000-8000-000000000005",
+      "tid": "00000000-0000-4000-8000-000000000099",
+      "displayName": "DEV Discovery Lead",
+      "roles": [
+        "Discovery.Lead"
       ]
     }
   },
@@ -322,6 +369,33 @@ export const FIXTURES: FixtureData = {
       "name": "DEV PBIS chỉ xem lương (không mở được app)",
       "roles": [
         "PBIS.PayrollViewer"
+      ]
+    },
+    {
+      "key": "cd-lead",
+      "oid": "00000000-0000-4000-8000-000000000018",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Discovery Lead Hà Nội",
+      "roles": [
+        "Discovery.Lead"
+      ]
+    },
+    {
+      "key": "cd-employee",
+      "oid": "00000000-0000-4000-8000-000000000019",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Discovery Nhân viên A",
+      "roles": [
+        "Discovery.Employee"
+      ]
+    },
+    {
+      "key": "cd-admin",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Discovery Admin",
+      "roles": [
+        "Discovery.Admin"
       ]
     },
     {

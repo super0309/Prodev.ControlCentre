@@ -4,8 +4,8 @@
 
 $catalogPath = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "AIContract\contracts\v1\app-catalog.json"
 $catalog = Get-Content -Raw -Encoding UTF8 -LiteralPath $catalogPath | ConvertFrom-Json
-$owners = @{ PICKLECUP_ADMIN = "A-PC"; BILLING_ADMIN = "A-BC"; SALES = "A-SM"; PBIS = "A-PB" }
-$systems = @{ PICKLECUP_ADMIN = "PickleCupAdmin"; BILLING_ADMIN = "Billing"; SALES = "Sales"; PBIS = "Pbis" }
+$owners = @{ PICKLECUP_ADMIN = "A-PC"; BILLING_ADMIN = "A-BC"; SALES = "A-SM"; PBIS = "A-PB"; DISCOVERY = "A-CD" }
+$systems = @{ PICKLECUP_ADMIN = "PickleCupAdmin"; BILLING_ADMIN = "Billing"; SALES = "Sales"; PBIS = "Pbis"; DISCOVERY = "Discovery" }
 
 $h1Scenarios = @()
 foreach ($app in $catalog.apps) {

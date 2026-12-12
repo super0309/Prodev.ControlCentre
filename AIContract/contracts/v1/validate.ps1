@@ -7,10 +7,10 @@ $version = (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoo
 if ($version -ne $document.info.version -or $catalog.version -ne $version -or $fixtures.version -ne $version) {
     throw 'Catalog, OpenAPI, fixtures and VERSION must agree.'
 }
-if ($catalog.apps.Count -ne 4 -or @($document.paths.PSObject.Properties).Count -ne 4) {
-    throw 'Expected exactly four app access endpoints.'
+if ($catalog.apps.Count -ne 5 -or @($document.paths.PSObject.Properties).Count -ne 5) {
+    throw 'Expected exactly five app access endpoints.'
 }
-if (@($catalog.apps.code | Sort-Object -Unique).Count -ne 4 -or @($catalog.apps.path | Sort-Object -Unique).Count -ne 4) {
+if (@($catalog.apps.code | Sort-Object -Unique).Count -ne 5 -or @($catalog.apps.path | Sort-Object -Unique).Count -ne 5) {
     throw 'App IDs and frontend paths must be unique.'
 }
 

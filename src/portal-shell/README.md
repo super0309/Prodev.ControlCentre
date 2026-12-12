@@ -35,13 +35,14 @@ Mở http://localhost:8080/. Trang đăng nhập DEV có hai cách vào:
     "PICKLECUP_ADMIN": "api://<picklecup-admin-api>/access_as_user",
     "BILLING_ADMIN": "api://<billing-api>/access_as_user",
     "SALES": "api://<sales-api>/access_as_user",
-    "PBIS": "api://<pbis-api>/access_as_user"
+    "PBIS": "api://<pbis-api>/access_as_user",
+    "DISCOVERY": "api://<discovery-api>/access_as_user"
   },
   "idleMinutes": 30
 }
 ```
 
-Đăng ký SPA với redirect URI `https://{ADMIN_HOST}/` (DEV: `http://localhost:8080/`). SPA không có client secret. Cấp delegated permission tới bốn API và admin consent.
+Đăng ký SPA với redirect URI `https://{ADMIN_HOST}/` (DEV: `http://localhost:8080/`). SPA không có client secret. Cấp delegated permission tới năm API và admin consent.
 
 Khi thiếu cấu hình, trang đăng nhập báo lỗi cấu hình và không gọi Entra.
 

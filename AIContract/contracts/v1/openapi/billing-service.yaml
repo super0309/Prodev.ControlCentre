@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Billing Centre — service API v1
-  version: 1.2.0
+  version: 1.3.0
   description: |
     API service-to-service của Billing cho PickleCup, Sales và PickleCup Admin API (đặc tả `13` §2–§5, §9).
     Không dùng cho trình duyệt. Route nhân viên `/admin/v1/...` nằm ngoài file này.

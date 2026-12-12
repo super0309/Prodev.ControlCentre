@@ -149,7 +149,7 @@ test("problem: HttpErrorResponse, plain body and network error", () => {
   assert.ok(!isReauthRequired({ status: 401, error: { code: "UNAUTHORIZED" } }));
 });
 
-test("access rules: the 10 shellScenarios of admin-access.json", () => {
+test("access rules: the 12 shellScenarios of admin-access.json", () => {
   const catalog = read("AIContract/contracts/v1/app-catalog.json");
   const access = read("AIContract/contracts/v1/examples/admin-access.json");
   const apps = sortedApps(catalog);

@@ -28,13 +28,13 @@ function Invoke-Case([string]$name, [switch]$Bug, [scriptblock]$expect) {
     }
 }
 
-Invoke-Case "correct providers -> 8 PASS, exit 0" -expect {
+Invoke-Case "correct providers -> 10 PASS, exit 0" -expect {
     param($res, $code)
-    $code -eq 0 -and @($res | Where-Object Status -eq "PASS").Count -eq 8
+    $code -eq 0 -and @($res | Where-Object Status -eq "PASS").Count -eq 10
 }
 Invoke-Case "Sales leaks roles of other apps -> H1-ME-SALES FAIL, exit 1" -Bug -expect {
     param($res, $code)
-    $code -eq 1 -and ($res | Where-Object Id -eq "H1-ME-SALES").Status -eq "FAIL" -and @($res | Where-Object Status -eq "PASS").Count -eq 7
+    $code -eq 1 -and ($res | Where-Object Id -eq "H1-ME-SALES").Status -eq "FAIL" -and @($res | Where-Object Status -eq "PASS").Count -eq 9
 }
 if ($failed) { exit 1 }
 Write-Host "runner test OK" -ForegroundColor Green

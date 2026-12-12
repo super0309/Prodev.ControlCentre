@@ -73,6 +73,7 @@ $sites = @(
     @{ Name = "BillingWeb";        Port = 5201; Probe = "/billing/";   Api = 5210 }
     @{ Name = "SalesWeb";          Port = 5301; Probe = "/sales/";     Api = 5310 }
     @{ Name = "PbisWeb";           Port = 5401; Probe = "/pbis/";      Api = 5410 }
+    @{ Name = "DiscoveryWeb";      Port = 5501; Probe = "/discovery/"; Api = 5510 }
 )
 
 if ($Mode -eq "App") {
@@ -120,10 +121,10 @@ else {
     $r = Expect "Shell /" "$base/" @(200)
     Test-NoLeak "Shell /" $r
     if ($r.Headers["strict-transport-security"]) { Pass "HSTS present" } else { Fail "HSTS missing" }
-    foreach ($p in "/picklecup/", "/billing/", "/sales/", "/pbis/") { $r = Expect "FE $p" "$base$p" @(200); Test-NoLeak "FE $p" $r }
+    foreach ($p in "/picklecup/", "/billing/", "/sales/", "/pbis/", "/discovery/") { $r = Expect "FE $p" "$base$p" @(200); Test-NoLeak "FE $p" $r }
 
     # No token: the API itself must answer 401 (proves Nginx -> IIS -> API works and the API checks tokens).
-    foreach ($p in "/api/picklecup-admin/me", "/api/billing-admin/me", "/api/sales/me", "/api/pbis/v1/me") {
+    foreach ($p in "/api/picklecup-admin/me", "/api/billing-admin/me", "/api/sales/me", "/api/pbis/v1/me", "/api/discovery/v1/me") {
         $r = Expect "API $p without token" "$base$p" @(401)
         Test-NoLeak "API $p" $r
         if ($r.Headers["www-authenticate"] -match 'Bearer') { Pass "API $p asks for Bearer" }

@@ -6,6 +6,7 @@ $script:Sys = @{
     Billing        = @{ Health = "/svc/billing/health/ready";         Owner = "A-BC" }
     Sales          = @{ Health = "/svc/sales/health/ready";           Owner = "A-SM" }
     Pbis           = @{ Health = "/svc/pbis/health/ready";            Owner = "A-PB" }
+    Discovery      = @{ Health = "/svc/discovery/health/ready";       Owner = "A-CD" }
 }
 
 function Get-SvcAuth([string]$Service, [string]$Audience) { return Get-DevAuth -Service $Service -Audience $Audience }

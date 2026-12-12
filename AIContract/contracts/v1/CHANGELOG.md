@@ -2,6 +2,22 @@
 
 `VERSION` áp dụng cho cả bộ `contracts/v1` (kiểm quyền Portal và hợp đồng nghiệp vụ).
 
+## 1.3.0 · 2026-12-12 · CD-MSG-0001, PF-MSG-0062
+
+Thêm app thứ năm vào phần kiểm quyền Portal. Hợp đồng nghiệp vụ không đổi (schema, event, ví dụ, mã lỗi giữ nguyên).
+
+- `app-catalog.json`: thêm `DISCOVERY` (Customer Discovery):
+  - `/discovery/`, `GET /api/discovery/v1/me` → `GET /v1/me`, resource `discovery-api`;
+  - role mở ô `Discovery.Employee`, `Discovery.Lead`, `Discovery.Admin`;
+  - icon `target`, order 5;
+  - không có `Company.Director`.
+- `openapi/admin-access.openapi.json`: thêm `getDiscoveryMe`.
+- `examples/admin-access.json`:
+  - thêm fixture Discovery;
+  - mọi kịch bản Shell có thêm `DISCOVERY`;
+  - thêm hai kịch bản `discovery-only` và `director-not-discovery`.
+- Consumer: chép lại `ui-kit/src/ui-kit` để bộ chuyển app hiện Discovery. Bản mới có `catalog.generated.ts` mới và icon `target`. Không chép lại thì app vẫn chạy, chỉ thiếu ô Discovery.
+
 ## 1.2.0 · 2026-12-12 · PB-MSG-0001/0002, PF-MSG-0057
 
 Thêm app thứ tư vào phần kiểm quyền Portal. Hợp đồng nghiệp vụ không đổi (schema, event, ví dụ, mã lỗi giữ nguyên).

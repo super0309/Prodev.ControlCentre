@@ -5,7 +5,8 @@
     "PICKLECUP_ADMIN": "",
     "BILLING_ADMIN": "",
     "SALES": "",
-    "PBIS": ""
+    "PBIS": "",
+    "DISCOVERY": ""
   },
   "idleMinutes": 30
 }

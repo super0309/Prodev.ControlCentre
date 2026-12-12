@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PickleCup Portal — admin app access",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Authenticated identity and role projection on the admin host, with an access token for the target Entra resource."
   },
   "servers": [
@@ -154,6 +154,41 @@
           }
         },
         "description": "PBIS.PayrollViewer is additive: the response may list it, but alone it does not open the app (403). The body may add a capabilities object for the PBIS frontend."
+      }
+    },
+    "/api/discovery/v1/me": {
+      "get": {
+        "operationId": "getDiscoveryMe",
+        "summary": "Get Customer Discovery employee identity and access",
+        "x-entra-resource": "discovery-api",
+        "x-upstream-path": "/v1/me",
+        "x-employee-roles": [
+          "Discovery.Employee",
+          "Discovery.Lead",
+          "Discovery.Admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Employee has at least one allowed role for this application.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminIdentity"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "description": "The body may add capabilities, scope (mine, team or all) and teamIds for the Discovery frontend; the Portal ignores them. Company.Director gets 403."
       }
     }
   },

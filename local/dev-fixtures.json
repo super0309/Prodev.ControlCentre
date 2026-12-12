@@ -162,6 +162,33 @@
       ]
     },
     {
+      "key": "cd-lead",
+      "oid": "00000000-0000-4000-8000-000000000018",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Discovery Lead Hà Nội",
+      "roles": [
+        "Discovery.Lead"
+      ]
+    },
+    {
+      "key": "cd-employee",
+      "oid": "00000000-0000-4000-8000-000000000019",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Discovery Nhân viên A",
+      "roles": [
+        "Discovery.Employee"
+      ]
+    },
+    {
+      "key": "cd-admin",
+      "oid": "00000000-0000-4000-8000-000000000020",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Discovery Admin",
+      "roles": [
+        "Discovery.Admin"
+      ]
+    },
+    {
       "key": "no-role",
       "oid": "00000000-0000-4000-8000-000000000014",
       "tid": "00000000-dead-4bee-8000-000000000001",
@@ -218,7 +245,8 @@
     "picklecup-integration-api": "PickleCup.Api /integration",
     "billing-api": "Billing.Api",
     "sales-api": "Sales.Api",
-    "pbis-api": "PBIS.Api"
+    "pbis-api": "PBIS.Api",
+    "discovery-api": "Discovery.Api"
   },
   "webhooks": {
     "_note": "Cấu hình bên ký (Billing) và bên nhận dùng cùng mảng; phần tử đầu là secret đang dùng. Xem contracts/v1/hmac.md. app = service đọc feed của consumer; events = loại event consumer nhận, dùng cho cả push và feed (13 §5, PF-MSG-0023).",
@@ -248,7 +276,8 @@
       "PickleCup": "PickleCup",
       "Billing": "BillingCentre",
       "Sales": "SalesManagement",
-      "Pbis": "Prodev.dbis"
+      "Pbis": "Prodev.dbis",
+      "Discovery": "PickleCupDiscovery"
     },
     "connectionStringTemplate": "Server=localhost;Database={db};Integrated Security=True;TrustServerCertificate=True;Encrypt=True"
   },
@@ -259,12 +288,14 @@
       "Billing.Api": "http://127.0.0.1:5210",
       "Sales.Api": "http://127.0.0.1:5310",
       "PBIS.Api": "http://127.0.0.1:5410",
+      "Discovery.Api": "http://127.0.0.1:5510",
       "picklecup-web": "http://127.0.0.1:4200",
       "portal-shell": "http://127.0.0.1:4300",
       "picklecup-admin": "http://127.0.0.1:4310",
       "billing-admin": "http://127.0.0.1:4320",
       "sales-app": "http://127.0.0.1:4330",
-      "pbis-app": "http://127.0.0.1:4340"
+      "pbis-app": "http://127.0.0.1:4340",
+      "discovery-app": "http://127.0.0.1:4350"
     },
     "viaNginx": {
       "adminHost": "http://localhost:8080",
@@ -274,10 +305,12 @@
       "billing-admin": "http://localhost:8080/billing/",
       "sales-app": "http://localhost:8080/sales/",
       "pbis-app": "http://localhost:8080/pbis/",
+      "discovery-app": "http://localhost:8080/discovery/",
       "picklecup-admin-api": "http://localhost:8080/api/picklecup-admin",
       "billing-admin-api": "http://localhost:8080/api/billing-admin",
       "sales-api-staff": "http://localhost:8080/api/sales",
       "pbis-api-staff": "http://localhost:8080/api/pbis",
+      "discovery-api-staff": "http://localhost:8080/api/discovery",
       "billing-service": "http://localhost:8080/svc/billing",
       "sales-service": "http://localhost:8080/svc/sales",
       "picklecup-integration": "http://localhost:8080/svc/picklecup",

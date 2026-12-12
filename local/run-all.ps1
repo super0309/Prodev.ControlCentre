@@ -32,12 +32,15 @@ $apps = @(
     @{ Name = 'Sales.Worker';        Kind = 'worker';              Dir = 'SaleManagement\src\backend\Sales.Worker' }
     # PBIS: DevAuth must accept the shared DEV tenant of dev-fixtures.json (PF-MSG-0058) until DBIS sets it itself.
     @{ Name = 'PBIS.Api';            Kind = 'api';    Port = 5410; Dir = 'DBIS\src\backend\PBIS.Api'; Env = @{ 'Auth__DevAuth__TenantId' = 'TENANT' } }
+    # Discovery: same shared DEV tenant override (PF-MSG-0062). Discovery.Worker (scheduled crawler) is not started here.
+    @{ Name = 'Discovery.Api';       Kind = 'api';    Port = 5510; Dir = 'CustomerDiscovery\src\backend\Discovery.Api'; Env = @{ 'Auth__DevAuth__TenantId' = 'TENANT' } }
     @{ Name = 'picklecup-web';       Kind = 'web';    Port = 4200; Dir = 'PickleCup.App\src\frontend';                Path = '/' }
     @{ Name = 'portal-shell';        Kind = 'web';    Port = 4300; Dir = (Join-Path (Split-Path -Leaf $repo) 'src\portal-shell'); Path = '/'; Cmd = $shellCmd }
     @{ Name = 'picklecup-admin';     Kind = 'web';    Port = 4310; Dir = 'Portal.PickleCup.Admin';                    Path = '/picklecup/' }
     @{ Name = 'billing-admin';       Kind = 'web';    Port = 4320; Dir = 'BillingCentre\src\frontend\billing-admin';  Path = '/billing/' }
     @{ Name = 'sales-app';           Kind = 'web';    Port = 4330; Dir = 'SaleManagement\src\frontend\sales-app';     Path = '/sales/' }
     @{ Name = 'pbis-app';            Kind = 'web';    Port = 4340; Dir = 'DBIS\src\frontend\pbis-app';               Path = '/pbis/' }
+    @{ Name = 'discovery-app';       Kind = 'web';    Port = 4350; Dir = 'CustomerDiscovery\src\frontend\discovery-app'; Path = '/discovery/' }
 )
 
 function Test-App($a) {
@@ -95,6 +98,6 @@ foreach ($a in $selected) {
 }
 
 Write-Output ''
-Write-Output 'Admin host : http://localhost:8080/   (Shell, /picklecup/, /billing/, /sales/, /pbis/, /api/*, /svc/*)'
+Write-Output 'Admin host : http://localhost:8080/   (Shell, /picklecup/, /billing/, /sales/, /pbis/, /discovery/, /api/*, /svc/*)'
 Write-Output 'Public host: http://localhost:8081/   (PickleCup web, /api, /hubs, /integration)'
 Write-Output 'Stop nginx : powershell -NoProfile -File local/nginx.ps1 stop'

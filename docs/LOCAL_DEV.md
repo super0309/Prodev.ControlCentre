@@ -33,11 +33,12 @@ powershell -NoProfile -File local\nginx.ps1 start  # Nginx DEV: 8080 và 8081
 | Path | Tới | Ghi chú |
 |---|---|---|
 | `/` | portal-shell `127.0.0.1:4300` (đăng nhập nhân viên, `src/portal-shell`) | Chưa chạy: `/` hiện trang chờ, path khác 404 |
-| `/picklecup/`, `/billing/`, `/sales/`, `/pbis/` | 4310, 4320, 4330, 4340 | `ng serve --serve-path /<app>/`; chưa chạy: trang chờ |
+| `/picklecup/`, `/billing/`, `/sales/`, `/pbis/`, `/discovery/` | 4310, 4320, 4330, 4340, 4350 | `ng serve --serve-path /<app>/`; chưa chạy: trang chờ |
 | `/api/picklecup-admin/` | `5110/` | Admin API PickleCup |
 | `/api/billing-admin/` | `5210/admin/` | Billing giữ prefix nội bộ `/admin` |
 | `/api/sales/` | `5310/` | |
 | `/api/pbis/` | `5410/` | PBIS (contracts v1 1.2.0); không có đường `/svc/` |
+| `/api/discovery/` | `5510/` | Customer Discovery (contracts v1 1.3.0); không có đường `/svc/` ngoài health |
 | `/svc/billing/v1/`, `/svc/billing/dev/`, `/svc/billing/health/` | `5210` | Service API Billing; FakePayOS ở `/svc/billing/dev/fake-payos/{attemptId}` |
 | `/svc/picklecup/integration/billing/`, `/svc/picklecup/health/` | `5098` | Báo giá, revalidate, nhận event |
 | `/svc/sales/v1/referrals/`, `/svc/sales/integration/billing/`, `/svc/sales/health/` | `5310` | |

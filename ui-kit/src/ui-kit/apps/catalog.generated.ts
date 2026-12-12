@@ -2,7 +2,7 @@
 import type { AppCatalog } from "./access-rules";
 
 export const APP_CATALOG: AppCatalog = {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "apps": [
     {
       "code": "PICKLECUP_ADMIN",
@@ -64,6 +64,21 @@ export const APP_CATALOG: AppCatalog = {
         "PBIS.Viewer",
         "PBIS.Editor",
         "PBIS.Owner"
+      ]
+    },
+    {
+      "code": "DISCOVERY",
+      "name": "Customer Discovery",
+      "icon": "target",
+      "order": 5,
+      "path": "/discovery/",
+      "meUrl": "/api/discovery/v1/me",
+      "upstreamMePath": "/v1/me",
+      "resource": "discovery-api",
+      "roles": [
+        "Discovery.Employee",
+        "Discovery.Lead",
+        "Discovery.Admin"
       ]
     }
   ]
