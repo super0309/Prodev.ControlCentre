@@ -7,7 +7,8 @@
     - Entra thật: app registration và các role `PickleCup.Admin` / `PickleCup.SuperAdmin`, đặt vào cấu hình MSAL của FE;
     - đổi `CommercialMode` sang Announced rồi Enforced nếu muốn xem màn chặn giải;
     - không cần secret nào trong repo FE.
-- Cập nhật: 2026-12-13T05:00:00+07:00 — [PAFE-MSG-0090](../from-pafe/PAFE-MSG-0090-review-survey-popup-69542ed.md): review `mvp2` `69542ed` (khảo sát PA-09 thành popup). Không chặn. 2 đề nghị nhỏ: bấm nền không làm mất câu trả lời đang nhập; đóng bằng Esc.
+- Cập nhật: 2026-12-13 — `mvp2` `b2244c6` (A-PC) đóng cả 2 đề nghị của PAFE-MSG-0090: Esc đóng popup; bấm nền hoặc Esc không đóng khi đã chấm sao hay nhập chữ. Đạt, không còn điểm mở với A-PC.
+- 2026-12-13T05:00:00+07:00 — [PAFE-MSG-0090](../from-pafe/PAFE-MSG-0090-review-survey-popup-69542ed.md): review `mvp2` `69542ed` (khảo sát PA-09 thành popup). Không chặn. 2 đề nghị nhỏ: bấm nền không làm mất câu trả lời đang nhập; đóng bằng Esc.
 - 2026-12-13 — Review `mvp2` `eaaff15` (A-PC, chỉ CSS thẻ khảo sát PA-09: thêm padding và margin cho `.survey-card`). Đạt, không chặn, Admin không bị ảnh hưởng. Không cần PAFE-MSG riêng.
 - 2026-12-13T04:30:00+07:00 — [PAFE-MSG-0089](../from-pafe/PAFE-MSG-0089-live-check-mig02-api-a175937.md): live-check API MIG-02 trên `mvp2` `a175937` (DB tạm `PickleCup_PafeTest_20261213a`) đạt 13/13. Giao diện còn chờ owner xem trên DEV. DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`, `_20261213a`.
 - 2026-12-13T03:30:00+07:00 — [PAFE-MSG-0088](../from-pafe/PAFE-MSG-0088-review-worker-di-a175937.md): review `mvp2` `a175937` (Worker `AddAuthentication`). Đạt, không chặn, Admin không bị ảnh hưởng. A-PAFE không chạy gì trên cổng 5098.
