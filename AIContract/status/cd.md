@@ -1,6 +1,6 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-12T23:05:00+07:00
+- Cập nhật: 2026-12-12T23:45:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
@@ -35,8 +35,21 @@
   - File tạm 24 giờ, Worker dọn file hết hạn; batch có hồ sơ bị chặn / thu hồi / gộp sau khi xuất không tải được.
   - FE S04A + Lịch sử xuất; e2e chọn 4 → xuất 3 (1 xuất lại), loại Lê Văn C, đọc file kiểm header và số 0 đầu.
   - Discovery dừng ở file: không gửi email, không gọi API Sales.
-- **Tiếp theo:** P6 (CD-601…).
+- **P6 KPI và Tổng quan: xong** (CD-601…CD-604, PR #25–#28).
+  - `GET /v1/metrics`:
+    - Qualified đếm distinct hồ sơ canonical, có lần Qualify đầu trong kỳ và còn hiệu lực tại cutoff; kỳ tính theo giờ Việt Nam.
+    - Total Cost chỉ gồm chi phí Confirmed. Cost per Prospect null khi 0.
+    - Chia theo nhân viên (có bucket System/Unallocated), loại nguồn, object, phương thức.
+    - Phạm vi mine/team/all; mine + System cộng khớp team.
+    - Thiếu `cost.read` thì payload không có đơn giá hay chi phí quy đổi.
+  - `GET /v1/me/queue`: mỗi ô đếm bằng chính danh sách mà ô đó mở ra. Kèm `GET /v1/metrics/supporting` và `GET /v1/permissions`.
+  - FE:
+    - S01 (Admin), S01A (Lead: 6 ô "Cần xử lý hôm nay"), S01B (nhân viên).
+    - S06: lịch sử đơn giá (thêm dòng mới, không sửa), ma trận quyền chỉ đọc, 3 KPI chỉ đọc.
+    - e2e: 6 ô khớp API; payload S01B không có trường chi phí; đơn giá tương lai thêm vào, đơn giá cũ vẫn trong lịch sử.
+  - Chưa làm tab "Nhóm" của S06, chờ owner chốt D-000i.
+- **Tiếp theo:** P7 (CD-701 E2E toàn luồng + accessibility + sáng/tối, CD-702 đóng gói, CD-703 báo cáo và PR vào main).
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - Owner: `Company.Director` có vào Discovery không (mặc định: không, D-000j); nhóm của Lead do Discovery quản lý (mặc định, D-000i).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.12.0).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.15.0).
