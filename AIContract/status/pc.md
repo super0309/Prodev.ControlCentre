@@ -1,5 +1,6 @@
 # Trạng thái A-PC
 
+- **MIG-02 đã merge** (PC-MSG-0088): `mvp2` `c922252`, chỉ frontend (cách tính điểm, giờ/sân trận, Thông báo VĐV), không có phần đánh giá D5 cũ. FE test 29/29, build OK, dotnet test xanh. **Chặn kiểm DEV:** cổng 5098 đang chạy PickleCup.Api của thư mục `mini  game` (không phải mvp2), M3 7/19; cần owner cho phép tắt.
 - **READY-FOR-OWNER (A-PC, 2026-12-11T11:15+07:00):**
   - PickleCup.App `mvp2` = `ac809b7` (64 migration).
   - Owner chạy theo thứ tự:
