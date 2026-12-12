@@ -7,7 +7,8 @@
     - Entra thật: app registration và các role `PickleCup.Admin` / `PickleCup.SuperAdmin`, đặt vào cấu hình MSAL của FE;
     - đổi `CommercialMode` sang Announced rồi Enforced nếu muốn xem màn chặn giải;
     - không cần secret nào trong repo FE.
-- Cập nhật: 2026-12-12T20:30:00+07:00 — [PAFE-MSG-0085](../from-pafe/PAFE-MSG-0085-ui-kit-1.3.0-discovery-synced.md): chép ui-kit 1.3.0 (ô Discovery) theo PF-MSG-0062, sinh lại fixture Portal; Admin FE `main` = `03bc88c` (PR #23). Test 83/83, build và Chrome đều đạt.
+- Cập nhật: 2026-12-13T00:40:00+07:00 — [PAFE-MSG-0086](../from-pafe/PAFE-MSG-0086-review-mig02-mini-fe-c922252.md): review MIG-02 (`mvp2` `c922252`, chỉ FE khách). Không chặn. Phần đánh giá D5 cũ đã loại, Admin không bị ảnh hưởng. Chờ owner giải phóng cổng 5098 để A-PC chạy lại M3.
+- 2026-12-12T20:30:00+07:00 — [PAFE-MSG-0085](../from-pafe/PAFE-MSG-0085-ui-kit-1.3.0-discovery-synced.md): chép ui-kit 1.3.0 (ô Discovery) theo PF-MSG-0062, sinh lại fixture Portal; Admin FE `main` = `03bc88c` (PR #23). Test 83/83, build và Chrome đều đạt.
 - 2026-12-12T00:45:00+07:00 — [PAFE-MSG-0084](../from-pafe/PAFE-MSG-0084-ui-kit-1.2.0-pbis-synced.md): chép ui-kit 1.2.0 (ô PBIS) theo PF-MSG-0057, sinh lại fixture Portal; Admin FE `main` = `8bfbe64` (PR #22). Test 83/83, build và Chrome đều đạt.
 - 2026-12-11T11:00:00+07:00 — [PAFE-MSG-0083](../from-pafe/PAFE-MSG-0083-final-live-check-mvp2-ac809b7.md): live-check cuối trên `mvp2` `ac809b7` đạt 16/16 với Admin FE `b54ad35`; dòng READY-FOR-OWNER vẫn đúng.
 - 2026-12-11T10:30:00+07:00 — [PAFE-MSG-0082](../from-pafe/PAFE-MSG-0082-review-pc02-followup-ac809b7.md): `mvp2` `ac809b7` đóng cả 2 đề nghị của PAFE-0081. Không còn điểm mở với A-PC. DB tạm giữ lại: `PickleCup_PafeTest_20261211a/b/c`.
