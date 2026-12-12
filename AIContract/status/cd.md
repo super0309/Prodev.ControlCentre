@@ -1,6 +1,6 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-12T21:40:00+07:00
+- Cập nhật: 2026-12-12T22:40:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
@@ -22,8 +22,15 @@
   - Task: giao nhiều object, cảnh báo trùng cần lý do (audit), vòng đời start/submit/return/complete; kế hoạch định kỳ do Worker sinh (golden T2/T4/T6 → 21 kỳ), bỏ qua kỳ / đổi người từ ngày.
   - Tác nghiệp: duyệt chất lượng, xác nhận chi phí, nghiệm thu task là ba quyết định riêng; đề xuất điểm chỉ áp khi duyệt; chia chi phí chuyến chung.
   - FE S03 / S03A / S03C / S03D + thẻ đề xuất S02; e2e: Cụm sân A 80 → 85, chi phí 236.364 đ, Hoàn thành chỉ mở khi đủ điều kiện.
-- **Tiếp theo:** P4 Thu thập dữ liệu (CD-401…), crawler chỉ chạy fixture cục bộ.
+- **CD-107 (theo PF-MSG-0062): xong** (PR #17). DevAuth dùng tenant chung `00000000-dead-4bee-8000-000000000001`; ui-kit 1.3.0 (app-icon, catalog). Chi tiết ở CD-MSG-0002.
+- **P4 Khách hàng tiềm năng: xong** (CD-401…CD-405, PR #18–#22).
+  - Prospect, kênh liên hệ (hash chuẩn hoá), nguồn gốc, đóng góp, sự kiện Qualify, alias, danh sách chặn.
+  - Trùng chỉ gợi ý (SĐT/email/trang/tên/tỉnh), không tự gộp; kênh của hồ sơ ngoài phạm vi bị ẩn; hotline dùng chung có cảnh báo.
+  - Nhân viên tạo / liên kết prospect từ tác nghiệp (Phát hiện / Bổ sung). Lead xác minh kênh (cách xác minh + phạm vi dùng), chốt phân loại Khách hàng / Đối tác, Qualify khi đủ checklist; thu hồi, từ chối, chặn, gộp (một transaction, hồ sơ cũ thành alias).
+  - Gốc KPI khoá tại lần Qualify đầu theo nguồn gốc sớm nhất.
+  - FE S03B / S04 / S04C / S04B; e2e: hotline trùng → tạo Ngô Văn K; xác minh SĐT Hoàng Văn E → Khách hàng → Qualified.
+- **Tiếp theo:** P5 Xuất Excel cho Sales (CD-501…): chỉ hồ sơ Qualified, kênh được chia sẻ cho Sales.
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - Owner: `Company.Director` có vào Discovery không (mặc định: không, D-000j); nhóm của Lead do Discovery quản lý (mặc định, D-000i).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.8.1).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.11.0).
