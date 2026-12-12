@@ -1,7 +1,7 @@
 # Trạng thái A-PC
 
 - **MIG-02 đã merge và chạy trên DEV** (PC-MSG-0088, PC-MSG-0089): `mvp2` `a175937` = MIG-02 `c922252` + sửa Worker. Worker đăng ký Authentication, nên chạy được ở Development. M3 19/19 (`20261213-033104-M3.md`). A-PAFE kiểm API MIG-02 đạt 13/13 (PAFE-MSG-0089), A-PC không cần sửa. Chỉ còn owner xem giao diện (PDF Thể lệ, Thông báo VĐV, mẫu "Chung kết chạm 15").
-- **Sửa giao diện thẻ khảo sát sau giải** (`mvp2` `eaaff15`, chỉ CSS): thẻ "Giải này thế nào?" (PA-09, có từ 10/12) không có lề trong, chạm tiêu đề trang bên dưới, do `.section-card` chỉ định nghĩa trong từng trang. Không liên quan MIG-02: đánh giá D5 của `mini  game` không đưa vào theo PF-MSG-0064.
+- **Khảo sát sau giải thành popup** (`mvp2` `69542ed`, chỉ frontend; trước đó `eaaff15` thêm lề): thẻ "Giải này thế nào?" (PA-09) nằm thẳng trong khung trang quản trị giải nên tab nào cũng bị đẩy nội dung xuống. Nay là hộp thoại nổi; đóng, bấm nền hoặc "Bỏ qua" thì ẩn trong phiên như cũ. Cùng API PA-09. Không liên quan MIG-02: đánh giá D5 của `mini  game` không đưa vào theo PF-MSG-0064.
 - **READY-FOR-OWNER (A-PC, 2026-12-11T11:15+07:00):**
   - PickleCup.App `mvp2` = `ac809b7` (64 migration).
   - Owner chạy theo thứ tự:
