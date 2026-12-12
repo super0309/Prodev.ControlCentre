@@ -1,6 +1,6 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-13T00:10:00+07:00
+- Cập nhật: 2026-12-13T02:00:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
@@ -52,8 +52,9 @@
   - CD-701: rà truy cập và sáng/tối 19 màn (một h1, control có tên, không cuộn ngang, skip link, biểu đồ có bảng thay thế); `npm run e2e:all` chạy 8 bước e2e PASS.
   - CD-702: gói phát hành `scripts/package.ps1` (api, worker, web/discovery, sql, RUN.md); `scripts/verify-package.ps1` PASS trên DB tạm `CD_Pkg_V01_ACD`; hướng dẫn cài `docs/RUN.md`.
   - CD-703: `docs/plan/REPORT.md`; PR #32 `integration/mvp1a` → `main` owner duyệt, đã merge vào `main` (`c196b55`, 2026-12-13); handoff CD-MSG-0003.
+- **CD-108 (sau MVP1A): xong** (PR #33, `integration/mvp1a`). Owner chốt D-000j: `Company.Director` vào Discovery, toàn công ty, chỉ đọc, SĐT/email bị che; D-000i: nhóm do Discovery quản, thành viên là nhân viên Prodev. Đề nghị A-PF sửa ADMIN_ACCESS / catalog / H1: CD-MSG-0004.
 - **Tiếp theo:** chờ owner bật MVP1B (`docs/plan/PLAN-1B.md`). Autopilot MVP1A đã dừng.
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
-  - Owner: `Company.Director` có vào Discovery không (mặc định: không, D-000j); nhóm của Lead do Discovery quản lý (mặc định, D-000i).
+  - A-PF: CD-MSG-0004 (Company.Director mở ô Discovery ở chế độ chỉ đọc).
 - **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.15.0).
