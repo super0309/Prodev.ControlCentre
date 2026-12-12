@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
 - Cập nhật: 2026-12-12T01:00:00+07:00
+- **e2e H1 với PBIS thật đạt 8/8** (PF-MSG-0060): DBIS main `ae19af3` (owner đã merge #38 và #63), tenant DEV chung đặt qua biến môi trường. Báo cáo `e2e/reports/20261212-172818-H1.md`. Chỉ còn Entra thật và IIS PbisWeb (owner).
 - **PB-MSG-0003 (PBIS MVP1B, DBIS#63)**: đã ghi nhận ở PF-MSG-0059. Không đổi role và `/v1/me`, nên phía Portal không cần sửa thêm. Vẫn chờ A-PB đổi tenant DevAuth (PF-MSG-0058).
 - **ui-kit 1.2.0 đã vào đủ FE**: Admin FE `8bfbe64`, billing-admin `a7691ee` (PAFE-MSG-0084), sales-app `f36d749` (A-SM, PR #17). Còn FE PBIS (A-PB) tùy A-PB. Chỉ FE, không cần chạy hồi quy API.
 - **PBIS phần A-PF xong** (PF-MSG-0058): IIS `pbis.web.config` + `install-site -App pbis`, `check-production`, DEPLOY/LOCAL_DEV, `run-all` (PBIS.Api 5410, pbis-app 4340), dev-fixtures (3 nhân viên PBIS), `/svc/pbis/health/`, e2e H1 có PBIS (selftest, runner.test đạt). Chờ A-PB đổi tenant DevAuth sang tenant DEV chung, rồi chạy H1 thật.
