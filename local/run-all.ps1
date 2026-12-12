@@ -32,8 +32,8 @@ $apps = @(
     @{ Name = 'Sales.Worker';        Kind = 'worker';              Dir = 'SaleManagement\src\backend\Sales.Worker' }
     # PBIS: DevAuth must accept the shared DEV tenant of dev-fixtures.json (PF-MSG-0058) until DBIS sets it itself.
     @{ Name = 'PBIS.Api';            Kind = 'api';    Port = 5410; Dir = 'DBIS\src\backend\PBIS.Api'; Env = @{ 'Auth__DevAuth__TenantId' = 'TENANT' } }
-    # Discovery: same shared DEV tenant override (PF-MSG-0062). Discovery.Worker (scheduled crawler) is not started here.
-    @{ Name = 'Discovery.Api';       Kind = 'api';    Port = 5510; Dir = 'CustomerDiscovery\src\backend\Discovery.Api'; Env = @{ 'Auth__DevAuth__TenantId' = 'TENANT' } }
+    # Discovery uses the shared DEV tenant itself (CD-MSG-0002). Discovery.Worker (scheduled crawler) is not started here.
+    @{ Name = 'Discovery.Api';       Kind = 'api';    Port = 5510; Dir = 'CustomerDiscovery\src\backend\Discovery.Api' }
     @{ Name = 'picklecup-web';       Kind = 'web';    Port = 4200; Dir = 'PickleCup.App\src\frontend';                Path = '/' }
     @{ Name = 'portal-shell';        Kind = 'web';    Port = 4300; Dir = (Join-Path (Split-Path -Leaf $repo) 'src\portal-shell'); Path = '/'; Cmd = $shellCmd }
     @{ Name = 'picklecup-admin';     Kind = 'web';    Port = 4310; Dir = 'Portal.PickleCup.Admin';                    Path = '/picklecup/' }
