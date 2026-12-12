@@ -1,6 +1,6 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-12T20:40:00+07:00
+- Cập nhật: 2026-12-12T21:40:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
@@ -17,8 +17,13 @@
   - `/v1/objects`: phạm vi theo vai trò, điểm tiềm năng chỉ Lead sửa (null ≠ 0), trùng URL/mã/tên chỉ cảnh báo, không tự gộp; lưu trữ có lý do.
   - FE S02 Đối tượng khai thác và S06A Danh mục & Tag nối API thật; e2e tạo object, gắn tag, gộp HN → Hà Nội.
   - Seed DEV khớp mockup (5 object nhóm Hà Nội); user DEV thêm NvC.
-- **Tiếp theo:** P3 Công việc và chi phí (CD-301…).
+- **P3 Công việc và chi phí: xong** (CD-301…CD-306, PR #11–#16).
+  - Đơn giá nhân viên theo ngày hiệu lực (không sửa lịch sử); chi phí = phút/60 × đơn giá + phát sinh, thiếu đơn giá → Pending (không phải 0).
+  - Task: giao nhiều object, cảnh báo trùng cần lý do (audit), vòng đời start/submit/return/complete; kế hoạch định kỳ do Worker sinh (golden T2/T4/T6 → 21 kỳ), bỏ qua kỳ / đổi người từ ngày.
+  - Tác nghiệp: duyệt chất lượng, xác nhận chi phí, nghiệm thu task là ba quyết định riêng; đề xuất điểm chỉ áp khi duyệt; chia chi phí chuyến chung.
+  - FE S03 / S03A / S03C / S03D + thẻ đề xuất S02; e2e: Cụm sân A 80 → 85, chi phí 236.364 đ, Hoàn thành chỉ mở khi đủ điều kiện.
+- **Tiếp theo:** P4 Thu thập dữ liệu (CD-401…), crawler chỉ chạy fixture cục bộ.
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - Owner: `Company.Director` có vào Discovery không (mặc định: không, D-000j); nhóm của Lead do Discovery quản lý (mặc định, D-000i).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.4.0).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.8.1).
