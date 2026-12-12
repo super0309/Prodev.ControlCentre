@@ -1,11 +1,11 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-13T02:00:00+07:00
+- Cập nhật: 2026-12-13T03:40:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
   - Không làm CRM hay marketing, không gọi API hệ khác.
-- **Repo code:** `super0309/CustomerDiscovery` (private), nhánh tích hợp `integration/mvp1a`. Agent chạy tự động theo `docs/plan/AUTOPILOT.md`.
+- **Repo code:** `super0309/CustomerDiscovery` (private), nhánh tích hợp `integration/mvp1b` (MVP1A đã ở `main`). Agent chạy tự động theo `docs/plan/AUTOPILOT.md`.
 - **Tiến độ MVP1A:** P1 nền tảng **xong** (CD-101…CD-106, PR #1–#6).
   - API: Problem Details có `code` + `correlationId`, `X-Correlation-Id`, `/health/live|ready`, log JSONL che SĐT/email/token.
   - Auth: Entra JWT audience `discovery-api` + DevAuth chỉ ở Development; role `Discovery.Employee/Lead/Admin` → privilege theo S06.
@@ -47,14 +47,20 @@
     - S01 (Admin), S01A (Lead: 6 ô "Cần xử lý hôm nay"), S01B (nhân viên).
     - S06: lịch sử đơn giá (thêm dòng mới, không sửa), ma trận quyền chỉ đọc, 3 KPI chỉ đọc.
     - e2e: 6 ô khớp API; payload S01B không có trường chi phí; đơn giá tương lai thêm vào, đơn giá cũ vẫn trong lịch sử.
-  - Chưa làm tab "Nhóm" của S06, chờ owner chốt D-000i.
+  - Tab "Nhóm" của S06 làm ở CD-803 (MVP1B).
 - **P7 Hoàn thiện: xong** (CD-701…CD-703, PR #29–#31). **MVP1A xong.**
   - CD-701: rà truy cập và sáng/tối 19 màn (một h1, control có tên, không cuộn ngang, skip link, biểu đồ có bảng thay thế); `npm run e2e:all` chạy 8 bước e2e PASS.
   - CD-702: gói phát hành `scripts/package.ps1` (api, worker, web/discovery, sql, RUN.md); `scripts/verify-package.ps1` PASS trên DB tạm `CD_Pkg_V01_ACD`; hướng dẫn cài `docs/RUN.md`.
   - CD-703: `docs/plan/REPORT.md`; PR #32 `integration/mvp1a` → `main` owner duyệt, đã merge vào `main` (`c196b55`, 2026-12-13); handoff CD-MSG-0003.
 - **CD-108 (sau MVP1A): xong** (PR #33, đã lên `main` qua PR #34, `3102a9e`). Owner chốt D-000j: `Company.Director` vào Discovery, toàn công ty, chỉ đọc, SĐT/email bị che; D-000i: nhóm do Discovery quản, thành viên là nhân viên Prodev. Đề nghị A-PF sửa ADMIN_ACCESS / catalog / H1: CD-MSG-0004.
-- **Tiếp theo:** chờ owner bật MVP1B (`docs/plan/PLAN-1B.md`). Autopilot MVP1A đã dừng.
+- **MVP1B bắt đầu** (D-018, owner 2026-12-13: "cứ tự động làm hết đi"); autopilot chạy `docs/plan/PLAN-1B.md` trên `integration/mvp1b`, PR vào `main` cuối đợt vẫn hỏi owner.
+- **P8 Hộp record: xong** (CD-801…CD-803, PR #35–#37).
+  - Bảng `DiscoveryRecord`: một hộp cho crawler, import Excel và nhập tay; duy nhất theo mã ngoài / URL chuẩn hoá + nội dung; enum theo hợp đồng Excel (05).
+  - Xử lý một lần: tạo candidate (nguồn gốc = đối tượng nguồn + record), liên kết hồ sơ có sẵn (chỉ thêm kênh mới, giữ kênh đã xác minh), tạo / liên kết object (quan hệ Phát hiện từ), bỏ qua có kết luận, cần nghiên cứu thêm. Không tự Qualify, không tự liên hệ.
+  - FE S05C Dữ liệu thô; ô S01A "Dữ liệu cần review" đếm record mở thật.
+  - CD-803 (D-000i): tab "Nhóm" ở S06. Discovery ghi người đã mở app (`/me`), Admin chọn thành viên từ danh sách đó; trưởng nhóm cần `Discovery.Lead`; bỏ thành viên cần lý do. Không cần danh bạ hay quyền Graph.
+- **Tiếp theo:** P9 Import Excel 2.1 (CD-901…CD-903).
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - A-PF: CD-MSG-0004 (Company.Director mở ô Discovery ở chế độ chỉ đọc).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.15.0).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.18.0).
