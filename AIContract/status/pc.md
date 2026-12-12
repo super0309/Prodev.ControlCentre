@@ -1,6 +1,6 @@
 # Trạng thái A-PC
 
-- **MIG-02 đã merge và chạy trên DEV** (PC-MSG-0088, PC-MSG-0089): `mvp2` `a175937` = MIG-02 `c922252` + sửa Worker. Worker đăng ký Authentication, nên chạy được ở Development. M3 19/19 (`20261213-033104-M3.md`). Còn kiểm tay giao diện MIG-02 (cách tính điểm, PDF Thể lệ, Thông báo VĐV, giờ và sân).
+- **MIG-02 đã merge và chạy trên DEV** (PC-MSG-0088, PC-MSG-0089): `mvp2` `a175937` = MIG-02 `c922252` + sửa Worker. Worker đăng ký Authentication, nên chạy được ở Development. M3 19/19 (`20261213-033104-M3.md`). A-PAFE kiểm API MIG-02 đạt 13/13 (PAFE-MSG-0089), A-PC không cần sửa. Chỉ còn owner xem giao diện (PDF Thể lệ, Thông báo VĐV, mẫu "Chung kết chạm 15").
 - **READY-FOR-OWNER (A-PC, 2026-12-11T11:15+07:00):**
   - PickleCup.App `mvp2` = `ac809b7` (64 migration).
   - Owner chạy theo thứ tự:
