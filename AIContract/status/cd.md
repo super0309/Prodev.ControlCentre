@@ -1,6 +1,6 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-13T04:20:00+07:00
+- Cập nhật: 2026-12-13T06:10:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
@@ -70,8 +70,23 @@
   - Gate ở server: chỉ chạy / bật lịch khi Ready, chính sách còn hiệu lực và có cấu hình đã duyệt. Đổi URL / chính sách / cấu hình làm mất Ready và tắt lịch; chính sách thu hồi hoặc quá hạn chặn nguồn.
   - Cấu hình bất biến theo phiên bản (HTML selector, JSON path, adapter đăng ký trong code). Chạy thử 1 trang / 20 mục chỉ trên fixture cục bộ, không gọi nguồn thật, không ghi dữ liệu nghiệp vụ; duyệt Ready khớp mã cấu hình đã chạy thử.
   - FE S05 Nguồn URL, S05A cấu hình, S05B chạy thử + duyệt. Chạy thật có từ P11.
-- **Tiếp theo:** P11 Worker thu thập và lịch sử chạy (CD-1101…CD-1104).
+- **P11 Worker thu thập và lịch sử chạy: xong** (CD-1101…CD-1104, PR #44–#47).
+  - Lịch chạy hằng ngày theo giờ Việt Nam và nút "Chạy ngay" dùng chung một pipeline trong Worker. Mỗi nguồn chỉ một lần chạy tại một thời điểm.
+  - Worker giữ lần chạy bằng lease; mỗi trang là một transaction kèm checkpoint. Worker chết giữa chừng thì Worker khác chạy tiếp, không ghi hay đếm hai lần.
+  - HTTP an toàn:
+    - Chỉ đọc trong host và đường dẫn của nguồn; chặn IP nội bộ (SSRF) và chuyển hướng; tối đa 10 MB, timeout 30 s, ≥ 2 s / request, 100 trang.
+    - Lỗi tạm thời thử lại 3 lần theo Retry-After.
+    - 401 / 403 / CAPTCHA thì dừng an toàn.
+    - Trang đổi cấu trúc thì nguồn về Đang cấu hình.
+    - Mặc định vẫn chỉ đọc fixture; test HTTP chạy trên site cục bộ.
+  - Ghi dữ liệu:
+    - Record chỉ giữ đoạn trích được phép.
+    - Object chỉ được đề xuất, không tự tạo.
+    - Candidate "Hệ thống" qua chống trùng: trùng kênh thì gắn vào hồ sơ có sẵn, chỉ trùng tên thì để người xem quyết định, không tự gộp, không tự Qualify.
+  - Chi phí trực tiếp mỗi lần chạy = số trang × đơn giá. Lead xác nhận / tranh chấp; Total Cost cộng một lần vào bucket Hệ thống.
+  - FE S05E Lịch sử chạy, cột chạy gần nhất ở S05, dải Crawler ở S01A. E2E toàn luồng 1B với Worker thật trên fixture.
+- **Tiếp theo:** P12 Retention (CD-1201), nghiệm thu 1B và PR vào `main` (CD-1202, chờ owner duyệt).
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - A-PF: CD-MSG-0004 (Company.Director mở ô Discovery ở chế độ chỉ đọc).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.22.1).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.24.1).
