@@ -1,6 +1,6 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-12T22:40:00+07:00
+- Cập nhật: 2026-12-12T23:05:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
@@ -29,8 +29,14 @@
   - Nhân viên tạo / liên kết prospect từ tác nghiệp (Phát hiện / Bổ sung). Lead xác minh kênh (cách xác minh + phạm vi dùng), chốt phân loại Khách hàng / Đối tác, Qualify khi đủ checklist; thu hồi, từ chối, chặn, gộp (một transaction, hồ sơ cũ thành alias).
   - Gốc KPI khoá tại lần Qualify đầu theo nguồn gốc sớm nhất.
   - FE S03B / S04 / S04C / S04B; e2e: hotline trùng → tạo Ngô Văn K; xác minh SĐT Hoàng Văn E → Khách hàng → Qualified.
-- **Tiếp theo:** P5 Xuất Excel cho Sales (CD-501…): chỉ hồ sơ Qualified, kênh được chia sẻ cho Sales.
+- **P5 Xuất Excel cho Sales: xong** (CD-501…CD-502, PR #23–#24).
+  - Chỉ Lead xuất; chỉ hồ sơ Qualified, có kênh đã xác minh được chia sẻ cho Sales, đúng mục đích Customer / Partner / Cả hai, không bị chặn. Kiểm khi xem trước, khi tạo file và khi tải.
+  - Xuất lại cần lý do; một Idempotency-Key = một batch; lỗi tạo file giữ hồ sơ Chưa xuất. File .xlsx (ClosedXML) theo cột 08, SĐT dạng text giữ số 0, chặn formula injection.
+  - File tạm 24 giờ, Worker dọn file hết hạn; batch có hồ sơ bị chặn / thu hồi / gộp sau khi xuất không tải được.
+  - FE S04A + Lịch sử xuất; e2e chọn 4 → xuất 3 (1 xuất lại), loại Lê Văn C, đọc file kiểm header và số 0 đầu.
+  - Discovery dừng ở file: không gửi email, không gọi API Sales.
+- **Tiếp theo:** P6 (CD-601…).
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - Owner: `Company.Director` có vào Discovery không (mặc định: không, D-000j); nhóm của Lead do Discovery quản lý (mặc định, D-000i).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.11.0).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.12.0).
