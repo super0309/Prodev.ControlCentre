@@ -1,6 +1,6 @@
 # Trạng thái A-PC
 
-- **MIG-02 đã merge** (PC-MSG-0088): `mvp2` `c922252`, chỉ frontend (cách tính điểm, giờ/sân trận, Thông báo VĐV), không có phần đánh giá D5 cũ. FE test 29/29, build OK, dotnet test xanh. A-PAFE review không chặn (PAFE-MSG-0086). **Sửa thêm `a175937`:** PickleCup.Worker đăng ký Authentication, nên Worker chạy được ở Development (trước đó dừng vì kiểm tra DI của SignInManager). **Vẫn chặn kiểm DEV:** owner đã cho tắt PickleCup.Api của `mini  game` và tôi đã bật bản `mvp2`, nhưng lúc 02:59 ngày 13/12 một phiên khác bật lại bản `mini  game` trên 5098, nên bản `mvp2` không giữ được cổng. M3 lần 2 vẫn 7/19 (`20261213-030532-M3.md`).
+- **MIG-02 đã merge và chạy trên DEV** (PC-MSG-0088, PC-MSG-0089): `mvp2` `a175937` = MIG-02 `c922252` + sửa Worker. Worker đăng ký Authentication, nên chạy được ở Development. M3 19/19 (`20261213-033104-M3.md`). Còn kiểm tay giao diện MIG-02 (cách tính điểm, PDF Thể lệ, Thông báo VĐV, giờ và sân).
 - **READY-FOR-OWNER (A-PC, 2026-12-11T11:15+07:00):**
   - PickleCup.App `mvp2` = `ac809b7` (64 migration).
   - Owner chạy theo thứ tự:
