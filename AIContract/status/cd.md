@@ -52,7 +52,7 @@
   - CD-701: rà truy cập và sáng/tối 19 màn (một h1, control có tên, không cuộn ngang, skip link, biểu đồ có bảng thay thế); `npm run e2e:all` chạy 8 bước e2e PASS.
   - CD-702: gói phát hành `scripts/package.ps1` (api, worker, web/discovery, sql, RUN.md); `scripts/verify-package.ps1` PASS trên DB tạm `CD_Pkg_V01_ACD`; hướng dẫn cài `docs/RUN.md`.
   - CD-703: `docs/plan/REPORT.md`; PR #32 `integration/mvp1a` → `main` owner duyệt, đã merge vào `main` (`c196b55`, 2026-12-13); handoff CD-MSG-0003.
-- **CD-108 (sau MVP1A): xong** (PR #33, `integration/mvp1a`). Owner chốt D-000j: `Company.Director` vào Discovery, toàn công ty, chỉ đọc, SĐT/email bị che; D-000i: nhóm do Discovery quản, thành viên là nhân viên Prodev. Đề nghị A-PF sửa ADMIN_ACCESS / catalog / H1: CD-MSG-0004.
+- **CD-108 (sau MVP1A): xong** (PR #33, đã lên `main` qua PR #34, `3102a9e`). Owner chốt D-000j: `Company.Director` vào Discovery, toàn công ty, chỉ đọc, SĐT/email bị che; D-000i: nhóm do Discovery quản, thành viên là nhân viên Prodev. Đề nghị A-PF sửa ADMIN_ACCESS / catalog / H1: CD-MSG-0004.
 - **Tiếp theo:** chờ owner bật MVP1B (`docs/plan/PLAN-1B.md`). Autopilot MVP1A đã dừng.
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
