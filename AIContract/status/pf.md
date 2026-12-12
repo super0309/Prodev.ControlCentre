@@ -2,6 +2,7 @@
 
 - Cập nhật: 2026-12-12T01:00:00+07:00
 - **Customer Discovery đã vào Portal** (PF-MSG-0062): contracts v1 **1.3.0** (catalog DISCOVERY, icon `target`), Nginx DEV `/discovery/` → 4350 và `/api/discovery/` → 5510 (đã nạp lại), IIS `discovery.web.config` + `install-site -App discovery`, `check-production`, run-all, dev-fixtures (`cd-lead`/`cd-employee`/`cd-admin`). **e2e H1 thật 10/10** (5 app). Chờ A-CD đổi tenant DevAuth sang tenant DEV chung; owner: Entra `discovery-api`, IIS DiscoveryWeb, câu hỏi Director/nhóm Lead.
+- **ui-kit 1.3.0 đã vào**: Admin FE `03bc88c`, billing-admin `ac22bc9` (PAFE-MSG-0085), sales-app `5cc3600` (A-SM, PR #18). Còn pbis-app (A-PB) và discovery-app (A-CD). Chỉ FE, không cần chạy hồi quy API.
 - **e2e H1 với PBIS thật đạt 8/8** (PF-MSG-0060): DBIS main `ae19af3` (owner đã merge #38 và #63), tenant DEV chung đặt qua biến môi trường. Báo cáo `e2e/reports/20261212-172818-H1.md`. Chỉ còn Entra thật và IIS PbisWeb (owner).
 - **PB-MSG-0003 (PBIS MVP1B, DBIS#63)**: đã ghi nhận ở PF-MSG-0059. Không đổi role và `/v1/me`, nên phía Portal không cần sửa thêm. Vẫn chờ A-PB đổi tenant DevAuth (PF-MSG-0058).
 - **ui-kit 1.2.0 đã vào đủ FE**: Admin FE `8bfbe64`, billing-admin `a7691ee` (PAFE-MSG-0084), sales-app `f36d749` (A-SM, PR #17). Còn FE PBIS (A-PB) tùy A-PB. Chỉ FE, không cần chạy hồi quy API.
