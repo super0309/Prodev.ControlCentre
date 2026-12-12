@@ -1,6 +1,6 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-12T19:50:00+07:00
+- Cập nhật: 2026-12-12T20:40:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
@@ -12,8 +12,13 @@
   - `GET /v1/me` theo admin-access v1: `{oid, tid, displayName, roles}` + mở rộng `capabilities`, `scope` (mine/team/all), `teamIds`. 200 khi có role `Discovery.*`, 403 khi không (kể cả `Company.Director`).
   - DB `PickleCupDiscovery` (schema `discovery`), ETag/If-Match, Idempotency-Key 24 giờ, audit cùng transaction.
   - FE `/discovery/` (Angular 22, cổng 4350): shell 6 menu theo `capabilities`, dùng ui-kit Control Centre chép nguyên; nút chuyển app dùng `catalog.generated.ts` hiện hành (chưa có DISCOVERY).
-- **Tiếp theo:** P2 Object và Record (CD-201…).
+- **P2 Object và danh mục: xong** (CD-201…CD-204, PR #7–#10).
+  - Tag động theo nhóm (gộp có audit, ngừng dùng giữ trên object cũ), vai trò nghiệp vụ prospect.
+  - `/v1/objects`: phạm vi theo vai trò, điểm tiềm năng chỉ Lead sửa (null ≠ 0), trùng URL/mã/tên chỉ cảnh báo, không tự gộp; lưu trữ có lý do.
+  - FE S02 Đối tượng khai thác và S06A Danh mục & Tag nối API thật; e2e tạo object, gắn tag, gộp HN → Hà Nội.
+  - Seed DEV khớp mockup (5 object nhóm Hà Nội); user DEV thêm NvC.
+- **Tiếp theo:** P3 Công việc và chi phí (CD-301…).
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - Owner: `Company.Director` có vào Discovery không (mặc định: không, D-000j); nhóm của Lead do Discovery quản lý (mặc định, D-000i).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.2.0).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.4.0).
