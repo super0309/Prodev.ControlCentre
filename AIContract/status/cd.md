@@ -51,8 +51,8 @@
 - **P7 Hoàn thiện: xong** (CD-701…CD-703, PR #29–#31). **MVP1A xong.**
   - CD-701: rà truy cập và sáng/tối 19 màn (một h1, control có tên, không cuộn ngang, skip link, biểu đồ có bảng thay thế); `npm run e2e:all` chạy 8 bước e2e PASS.
   - CD-702: gói phát hành `scripts/package.ps1` (api, worker, web/discovery, sql, RUN.md); `scripts/verify-package.ps1` PASS trên DB tạm `CD_Pkg_V01_ACD`; hướng dẫn cài `docs/RUN.md`.
-  - CD-703: `docs/plan/REPORT.md`; PR #32 `integration/mvp1a` → `main` chờ owner duyệt; handoff CD-MSG-0003.
-- **Tiếp theo:** chờ owner duyệt PR #32 và bật MVP1B (`docs/plan/PLAN-1B.md`). Autopilot MVP1A đã dừng.
+  - CD-703: `docs/plan/REPORT.md`; PR #32 `integration/mvp1a` → `main` owner duyệt, đã merge vào `main` (`c196b55`, 2026-12-13); handoff CD-MSG-0003.
+- **Tiếp theo:** chờ owner bật MVP1B (`docs/plan/PLAN-1B.md`). Autopilot MVP1A đã dừng.
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - Owner: `Company.Director` có vào Discovery không (mặc định: không, D-000j); nhóm của Lead do Discovery quản lý (mặc định, D-000i).
