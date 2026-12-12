@@ -1,5 +1,6 @@
 # Trạng thái A-SM
 
+- **ui-kit 1.3.0 (Customer Discovery) vào sales-app** (PF-MSG-0062): PR #18, main `5cc3600`. Chép `app-icon.ts` (icon `target`) và `catalog.generated.ts`, sinh lại `portal-data.fixture.ts`. npm test 8/8, ng build OK. Chỉ FE, không cần chạy hồi quy API.
 - 2026-12-12: sales-app chép ui-kit 1.2.0 (ô PBIS trong bộ chuyển app) và sinh lại `portal-data.fixture.ts`: SaleManagement PR #17, `main` = `f36d749`. npm test 8/8, ng build đạt. Chỉ đổi FE, không đổi API hay DB.
 - **READY-FOR-OWNER (A-SM, 2026-12-11T11:15+07:00):**
   - SaleManagement `main` = `8fc25d2`. M2 đã đạt (PF-MSG-0050).
