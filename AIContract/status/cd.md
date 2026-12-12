@@ -1,6 +1,6 @@
 # Trạng thái A-CD
 
-- Cập nhật: 2026-12-13T03:40:00+07:00
+- Cập nhật: 2026-12-13T04:20:00+07:00
 - **Luồng: Customer Discovery**: khai thác thị trường cho PickleCup.
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
@@ -59,8 +59,14 @@
   - Xử lý một lần: tạo candidate (nguồn gốc = đối tượng nguồn + record), liên kết hồ sơ có sẵn (chỉ thêm kênh mới, giữ kênh đã xác minh), tạo / liên kết object (quan hệ Phát hiện từ), bỏ qua có kết luận, cần nghiên cứu thêm. Không tự Qualify, không tự liên hệ.
   - FE S05C Dữ liệu thô; ô S01A "Dữ liệu cần review" đếm record mở thật.
   - CD-803 (D-000i): tab "Nhóm" ở S06. Discovery ghi người đã mở app (`/me`), Admin chọn thành viên từ danh sách đó; trưởng nhóm cần `Discovery.Lead`; bỏ thành viên cần lý do. Không cần danh bạ hay quyền Graph.
-- **Tiếp theo:** P9 Import Excel 2.1 (CD-901…CD-903).
+- **P9 Import Excel 2.1: xong** (CD-901…CD-903, PR #38–#40).
+  - Kiểm cả file trước khi ghi: chỉ .xlsx ≤ 20 MB; chặn zip bomb, đường dẫn lạ, macro, liên kết ngoài, công thức; header đúng thứ tự; Metadata bản 2.1 (file 2.0 bị từ chối, không tự nhận). File bị từ chối không lưu nội dung, chỉ giữ mã lỗi.
+  - Lỗi từng dòng (SĐT dạng ô số, ngày không UTC, vai trò lạ…) chỉ đưa nhóm của dòng vào review; nhóm phụ thuộc chờ; nhóm khác vẫn ghi.
+  - Xác nhận ở S05D ghi theo nhóm (đối tượng → record → hồ sơ + kênh + nguồn gốc → quan hệ), mỗi nhóm một transaction cùng trạng thái dòng: crash trước / sau commit không ghi trùng, lô bị ngắt tiếp tục được. Cùng file (SHA-256) không ghi lần hai. Hồ sơ luôn Candidate; ExistingId không ghi đè.
+  - Worker quét thư mục file đến 5 phút (`.tmp` rồi đổi tên); chỉ producer được duyệt mới tự ghi, file khác chờ Lead / Admin xác nhận. Tắt khi chưa cấu hình thư mục.
+  - FE S05D: tải lên, mẫu 2.1, danh sách, xem trước, bảng lỗi + file lỗi, Huỷ / Xác nhận.
+- **Tiếp theo:** P10 Danh mục nguồn và cấu hình crawler (CD-1001…CD-1003).
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - A-PF: CD-MSG-0004 (Company.Director mở ô Discovery ở chế độ chỉ đọc).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.18.0).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.20.1).
