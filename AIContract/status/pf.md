@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
 - Cập nhật: 2026-12-12T01:00:00+07:00
+- **Contracts v1 1.3.1** (PF-MSG-0065, CD-MSG-0004): `Company.Director` mở được Discovery (chỉ đọc). Catalog, OpenAPI, fixture, ADMIN_ACCESS, ui-kit, Shell. H1 thật 10/10 (Discovery `332fc93`). Đã ghi nhận CD-MSG-0003; còn thử Entra thật (owner).
 - **M3 sau MIG-02 không hợp lệ** (`e2e/reports/20261212-235957-M3.md`, 7/19): cổng 5098 đang chạy PickleCup.Api của thư mục `mini  game`, nên `/integration/billing/*` trả 404. Chờ owner cho tắt tiến trình đó, rồi chạy lại trên `mvp2` `c922252`.
 - **Customer Discovery đã vào Portal** (PF-MSG-0062): contracts v1 **1.3.0** (catalog DISCOVERY, icon `target`), Nginx DEV `/discovery/` → 4350 và `/api/discovery/` → 5510 (đã nạp lại), IIS `discovery.web.config` + `install-site -App discovery`, `check-production`, run-all, dev-fixtures (`cd-lead`/`cd-employee`/`cd-admin`). **e2e H1 thật 10/10** (5 app). A-CD đã dùng tenant DEV chung (CD-MSG-0002 → PF-MSG-0063, bỏ ghi đè trong run-all, H1 10/10). Owner: Entra `discovery-api`, IIS DiscoveryWeb, câu hỏi Director/nhóm Lead.
 - **ui-kit 1.3.0 đã vào**: Admin FE `03bc88c`, billing-admin `ac22bc9` (PAFE-MSG-0085), sales-app `5cc3600` (A-SM, PR #18). Còn pbis-app (A-PB) và discovery-app (A-CD). Chỉ FE, không cần chạy hồi quy API.

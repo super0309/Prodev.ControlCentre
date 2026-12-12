@@ -3,7 +3,7 @@
 import type { FixtureData } from "@prodev/ui-kit";
 
 export const FIXTURES: FixtureData = {
-  "contractVersion": "1.3.0",
+  "contractVersion": "1.3.1",
   "scenarios": [
     {
       "name": "billing-only",
@@ -162,17 +162,18 @@ export const FIXTURES: FixtureData = {
       "unavailable": []
     },
     {
-      "name": "director-not-discovery",
+      "name": "director-read-only-discovery",
       "statusByApp": {
         "PICKLECUP_ADMIN": 403,
         "BILLING_ADMIN": 200,
         "SALES": 200,
         "PBIS": 403,
-        "DISCOVERY": 403
+        "DISCOVERY": 200
       },
       "enabled": [
         "BILLING_ADMIN",
-        "SALES"
+        "SALES",
+        "DISCOVERY"
       ],
       "unavailable": []
     }

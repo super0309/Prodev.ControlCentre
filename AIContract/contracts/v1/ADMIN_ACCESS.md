@@ -14,8 +14,8 @@ PBIS (từ 1.2.0): role mở ô là `PBIS.Viewer`, `PBIS.Editor`, `PBIS.Owner`. 
 
 Customer Discovery (từ 1.3.0):
 
-- Role mở ô là `Discovery.Employee`, `Discovery.Lead`, `Discovery.Admin`.
-- `Company.Director` nhận 403.
+- Role mở ô là `Discovery.Employee`, `Discovery.Lead`, `Discovery.Admin` và `Company.Director` (từ 1.3.1).
+- `Company.Director` được xem toàn công ty, chỉ đọc, kênh liên hệ bị che.
 - Phản hồi có thêm `capabilities`, `scope` (`mine`, `team` hoặc `all`) và `teamIds` cho FE Discovery. Portal bỏ qua các trường này.
 - Phạm vi dữ liệu theo nhóm do API Discovery tự áp.
 

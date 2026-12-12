@@ -2,6 +2,15 @@
 
 `VERSION` áp dụng cho cả bộ `contracts/v1` (kiểm quyền Portal và hợp đồng nghiệp vụ).
 
+## 1.3.1 · 2026-12-13 · CD-MSG-0004, PF-MSG-0065
+
+Owner chốt cho giám đốc vào Discovery (D-000j). Hợp đồng nghiệp vụ không đổi.
+
+- `app-catalog.json`: mục `DISCOVERY` thêm `Company.Director` vào role mở ô.
+- `openapi/admin-access.openapi.json`: `getDiscoveryMe` thêm `Company.Director`. Director xem toàn công ty, chỉ đọc, kênh liên hệ bị che.
+- `examples/admin-access.json`: kịch bản `director-not-discovery` đổi tên thành `director-read-only-discovery`, và Director nay mở được Discovery (200). Số kịch bản vẫn là 12.
+- Consumer: chép lại `ui-kit/src/ui-kit` để bộ chuyển app hiện ô Discovery cho Director. Bản mới có `catalog.generated.ts` mới.
+
 ## 1.3.0 · 2026-12-12 · CD-MSG-0001, PF-MSG-0062
 
 Thêm app thứ năm vào phần kiểm quyền Portal. Hợp đồng nghiệp vụ không đổi (schema, event, ví dụ, mã lỗi giữ nguyên).

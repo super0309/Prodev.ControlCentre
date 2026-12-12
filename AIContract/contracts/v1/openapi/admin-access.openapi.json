@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PickleCup Portal — admin app access",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "description": "Authenticated identity and role projection on the admin host, with an access token for the target Entra resource."
   },
   "servers": [
@@ -165,7 +165,8 @@
         "x-employee-roles": [
           "Discovery.Employee",
           "Discovery.Lead",
-          "Discovery.Admin"
+          "Discovery.Admin",
+          "Company.Director"
         ],
         "responses": {
           "200": {
@@ -188,7 +189,7 @@
             "$ref": "#/components/responses/Unavailable"
           }
         },
-        "description": "The body may add capabilities, scope (mine, team or all) and teamIds for the Discovery frontend; the Portal ignores them. Company.Director gets 403."
+        "description": "The body may add capabilities, scope (mine, team or all) and teamIds for the Discovery frontend; the Portal ignores them. Company.Director opens the app read-only with scope all and masked contact channels (1.3.1)."
       }
     }
   },

@@ -80,7 +80,7 @@ test("simulated /me of every DEV staff member matches the catalog roles", () => 
     "billing-viewer": ["BILLING_ADMIN"],
     "pc-admin": ["PICKLECUP_ADMIN"],
     "sales-rep-north": ["SALES"],
-    director: ["BILLING_ADMIN", "SALES"],
+    director: ["BILLING_ADMIN", "SALES", "DISCOVERY"],
     "multi-role": ["PICKLECUP_ADMIN", "BILLING_ADMIN", "SALES"],
     "no-role": [],
   };
