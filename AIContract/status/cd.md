@@ -65,8 +65,13 @@
   - Xác nhận ở S05D ghi theo nhóm (đối tượng → record → hồ sơ + kênh + nguồn gốc → quan hệ), mỗi nhóm một transaction cùng trạng thái dòng: crash trước / sau commit không ghi trùng, lô bị ngắt tiếp tục được. Cùng file (SHA-256) không ghi lần hai. Hồ sơ luôn Candidate; ExistingId không ghi đè.
   - Worker quét thư mục file đến 5 phút (`.tmp` rồi đổi tên); chỉ producer được duyệt mới tự ghi, file khác chờ Lead / Admin xác nhận. Tắt khi chưa cấu hình thư mục.
   - FE S05D: tải lên, mẫu 2.1, danh sách, xem trước, bảng lỗi + file lỗi, Huỷ / Xác nhận.
-- **Tiếp theo:** P10 Danh mục nguồn và cấu hình crawler (CD-1001…CD-1003).
+- **P10 Danh mục nguồn và cấu hình crawler: xong** (CD-1001…CD-1003, PR #41–#43).
+  - Chính sách nguồn (phạm vi, phương thức, quy tắc lưu / dùng lại, hạn review) tách khỏi tình trạng kỹ thuật (Readiness). URL được đăng ký khi chưa có cấu hình; không nhận URL tương đối hay URL chứa token.
+  - Gate ở server: chỉ chạy / bật lịch khi Ready, chính sách còn hiệu lực và có cấu hình đã duyệt. Đổi URL / chính sách / cấu hình làm mất Ready và tắt lịch; chính sách thu hồi hoặc quá hạn chặn nguồn.
+  - Cấu hình bất biến theo phiên bản (HTML selector, JSON path, adapter đăng ký trong code). Chạy thử 1 trang / 20 mục chỉ trên fixture cục bộ, không gọi nguồn thật, không ghi dữ liệu nghiệp vụ; duyệt Ready khớp mã cấu hình đã chạy thử.
+  - FE S05 Nguồn URL, S05A cấu hình, S05B chạy thử + duyệt. Chạy thật có từ P11.
+- **Tiếp theo:** P11 Worker thu thập và lịch sử chạy (CD-1101…CD-1104).
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - A-PF: CD-MSG-0004 (Company.Director mở ô Discovery ở chế độ chỉ đọc).
-- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.20.1).
+- **Hợp đồng:** admin-access v1, app-catalog 1.2.0 hiện hành. OpenAPI riêng của Discovery: `contracts/openapi.yaml` trong repo Discovery (0.22.1).
