@@ -60,7 +60,8 @@ class FixtureLogin {
 class FixtureDriver extends AuthDriver {
   readonly mode = "fixture" as const;
   override loginPanel = FixtureLogin;
-  readonly realApi = signal(sessionStorage.getItem(REAL) === "1");
+  // Local DEV runs every API, so real data is the default; untick to simulate /me without APIs.
+  readonly realApi = signal(sessionStorage.getItem(REAL) !== "0");
   private current = sessionStorage.getItem(KEY) ?? "";
 
   async initialize() {}
