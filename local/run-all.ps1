@@ -20,6 +20,9 @@ $contracts = Join-Path $repo 'AIContract\contracts\v1'
 
 # Portal Shell: DEV sign-in with fake staff (fixture) unless PRODEV_SHELL_MODE=entra and public/config.json is filled.
 $shellCmd = if ($env:PRODEV_SHELL_MODE -eq 'entra') { 'npm start' } else { 'npm run start:fixture' }
+# Admin FEs that only have MSAL in their default build (PickleCup Admin, Billing, Sales) start in their "fixture"
+# configuration, which signs in with the account picked in the Shell fixture login (PF-MSG-0066). Entra mode: default build.
+$feCfg = if ($env:PRODEV_SHELL_MODE -eq 'entra') { '' } else { '--configuration fixture ' }
 
 # Ports: 15 sec.9. Paths: 15 sec.3. A frontend is served under its Nginx path (ng serve --serve-path).
 $apps = @(
@@ -36,9 +39,9 @@ $apps = @(
     @{ Name = 'Discovery.Api';       Kind = 'api';    Port = 5510; Dir = 'CustomerDiscovery\src\backend\Discovery.Api' }
     @{ Name = 'picklecup-web';       Kind = 'web';    Port = 4200; Dir = 'PickleCup.App\src\frontend';                Path = '/' }
     @{ Name = 'portal-shell';        Kind = 'web';    Port = 4300; Dir = (Join-Path (Split-Path -Leaf $repo) 'src\portal-shell'); Path = '/'; Cmd = $shellCmd }
-    @{ Name = 'picklecup-admin';     Kind = 'web';    Port = 4310; Dir = 'Portal.PickleCup.Admin';                    Path = '/picklecup/' }
-    @{ Name = 'billing-admin';       Kind = 'web';    Port = 4320; Dir = 'BillingCentre\src\frontend\billing-admin';  Path = '/billing/' }
-    @{ Name = 'sales-app';           Kind = 'web';    Port = 4330; Dir = 'SaleManagement\src\frontend\sales-app';     Path = '/sales/' }
+    @{ Name = 'picklecup-admin';     Kind = 'web';    Port = 4310; Dir = 'Portal.PickleCup.Admin';                    Path = '/picklecup/'; Cmd = "npx ng serve $feCfg--host 127.0.0.1 --port 4310 --serve-path /picklecup/" }
+    @{ Name = 'billing-admin';       Kind = 'web';    Port = 4320; Dir = 'BillingCentre\src\frontend\billing-admin';  Path = '/billing/'; Cmd = "npx ng serve $feCfg--host 127.0.0.1 --port 4320 --serve-path /billing/" }
+    @{ Name = 'sales-app';           Kind = 'web';    Port = 4330; Dir = 'SaleManagement\src\frontend\sales-app';     Path = '/sales/'; Cmd = "npx ng serve $feCfg--host 127.0.0.1 --port 4330 --serve-path /sales/" }
     @{ Name = 'pbis-app';            Kind = 'web';    Port = 4340; Dir = 'DBIS\src\frontend\pbis-app';               Path = '/pbis/' }
     @{ Name = 'discovery-app';       Kind = 'web';    Port = 4350; Dir = 'CustomerDiscovery\src\frontend\discovery-app'; Path = '/discovery/' }
 )

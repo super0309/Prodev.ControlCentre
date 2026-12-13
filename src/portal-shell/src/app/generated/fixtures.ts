@@ -400,6 +400,21 @@ export const FIXTURES: FixtureData = {
       ]
     },
     {
+      "key": "owner",
+      "oid": "00000000-0000-4000-8000-000000000021",
+      "tid": "00000000-dead-4bee-8000-000000000001",
+      "name": "DEV Owner (mọi app)",
+      "roles": [
+        "PickleCup.SuperAdmin",
+        "Billing.Accountant",
+        "Billing.RefundApprover",
+        "Sales.Admin",
+        "PBIS.Owner",
+        "PBIS.PayrollViewer",
+        "Discovery.Admin"
+      ]
+    },
+    {
       "key": "no-role",
       "oid": "00000000-0000-4000-8000-000000000014",
       "tid": "00000000-dead-4bee-8000-000000000001",

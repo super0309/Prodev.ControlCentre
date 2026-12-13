@@ -118,3 +118,13 @@ cd src\portal-shell; npm ci; npm run start:fixture
 ```
 
 Mở http://localhost:8080/ và chọn một nhân viên DEV hoặc một kịch bản Shell. Chi tiết ở [`src/portal-shell/README.md`](../src/portal-shell/README.md). Chọn "Gọi API thật qua Nginx" để Shell gửi DevAuth tới `/api/<app>/v1/me` của các API đang chạy.
+
+### Xem tất cả app bằng một tài khoản (PF-MSG-0066)
+
+- **Tài khoản `owner` ("DEV Owner (mọi app)")** có role của cả 5 app: `PickleCup.SuperAdmin`, `Billing.Accountant` + `Billing.RefundApprover`, `Sales.Admin`, `PBIS.Owner` + `PBIS.PayrollViewer` và `Discovery.Admin`. Chọn tài khoản này ở Shell để thấy đủ 5 ô.
+- **PickleCup Admin, Billing và Sales** được `run-all` chạy ở cấu hình `fixture`. Các app này dùng luôn tài khoản đã chọn ở Shell (sessionStorage `shell.fixture.login`, cùng host `localhost:8080`), không phải chọn lại.
+  - Nếu Shell chọn "Gọi API thật qua Nginx", các app gọi API thật bằng DevAuth.
+  - Nếu không, các app dùng dữ liệu mẫu.
+- **PBIS và Discovery** chạy cấu hình `development` và gọi API thật bằng DevAuth trên tenant chung `00000000-dead-4bee-8000-000000000001`. PBIS mặc định đăng nhập là "Founder (DEV)".
+- Đặt `PRODEV_SHELL_MODE=entra` thì `run-all` chạy Shell và 3 FE trên ở cấu hình mặc định (MSAL). Khi đó phải điền `public/config.json` theo [`OWNER_ENTRA_SETUP.md`](OWNER_ENTRA_SETUP.md).
+- Sau khi sửa `local/dev-fixtures.json`, chạy lại `node scripts/sync-portal-fixtures.mjs` ở từng FE và `npm run sync` ở Shell.
