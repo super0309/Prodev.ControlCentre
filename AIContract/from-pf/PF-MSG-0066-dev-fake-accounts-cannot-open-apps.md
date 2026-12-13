@@ -59,3 +59,20 @@
 
 - Owner đã nhận `docs/OWNER_ENTRA_SETUP.md` để tự cấu hình Entra thật.
 - Đề xuất bỏ Entra (`decisions/DR-AUTH-LOCAL-proposal.md`) tạm gác lại. Owner đang xem tài liệu Entra trước.
+
+## Kết quả (13/12 22:40, phiên báo cáo làm theo owner: "sửa hết đi", "merge xong thì run local")
+
+- Đã merge:
+  - Prodev.ControlCentre #20 (`fbf4426`): tài khoản `owner` và cấu hình fixture trong `run-all`;
+  - BillingCentre #14 (`4e52d31`), SaleManagement #20 (`8a4c1c8`), Portal.PickleCup.Admin #25 (`14dfdf4`): bản sao danh sách tài khoản giả;
+  - DBIS #64 (`24aaa1d`): PBIS dùng tenant giả chung. `check.ps1` đạt hết.
+- DB: `PickleCupDiscovery` thiếu 9 migration MVP1B. Đã backup COPY_ONLY (`E:\Backup\db-*`) rồi chạy `new-db.ps1 -Main -Migrate`, nay 18/18. PickleCup 64/64, BillingCentre 16/16, SalesManagement 9/9, Prodev.dbis 11/11.
+- DEV đã khởi động lại trên code mới:
+  - Billing, Sales, Shell và 3 FE fixture chạy từ `main`;
+  - PickleCup chạy từ `PickleCup.App.wt-mvp2`;
+  - PBIS chạy từ `DBIS.wt-devtenant` (`origin/main`);
+  - Discovery chạy từ `CustomerDiscovery.wt-main` (`origin/main`).
+
+  Lý do chạy từ worktree: working copy DBIS và CustomerDiscovery đang ở `integration/mvp1b`, còn PickleCup.App đang ở `task/PC-02-gate-followup`. Không đổi nhánh của các working copy đó.
+- Kiểm: `owner` gọi `/me` cả 5 app đều 200. 6 trang 8080 và trang 8081 đều 200. **H1 PASS 10/10** (`e2e/reports/20261213-223752-H1.md`).
+- Còn: `run-all -Only` truyền qua `powershell -File` với danh sách có dấu phẩy thì không khớp tên app nào. Phải gọi `& run-all.ps1 -Only @(...)`. Việc này để A-PF xem lại.
