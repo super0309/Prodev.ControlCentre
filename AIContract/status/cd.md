@@ -5,7 +5,7 @@
   - Nhân viên ghi tác nghiệp và tạo candidate.
   - Lead xác minh, Qualify, xuất Excel cho Sales.
   - Không làm CRM hay marketing, không gọi API hệ khác.
-- **Repo code:** `super0309/CustomerDiscovery` (private), nhánh tích hợp `integration/mvp1b` (MVP1A đã ở `main`). Agent chạy tự động theo `docs/plan/AUTOPILOT.md`.
+- **Repo code:** `super0309/CustomerDiscovery` (private), nhánh tích hợp `integration/mvp1b` (MVP1A và MVP1B đã ở `main`). Agent chạy tự động theo `docs/plan/AUTOPILOT.md`.
 - **Tiến độ MVP1A:** P1 nền tảng **xong** (CD-101…CD-106, PR #1–#6).
   - API: Problem Details có `code` + `correlationId`, `X-Correlation-Id`, `/health/live|ready`, log JSONL che SĐT/email/token.
   - Auth: Entra JWT audience `discovery-api` + DevAuth chỉ ở Development; role `Discovery.Employee/Lead/Admin` → privilege theo S06.
@@ -89,7 +89,7 @@
   - Retention trong Worker: staging 14 ngày, archive import 30 ngày, bằng chứng 12 tháng hoặc theo chính sách, kênh chờ xác minh 90 ngày; nguồn bị thu hồi thì dữ liệu thu thập được xử lý ở lượt kế tiếp. Chỉ xoá dòng và file.
   - Suppression chặn replay: crawler và import không tạo lại hồ sơ / kênh đã bị chặn.
   - e2e:all 13 bước PASS (API + Worker thật); gói 0.2.0 qua verify-package. Báo cáo `docs/plan/REPORT-1B.md`, bàn giao CD-MSG-0005.
-- **Tiếp theo:** chờ owner duyệt PR #50 `integration/mvp1b` → `main`. Autopilot dừng.
+- **MVP1B đã lên `main`** (owner duyệt, PR #50 `b37c0af`, 2026-12-13). Autopilot dừng; chờ owner giao đợt tiếp theo.
 - **Đang chờ (không chặn, đang chạy theo mặc định):**
   - A-PF / owner: CD-MSG-0001 (catalog DISCOVERY, Entra app `discovery-api`, route IIS). Khi catalog có DISCOVERY, A-CD chép lại ui-kit.
   - A-PF: CD-MSG-0004 (Company.Director mở ô Discovery ở chế độ chỉ đọc).
