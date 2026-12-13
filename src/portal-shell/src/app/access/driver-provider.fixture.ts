@@ -11,6 +11,9 @@ import { FIXTURES } from "../generated/fixtures";
 
 const KEY = "shell.fixture.login";
 const REAL = "shell.fixture.realApi";
+/** The box as ticked at the last login. Tabs signed in before real data became the default have no choice
+ *  stored, so their old "0" is replaced by real data the next time the Shell loads. */
+const CHOICE = "shell.fixture.realApiChoice";
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 @Component({
@@ -61,10 +64,12 @@ class FixtureDriver extends AuthDriver {
   readonly mode = "fixture" as const;
   override loginPanel = FixtureLogin;
   // Local DEV runs every API, so real data is the default; untick to simulate /me without APIs.
-  readonly realApi = signal(sessionStorage.getItem(REAL) !== "0");
+  readonly realApi = signal(sessionStorage.getItem(CHOICE) !== "0");
   private current = sessionStorage.getItem(KEY) ?? "";
 
-  async initialize() {}
+  async initialize() {
+    sessionStorage.setItem(REAL, this.realApi() ? "1" : "0");
+  }
 
   private staff(): FixtureStaff | undefined {
     return FIXTURES.staff.find((s) => "staff:" + s.key === this.current);
@@ -103,6 +108,7 @@ class FixtureDriver extends AuthDriver {
 
   async login(optionId: string) {
     sessionStorage.setItem(REAL, this.realApi() ? "1" : "0");
+    sessionStorage.setItem(CHOICE, this.realApi() ? "1" : "0");
     sessionStorage.setItem(KEY, optionId);
     this.current = optionId;
   }
