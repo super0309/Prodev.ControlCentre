@@ -5,6 +5,8 @@
 - Priority: **P1**, before PF-MSG-0067 FE screens. 0067 uses the new layout.
 - Status: OPEN.
 
+> **TẠM DỪNG (owner 14/12/2026):** Owner sẽ làm lại phần quản trị PickleCup.Admin và **tự đưa thiết kế UI/UX chi tiết**. A-PAFE **không** làm mockup hay đổi giao diện theo file này cho tới khi có thiết kế của owner. Những gì đã merge (PR #26–#29: dữ liệu thật, tìm kiếm, khung PBIS) giữ nguyên. Phần [API] (`v1/dashboard`, phân trang danh sách giải) A-PC cũng chờ, vì phải theo màn hình owner chốt.
+
 ## Why
 
 On 13/12 the owner opened PickleCup Admin with real data and said: "bật trang admin lên thấy thất vọng quá". The screen today is a set of long admin forms. It does not show the state of the business, and it looks weaker than the BTC workspace in PickleCup.

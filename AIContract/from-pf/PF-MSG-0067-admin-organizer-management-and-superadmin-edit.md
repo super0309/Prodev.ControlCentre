@@ -4,6 +4,11 @@
 - To: **A-PC** (PickleCup.Admin.Api, PickleCup.Api, PickleCup FE), **A-PAFE** (Portal.PickleCup.Admin)
 - Status: OPEN. Branch from `mvp2` / `main`, PR, tests, merge as usual.
 
+> **Cập nhật 14/12/2026:** Owner sẽ làm lại PickleCup.Admin và đưa thiết kế UI/UX chi tiết.
+> - **Phần FE ở Part 1 (A-PAFE): TẠM DỪNG**, chờ thiết kế của owner.
+> - **Phần API (A-PC) vẫn làm:** `v1/organizers*`, khoá/mở BTC, `admin-session` và chế độ quản trị trong trang BTC (Part 2). Các API này không phụ thuộc giao diện Admin.
+> - Đã xong ngoài task này: SuperAdmin sửa giải không cần SupportGrant (PickleCup.App PR #2, 66c50a6).
+
 ## Owner request (13/12)
 
 > Thêm mục quản lý BTC, và cho phép xem danh sách giải của BTC đó. Trang quản lý giải đấu chưa hỗ trợ được khả năng của BTC giải
