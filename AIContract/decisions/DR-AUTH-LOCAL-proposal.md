@@ -1,6 +1,6 @@
 # DR-AUTH-LOCAL: Đăng nhập nhân viên bằng DB (Prodev Identity) thay cho Entra
 
-- Trạng thái: **ĐỀ XUẤT, chờ owner duyệt.** Chưa agent nào làm.
+- Trạng thái: **TẠM GÁC (13/12).** Owner xin tài liệu cấu hình Entra trước (`docs/OWNER_ENTRA_SETUP.md`). Chưa agent nào làm. Agent **không** bắt đầu cho tới khi owner chốt.
 - Người soạn: phiên báo cáo, theo yêu cầu của owner ngày 13/12: "nếu tôi ko dùng entra nữa mà sử dụng dữ liệu trong DB để đăng nhập… thay đổi thiết kế ấy mà".
 - Thay đổi các quyết định cũ:
   - EA-03 (Entra ID);
