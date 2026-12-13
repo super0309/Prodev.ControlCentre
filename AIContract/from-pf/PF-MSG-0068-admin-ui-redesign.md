@@ -11,6 +11,34 @@ On 13/12 the owner opened PickleCup Admin with real data and said: "bật trang 
 
 The data problems are fixed: PR #26, #27 and #28, PickleCup.App PR #1, and the E2E data cleanup. What is left is **design**.
 
+## Owner 13/12 (second message): "không như thiết kế mong đợi ban đầu"
+
+The design agreed at the start is the **TailAdmin dashboard** (`15_SOLUTION_ARCHITECTURE.md` §2.1, [CHỐT 2026-12-05]). The reference is `E:\Project\PickleCup\free-angular-tailwind-dashboard-main`, page `pages/dashboard/ecommerce`; see the screenshot `angular-tailwind.png`.
+
+What the Admin did:
+- It copied only the frame: sidebar, header and form controls.
+- It **did not** adopt the dashboard look: metric cards with trend badges, ApexCharts, the target gauge, the "recent" table with badges, and the header search.
+- ApexCharts is **not installed**, although §2.1 says reports use it.
+
+**Rule for this task:** each Admin screen must look like the matching TailAdmin page. Copy the component, then put PickleCup data in it. Do not hand-make cards or tables.
+
+| TailAdmin component (copy) | PickleCup Admin content |
+|---|---|
+| `ecommerce-metrics` (icon card + number + ↑/↓ % badge) | Giải đang diễn ra · BTC hoạt động · Đơn tháng này · Doanh thu tháng, each with % against last month |
+| `monthly-sales-chart` (ApexCharts bar) | Giải tạo mới theo tháng (12 tháng) |
+| `monthly-target` (radial gauge) | Doanh thu tháng / mục tiêu (target from config; show "chưa đặt mục tiêu" if missing) |
+| `statistics-chart` (area, tabs Tháng/Quý/Năm) | Số trận đã có điểm theo thời gian |
+| `demographic-card` (map + list) | Giải theo tỉnh (top 5 list; the Vietnam map is optional, later) |
+| `recent-orders` (table, badges, "See all") | Giải mới nhất / cần xử lý, with status badges and links into the tournament drawer |
+| header search (`⌘K`) | Global search: giải, BTC, mã đơn |
+| `tables/basic-tables` | Every list page (Giải đấu, BTC, Khuyến mãi, Góp ý) |
+
+Add `apexcharts` + `ng-apexcharts` with the same versions as the theme.
+
+**[API]** `GET v1/dashboard?from=&to=` returns metrics (current and previous period), the monthly series and the top provinces. A-PC builds it from the PickleCup DB and the Billing feed tables that already exist. It makes no live call to Billing.
+
+**First deliverable:** within one working session, the Home dashboard built from the TailAdmin components with real local data. Attach screenshots at 1440 and 390 next to `angular-tailwind.png` for the owner.
+
 ## Problems seen (screenshots 13/12, 1440px and 390px)
 
 1. **Home (Tổng quan)** repeats the menu as cards. It has no numbers and no "what needs me today".
