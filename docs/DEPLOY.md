@@ -197,12 +197,18 @@ Tên khóa cụ thể do từng hệ quyết định. Yêu cầu bắt buộc th
 - **Secret lớn hoặc cần xoay vòng** (PayOS client key và checksum key, HMAC secret của event, client secret Entra của API gọi API): cất trong **SharedSecretVault** như PickleCup MVP1. Khóa `secretvault-key.wrapped` để ngoài thư mục build.
 - **Connection string:** trỏ IP hoặc tên máy DB, `Encrypt=True`, mỗi hệ một SQL login.
 - **FE `config.json`:** chỉ chứa tenant ID, client ID, scope và `idleMinutes`. Đây là thông tin công khai của SPA, không phải secret.
+- **Khóa bắt buộc theo hệ** (thiếu thì tính năng tương ứng báo lỗi, API vẫn chạy):
+
+  | Service | Khóa | Giá trị production | Thiếu thì |
+  |---|---|---|---|
+  | `PickleCupAdminApi` | `PickleCup:FrontendBaseUrl` (biến môi trường `PickleCup__FrontendBaseUrl`) | `https://picklecup.vn` (host trang khách, không có `/` cuối) | nút "Sửa như BTC" trả 503 `ADMIN_SESSION_UNAVAILABLE` |
 
 ## 7. Nâng cấp, rollback, backup
 
 **Thứ tự mỗi lần nâng cấp** (từng hệ, theo cách MVP1):
 1. **Backup DB** của hệ đó (`BACKUP DATABASE … WITH COPY_ONLY, CHECKSUM`) và ghi lại tên file.
 2. **Chạy script DB**. Script idempotent, chạy bằng `sqlcmd -I -b -i <script>.sql` với login có quyền DDL. Script chỉ thêm, nên API cũ vẫn chạy được trên schema mới.
+   - PickleCup: `PickleCup.App/database/sqlserver/PickleCup_CreateOrUpgrade.sql` (nhánh `mvp2`), nay tới `20261213202815_AddAdminEditSessions`; gồm cả `AddAccountAdminLock` (khóa/mở tài khoản BTC).
 3. **Nâng API và worker:**
    - `sc.exe stop <tên>`;
    - đổi tên exe cũ thành `.exe.bak`, chép exe mới vào;
