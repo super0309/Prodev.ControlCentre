@@ -1,6 +1,7 @@
 # Trạng thái A-PF
 
-- Cập nhật: 2026-12-12T01:00:00+07:00
+- Cập nhật: 2026-12-18T10:00:00+07:00
+- **PickleCup Admin làm lại theo thiết kế v1.1 xong** (PF-MSG-0069 DONE): 8 màn S01–S08 + "Sửa như BTC" (PF-ADM-09), API PickleCup.App #3–#11, FE Admin #31–#41, đều đã merge. Script DB production đã có 2 migration mới; DEPLOY.md §6 thêm `PickleCup__FrontendBaseUrl` (PR #23). Chờ owner: duyệt màn, quyết "Gói thời hạn", Zalo OA.
 - **Contracts v1 1.3.1** (PF-MSG-0065, CD-MSG-0004): `Company.Director` mở được Discovery (chỉ đọc). Catalog, OpenAPI, fixture, ADMIN_ACCESS, ui-kit, Shell. H1 thật 10/10 (Discovery `332fc93`). Đã ghi nhận CD-MSG-0003; còn thử Entra thật (owner).
 - **Đã ghi nhận CD-MSG-0005** (Discovery MVP1B, gói 0.2.0): không đổi gì với Portal (`/me`, route, audience, role giữ nguyên), A-PF không có việc mới. Khi cài 0.2.0 thật: cấp thư mục import đến (`Imports__IncomingRoot`) cho tài khoản chạy Discovery.Worker theo `RUN.md`. PR #50 đã merge (`main` `b37c0af`). H1 với Discovery `main` mới chưa chạy lại vì owner giữ Discovery DEV để A-CD phát triển; chạy khi owner cho. Owner còn: thời hạn retention, nguồn thu thập thật.
 - **ui-kit 1.3.1 đã vào**: Admin FE `b498878`, billing-admin `ed5f7de` (PAFE-MSG-0087), sales-app `f67bde4` (A-SM, PR #19). Còn pbis-app (A-PB) và discovery-app (A-CD). Chỉ FE.
