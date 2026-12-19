@@ -1,0 +1,33 @@
+{
+  "quoteId": "0193a0ff-7c3e-7013-8b2c-1d2e3f405013",
+  "productCode": "PICKLECUP",
+  "source": {
+    "refType": "Account",
+    "refId": "0193a0ff-7c3e-7002-8b2c-1d2e3f405002"
+  },
+  "orderType": "New",
+  "parentOrderId": null,
+  "priceListVersionId": "0193a0ff-7c3e-7004-8b2c-1d2e3f405004",
+  "items": [
+    {
+      "sku": "PICKLECUP.PLAN.ADVANCED.M3",
+      "description": "Gói Nâng cao 3 tháng — SỐ GIẢ – DEV",
+      "quantity": 1,
+      "unitPrice": 990000,
+      "lineTotal": 990000,
+      "entitlement": {
+        "key": "AccountPlan",
+        "value": "ADVANCED",
+        "months": 3,
+        "maxMatches": 140
+      }
+    }
+  ],
+  "discount": 0,
+  "discounts": [],
+  "total": 990000,
+  "currency": "VND",
+  "quotedAt": "2026-12-19T03:00:00Z",
+  "expiresAt": "2026-12-19T03:07:00Z",
+  "status": "Active"
+}

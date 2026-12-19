@@ -1,0 +1,48 @@
+{
+  "eventId": "0193a200-0000-7002-9000-000000000012",
+  "eventType": "OrderPaid",
+  "version": 1,
+  "occurredAt": "2026-12-02T03:15:00Z",
+  "producer": "billing",
+  "productCode": "PICKLECUP",
+  "correlationId": "c0ffee-0002",
+  "causationId": "0193a200-0000-7001-9000-000000000001",
+  "aggregateType": "Order",
+  "aggregateId": "0193a0ff-7c3e-7015-8b2c-1d2e3f405015",
+  "aggregateVersion": 3,
+  "data": {
+    "orderId": "0193a0ff-7c3e-7015-8b2c-1d2e3f405015",
+    "orderCode": "PC-2026-000456",
+    "orderType": "New",
+    "parentOrderId": null,
+    "source": {
+      "refType": "Account",
+      "refId": "0193a0ff-7c3e-7002-8b2c-1d2e3f405002"
+    },
+    "buyer": {
+      "productUserId": "0193a0ff-7c3e-7002-8b2c-1d2e3f405002"
+    },
+    "quoteId": "0193a0ff-7c3e-7013-8b2c-1d2e3f405013",
+    "priceListVersionId": "0193a0ff-7c3e-7004-8b2c-1d2e3f405004",
+    "items": [
+      {
+        "sku": "PICKLECUP.PLAN.ADVANCED.M3",
+        "quantity": 1,
+        "lineTotal": 990000,
+        "entitlement": {
+          "key": "AccountPlan",
+          "value": "ADVANCED",
+          "months": 3,
+          "maxMatches": 140
+        }
+      }
+    ],
+    "discount": 0,
+    "discounts": [],
+    "total": 990000,
+    "paidAmount": 990000,
+    "currency": "VND",
+    "paidAt": "2026-12-02T03:15:00Z",
+    "salesAttribution": null
+  }
+}

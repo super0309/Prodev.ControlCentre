@@ -12,12 +12,15 @@
       ]
     },
     "QuoteView": {
-      "description": "Báo giá đang lưu trong PickleCup DB (13 §4.1 lớp 3). Billing so từng trường với CreateOrder; lệch → 422 QUOTE_MISMATCH; status khác Active → 422 QUOTE_INVALID.",
+      "description": "Báo giá đang lưu trong PickleCup DB (13 §4.1 lớp 3). Billing so từng trường với CreateOrder; lệch → 422 QUOTE_MISMATCH; status khác Active → 422 QUOTE_INVALID. Phải có tournamentId hoặc source (1.4.0).",
       "type": "object",
+      "anyOf": [
+        { "required": ["tournamentId"] },
+        { "required": ["source"] }
+      ],
       "required": [
         "quoteId",
         "productCode",
-        "tournamentId",
         "orderType",
         "parentOrderId",
         "priceListVersionId",
@@ -39,7 +42,11 @@
         },
         "tournamentId": {
           "$ref": "common.schema.json#/$defs/Uuid",
-          "description": "So với CreateOrder.source.refId."
+          "description": "Báo giá gói 1 giải: so với CreateOrder.source.refId (refType = Tournament). Không có ở báo giá gói tháng."
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/SourceRef",
+          "description": "1.4.0: nguồn của đơn. Có thì Billing so refType và refId với CreateOrder.source; không có thì như cũ (refType = Tournament, refId = tournamentId). Gói tháng: refType = Account, refId = buyer.productUserId."
         },
         "orderType": {
           "$ref": "common.schema.json#/$defs/OrderType"
