@@ -2,6 +2,24 @@
 
 `VERSION` áp dụng cho cả bộ `contracts/v1` (kiểm quyền Portal và hợp đồng nghiệp vụ).
 
+## 1.4.0 · 2026-12-19 · PF-MSG-0070, PC-MSG-0090
+
+Owner chốt bán **gói tháng** (3/6/12 tháng, giảm 5/10/20%) song song gói 1 giải. Thay đổi chỉ thêm, đơn gói 1 giải giữ nguyên.
+
+- `common.schema.json`:
+  - `Entitlement` thêm `months` (1–36). Gói tháng dùng `key = AccountPlan`, `value` = mã gói (`BASIC`, `ADVANCED`, `PREMIUM`), `months`, `maxMatches` = trần trận mỗi giải (không có = không giới hạn).
+  - `OrderSource`: thêm `refType = Account`, `refId` = `buyer.productUserId`.
+  - SKU gói tháng: `PICKLECUP.PLAN.<MÃ GÓI>.M<số tháng>`, ví dụ `PICKLECUP.PLAN.ADVANCED.M3`.
+- `picklecup-integration.schema.json` `QuoteView`: thêm `source` (`SourceRef`); `tournamentId` thành không bắt buộc, nhưng phải có `tournamentId` hoặc `source`.
+- Ví dụ mới: `create-order.new-account-plan.request.json`, `quote-view.account-plan.json`, `event.order-paid.account-plan.json`.
+- Quy tắc đơn gói tháng:
+  - Mua mới và gia hạn đều là `New`. PickleCup cộng nối thời hạn.
+  - Nâng gói giữa kỳ là `Upgrade`, `parentOrderId` = đơn gói đang dùng, cùng nguồn `Account`.
+  - Một người có thể có một đơn `PendingPayment` gói tháng (khóa `UX_Order_PendingSource` theo nguồn) song song đơn gói 1 giải.
+- Consumer:
+  - **Billing (A-BC):** so nguồn đơn theo `QuoteView.source` khi có (`BillingOrderService.ValidateQuoteMatch`, `QuoteSnapshotHasher.Compute`); nhận `refType` `Tournament` hoặc `Account`; với `Account` thì `refId` phải bằng `buyer.productUserId`.
+  - **Sales:** nguồn và SKU đã lưu dạng chuỗi chung. Chỉ cần chính sách hoa hồng cho `PICKLECUP.PLAN.*`.
+
 ## 1.3.1 · 2026-12-13 · CD-MSG-0004, PF-MSG-0065
 
 Owner chốt cho giám đốc vào Discovery (D-000j). Hợp đồng nghiệp vụ không đổi.

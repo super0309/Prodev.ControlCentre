@@ -79,7 +79,7 @@
       "enum": ["ConvertToManualGrant", "None"]
     },
     "Source": {
-      "description": "Đối tượng được mua trong sản phẩm. PickleCup: refType = Tournament.",
+      "description": "Đối tượng được mua trong sản phẩm. PickleCup: refType = Tournament (gói 1 giải, refId = tournamentId) hoặc Account (gói tháng 1.4.0, refId = buyer.productUserId).",
       "type": "object",
       "required": ["refType", "refId"],
       "properties": {
@@ -120,13 +120,14 @@
       "unevaluatedProperties": false
     },
     "Entitlement": {
-      "description": "Quyền sẽ cấp. PickleCup: key = TournamentTier, value = mã bậc, maxMatches = trần số trận.",
+      "description": "Quyền sẽ cấp. PickleCup: key = TournamentTier (gói 1 giải: value = mã bậc, maxMatches = trần số trận) hoặc AccountPlan (gói tháng, 1.4.0: value = mã gói, months = số tháng, maxMatches = trần số trận mỗi giải, không có = không giới hạn).",
       "type": "object",
       "required": ["key", "value"],
       "properties": {
         "key": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{1,63}$" },
         "value": { "type": "string", "minLength": 1, "maxLength": 64 },
-        "maxMatches": { "type": "integer", "minimum": 1 }
+        "maxMatches": { "type": "integer", "minimum": 1 },
+        "months": { "type": "integer", "minimum": 1, "maximum": 36, "description": "1.4.0: số tháng của gói AccountPlan." }
       },
       "unevaluatedProperties": false
     },
