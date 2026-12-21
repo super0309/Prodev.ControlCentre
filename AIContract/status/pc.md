@@ -1,5 +1,11 @@
 # Trạng thái A-PC
 
+- **Review giao diện mini game và mvp2 — PC-MSG-0096 (29 task UI-01..UI-29).** Khác biệt chính:
+  - khung trang BTC (sidebar cao hết màn hình thay cho thẻ giữa trang; mất header, footer và nút nổi);
+  - font tiêu đề h3/h4.
+  - Lỗi: link `/danh-gia/{token}` trong email đánh giá không có trang ở FE mvp2.
+  - Chờ owner chốt D1 (đề xuất quay về khung mini game) và UI-23, UI-25, UI-26. A-PAFE trả lời UI-24.
+  - Trong lúc review đã sửa trang Tạo giải tuỳ chỉnh bị dồn thành 1 cột (lỗi từ PR #20): PR #23 `0f9b463`, chạy trên DEV. Trên DEV có giải mẫu "Giải so sánh giao diện" (devplan01).
 - **Căn giữa nội dung không gian BTC trên màn rộng — `mvp2` `dc49e76` (PR #22), chạy trên DEV.** Owner báo UI mvp2 lệch trái so với mini game. Nguyên nhân: `.ws-content` (tối đa 1280px) thiếu `margin: auto`, nên ở màn rộng hơn khoảng 1550px nội dung dính vào sidebar. Đã căn giữa và cho thanh trên thẳng hàng; ở 1440px và trên mobile không đổi. Ghi chú: máy khởi động lại lúc 02:41 ngày 20/12 làm DEV tắt; đã chạy lại Api, Worker, Admin.Api, web 4200 ngày 21/12.
 - **Khóa chức năng và hạn mức theo gói — `mvp2` `cdc4b13` (PR #20, #21), chạy trên DEV** (PC-MSG-0095). Owner chốt 20/12: mua lẻ 48 VĐV, vượt giới hạn là chặn hẳn (409 `PLAN_LIMIT_REACHED`), giải cũ được miễn. Chỉ chặn khi Enforced. Chặn: số VĐV, số đồng quản lý, số giải đang mở, TeamFormat, RefereeScoring, RefereeRotation, Photos; thiếu CourtOptimizer thì xếp lịch cơ bản; TimedSchedule/AthleteNotice khóa ở FE. Bảng giá thêm `tierMaxAthletesPerTournament`, `tierMaxCoManagers`; DEV v3 Draft đã có 48/1, **chờ owner kích hoạt**. Không có migration. Test: Services 463, Api 92, Admin 50, SecretVault 9, FE 42.
 - **Giới hạn số VĐV mỗi giải + Xếp sân tối ưu, Tự xếp giờ theo gói — `mvp2` `bb3076e` (PR #19), chạy trên DEV** (PC-MSG-0094). Owner chốt: VĐV/giải 24·48·96·không giới hạn; CourtOptimizer + TimedSchedule mở từ Nâng cao. Migration 70 đã áp DEV (backup `E:\Backup\db-20261219-214841\PickleCup.bak`). **Bảng giá DEV v3 là Draft, chờ owner hoặc SuperAdmin khác kích hoạt** (quy tắc 4 mắt). Chưa chặn khi vượt giới hạn. Test: Services 446, Api 86, Admin 50, SecretVault 9, FE 42.
