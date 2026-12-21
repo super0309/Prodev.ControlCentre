@@ -1,5 +1,6 @@
 # Trạng thái A-PC
 
+- **Trang BTC quay về khung mini game (owner chốt D1-A) — `mvp2` `d3fc9da` (PR #24), chạy trên DEV** (PC-MSG-0097). Bỏ khung sidebar + topbar riêng: header, footer và nút nổi ⚡ ✉ có lại ở mọi trang; trang giải dùng lại sidebar thẻ của mini game. Giữ của MVP2: Gói giải, Góp ý / Báo lỗi, banner F-GATE, thẻ khảo sát, chế độ quản trị, khoá theo gói. Sửa font h3/h4 (UI-20) và thêm trang `/danh-gia/{token}` cho link email đánh giá (UI-22). Chỉ frontend, FE 44/44. Còn chờ: owner chốt UI-23, A-PAFE trả lời UI-24.
 - **Review giao diện mini game và mvp2 — PC-MSG-0096 (29 task UI-01..UI-29).** Khác biệt chính:
   - khung trang BTC (sidebar cao hết màn hình thay cho thẻ giữa trang; mất header, footer và nút nổi);
   - font tiêu đề h3/h4.
