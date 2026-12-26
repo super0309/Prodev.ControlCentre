@@ -33,9 +33,9 @@ const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
     </label>
     @for (g of groups(); track g.name) {
       <h2 class="mt-6 mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">{{ g.name }}</h2>
-      <div class="grid gap-2 sm:grid-cols-2">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         @for (o of g.options; track o.id) {
-          <button type="button" class="option" (click)="signIn(o.id)" [attr.data-option]="o.id">
+          <button type="button" class="option min-w-0" (click)="signIn(o.id)" [attr.data-option]="o.id">
             <span class="block font-medium text-gray-800 dark:text-white/90">{{ o.label }}</span>
             <span class="block truncate text-xs text-gray-500 dark:text-gray-400">{{ o.detail }}</span>
           </button>
