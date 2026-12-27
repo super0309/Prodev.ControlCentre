@@ -14,6 +14,29 @@ const REAL = "shell.fixture.realApi";
 /** The box as ticked at the last login. Tabs signed in before real data became the default have no choice
  *  stored, so their old "0" is replaced by real data the next time the Shell loads. */
 const CHOICE = "shell.fixture.realApiChoice";
+/**
+ * The login above is per tab (sessionStorage). It is mirrored here for 12 h so a tab opened later — new tab,
+ * bookmark, Ctrl+click, pasted link, in the Shell or in an app (PickleCup Admin, Sales, Billing Admin) — is signed
+ * in too (owner 27/12). Only "Đăng xuất" removes it; an idle-expired tab keeps its own expiry.
+ * Format { login, realApi: "1" | "0", at: epoch ms }; apps read it in their auth-provider.fixture.ts.
+ */
+const SHARED = "shell.fixture.shared";
+const SHARED_TTL_MS = 12 * 60 * 60_000;
+function adoptSharedLogin() {
+  if (sessionStorage.getItem(KEY) !== null || sessionStorage.getItem("shell.expired") === "1") return;
+  try {
+    const shared = JSON.parse(localStorage.getItem(SHARED) ?? "null");
+    if (!shared || typeof shared.login !== "string" || !shared.login || typeof shared.at !== "number"
+      || Date.now() - shared.at > SHARED_TTL_MS) return;
+    const real = shared.realApi === "0" ? "0" : "1";
+    sessionStorage.setItem(REAL, real);
+    sessionStorage.setItem(CHOICE, real);
+    sessionStorage.setItem(KEY, shared.login);
+  } catch {
+    // corrupt record: stay signed out
+  }
+}
+adoptSharedLogin();
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 @Component({
@@ -110,6 +133,7 @@ class FixtureDriver extends AuthDriver {
     sessionStorage.setItem(REAL, this.realApi() ? "1" : "0");
     sessionStorage.setItem(CHOICE, this.realApi() ? "1" : "0");
     sessionStorage.setItem(KEY, optionId);
+    localStorage.setItem(SHARED, JSON.stringify({ login: optionId, realApi: this.realApi() ? "1" : "0", at: Date.now() }));
     this.current = optionId;
   }
 
@@ -145,6 +169,7 @@ class FixtureDriver extends AuthDriver {
   }
 
   async logout() {
+    localStorage.removeItem(SHARED);
     await this.clearLocal();
   }
 }

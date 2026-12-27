@@ -24,7 +24,8 @@ async function signOut(page) {
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"].find((p) => require("fs").existsSync(p)) });
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } }); // one context: tabs share storage
+  const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
 
@@ -86,6 +87,12 @@ async function signOut(page) {
   check("enabled tile links to /billing/", (await page.getAttribute('[data-tile="BILLING_ADMIN"]', "href")) === "/billing/");
   await page.reload();
   check("reload keeps session", (await tiles(page)).length === 1 && page.url() === BASE + "/");
+  // A tab opened later (new tab, bookmark, Ctrl+click) shares the DEV login (owner 27/12).
+  const later = await context.newPage();
+  await later.goto(BASE + "/");
+  const laterTiles = await tiles(later).catch(() => []);
+  check("new tab shares DEV login", later.url() === BASE + "/" && laterTiles.includes("BILLING_ADMIN:enabled"), later.url() + " " + JSON.stringify(laterTiles));
+  await later.close();
   // dark + mobile
   await page.click('button[aria-label^="Chuyển sang nền"]');
   await page.waitForTimeout(400); // colour transition
@@ -96,6 +103,10 @@ async function signOut(page) {
   await signOut(page);
   await page.goto(BASE + "/");
   check("after logout / goes to sign-in", await page.waitForURL("**/dang-nhap", { timeout: 5000 }).then(() => true, () => false), page.url());
+  const afterLogout = await context.newPage();
+  await afterLogout.goto(BASE + "/");
+  check("after logout a new tab is signed out", await afterLogout.waitForURL("**/dang-nhap", { timeout: 5000 }).then(() => true, () => false), afterLogout.url());
+  await afterLogout.close();
 
   check("no page errors", errors.length === 0, errors.join(" | "));
   await browser.close();
